@@ -420,6 +420,22 @@ test('reglas: tamaños y tipos', async () => {
   await rechazada(vista(200_001))
 })
 
+test('reglas: a cada sitio, solo sus campos', async () => {
+  const { moviles: [a, b], base } = await sala('a', 'b')
+  const vista = (resto) => ({ 'vistas/b': { v: '{}', p: 1, n: 1, t: 1, ...resto } })
+  const malas = [
+    { 'meta/fase': 'otra' }, { 'meta/fase': null, 'meta/juego': 'impostor' }, { 'meta/juego': 7 }, { 'meta/juego': 'x'.repeat(41) }, { 'meta/otro': 1 },
+    { 'jugadores/b/color': '#F5822F0' }, { 'jugadores/b/entro': 'ayer' },
+    { publico: { a: 1 } }, { publico: 'x'.repeat(200_001) }, { otro: 'x' },
+    vista({ v: null }), vista({ p: null }), vista({ v: 1 }), vista({ p: 'x' }), vista({ n: 'x' }), vista({ t: 'x' }), vista({ otro: 1 }),
+    { 'anfitrion/estado': 1 }, { anfitrion: 'x' }, { 'anfitrion/otro': 'x' },
+  ]
+  for (const cambios of malas) await assert.rejects(a.transporte.actualizar(base, cambios), /no ha dado permiso/, JSON.stringify(cambios).slice(0, 80))
+  for (const accion of [{ de: 'b', a: '{}' }, { de: 'b', a: '{}', p: 'x' }, { de: 'b', a: '{}', p: 1, otro: 1 }, { de: 'b', p: 1 }]) {
+    await rechazada(b.transporte.empujar(`${base}/acciones`, accion))
+  }
+})
+
 // ── Todo junto ──
 
 test('una partida de El Impostor de principio a fin, con las reglas puestas', async (t) => {
