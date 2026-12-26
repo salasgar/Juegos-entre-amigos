@@ -1,0 +1,57 @@
+/* Teléfono loco (prefijo tl-). El papel y los colores del dibujo son fijos: es la obra de cada uno. */
+.tl-papel { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--radio-s); background: #fff; border: 2px solid var(--borde); }
+.tl-blanco { fill: #6b6684; font-size: 60px; }
+
+.tl-barra { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.tl-encargo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; }
+.tl-encargo > .suave { grid-column: 1 / -1; font-size: 0.9rem; }
+.tl-encargo p { font-size: 1.25rem; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+.tl-emoji { font-size: 2.6rem; margin-right: 8px; vertical-align: middle; }
+
+.tl-dibujar .cuerpo-dentro { gap: 10px; }
+.tl-taller { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+/* Que quepa con los colores y los botones, también en una pantalla baja. */
+.tl-lienzo { width: min(100%, max(210px, 100dvh - 430px)); margin-inline: auto; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.tl-lienzo * { pointer-events: none; }
+.tl-lleno { text-align: center; font-weight: 800; }
+.tl-colores { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.tl-colores button { height: 46px; padding: 0; display: grid; place-items: center; }
+.tl-colores button::before { content: ''; width: min(34px, 90%); aspect-ratio: 1; border-radius: 50%; background: var(--color); box-shadow: 0 0 0 2px var(--borde); }
+.tl-colores button[aria-checked='true']::before { box-shadow: 0 0 0 3px var(--fondo), 0 0 0 6px var(--texto); }
+.tl-herramientas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tl-grosor { min-height: 48px; border-radius: var(--radio-s); background: var(--superficie); box-shadow: inset 0 0 0 2px var(--borde); display: grid; place-items: center; }
+.tl-grosor i { display: block; border-radius: 50%; background: var(--texto); }
+.tl-grosor[aria-pressed='true'] { box-shadow: inset 0 0 0 4px var(--acento); }
+.tl-herramientas .boton { min-height: 48px; margin: 0; }
+
+.tl-mirar { width: min(100%, max(180px, 100dvh - 440px)); margin-inline: auto; }
+
+.tl-cadena { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); list-style: none; padding: 0; margin: 0; }
+.tl-eslabon { display: grid; gap: 8px; justify-items: center; grid-template-columns: minmax(0, 1fr); padding: 12px; border-radius: var(--radio); background: var(--superficie); box-shadow: inset 0 0 0 1px var(--borde); }
+.tl-eslabon .tl-papel { max-width: 300px; margin-inline: auto; }
+.tl-autor { display: flex; align-items: center; gap: 8px; justify-self: start; }
+.tl-bocadillo { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.35rem; font-weight: 800; line-height: 1.2; text-align: center; overflow-wrap: anywhere; text-wrap: balance; max-width: 100%; }
+.tl-bocadillo span:not([aria-hidden]) { min-width: 0; }
+.tl-bocadillo button { flex: none; }
+.tl-elegido { box-shadow: inset 0 0 0 4px var(--acento); }
+.tl-corazon { min-height: 48px; padding: 8px 22px; border-radius: 999px; background: var(--superficie-2); color: var(--texto); font-weight: 800; font-size: 1.1rem; }
+.tl-corazon[aria-pressed='true'] { background: var(--acento); color: var(--sobre-acento); }
+.tl-cuantos { font-size: 1.3rem; overflow-wrap: anywhere; text-align: center; }
+.tl-intacta { display: grid; justify-items: center; font-size: 1.6rem; font-weight: 900; text-align: center; }
+.tl-intacta small { font-size: 1rem; font-weight: 600; }
+.tl-votado { font-weight: 800; min-height: 60px; }
+
+/* Móvil bajo (320×568): todo más junto, para que los colores se vean sin desplazar. */
+@media (max-height: 650px) {
+  .tl-dibujar .cuerpo-dentro, .tl-dibujar .tl-taller { gap: 4px; }
+  .tl-dibujar .tl-barra { min-height: 0; }
+  .tl-dibujar .tl-barra [role='timer'] { zoom: 0.8; }
+  .tl-dibujar .tl-encargo > .suave { display: none; }
+  .tl-dibujar .tl-encargo p { font-size: 1.05rem; }
+  .tl-dibujar .tl-emoji { font-size: 1.6rem; }
+  .tl-lienzo { width: min(100%, max(170px, 100dvh - 400px)); }
+  .tl-colores button { height: 40px; }
+  .tl-grosor, .tl-herramientas .boton { min-height: 42px; }
+  .tl-dibujar + .pie { padding-block: 6px calc(8px + var(--abajo)); }
+  .tl-dibujar + .pie .boton { min-height: 52px; }
+}
