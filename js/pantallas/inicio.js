@@ -16,7 +16,7 @@ export function Inicio() {
           <div class="corro">
             ${EMOJIS.map((emoji, i) => html`
               <span class="avatar-cara" aria-hidden="true" style=${{ background: COLORES[i], '--i': i }}>${emoji}</span>`)}
-            <h1>Juegos<br /><small>entre</small><br />amigos</h1>
+            <h1><span>Juegos</span> <small>entre</small> <span>amigos</span></h1>
           </div>
           <p class="inicio-lema">Trece juegos para jugar juntos, de 4 años en adelante. Solo hacen falta los móviles.</p>
           ${juego && html`

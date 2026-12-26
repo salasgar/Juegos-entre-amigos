@@ -1,10 +1,10 @@
 // Los cuatro niveles por edad.
 
 export const NIVELES = [
-  { n: 1, nombre: 'Peques', edades: '4 a 6 años', icono: '🐣' },
-  { n: 2, nombre: 'Niños', edades: '7 a 11 años', icono: '🛴' },
-  { n: 3, nombre: 'Jóvenes', edades: '12 a 17 años', icono: '🎧' },
-  { n: 4, nombre: 'Adultos', edades: '18 o más', icono: '☕' },
+  { n: 1, nombre: 'Peques', edades: 'De 4 a 6 años', icono: '🐣' },
+  { n: 2, nombre: 'Niños', edades: 'De 7 a 11 años', icono: '🛴' },
+  { n: 3, nombre: 'Jóvenes', edades: 'De 12 a 17 años', icono: '🎧' },
+  { n: 4, nombre: 'Adultos', edades: 'De 18 años en adelante', icono: '☕' },
 ]
 
 export const infoNivel = (n) => NIVELES[n - 1] ?? NIVELES[3]

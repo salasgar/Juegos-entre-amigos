@@ -79,7 +79,7 @@ export function Jugadores() {
         <${Dialogo} titulo=${`Cambiar a ${elEditado.nombre}`} alCerrar=${() => setEditando(null)} prueba="editor">
           <${EditorJugador} jugador=${elEditado} cambiar=${(parcial) => cambiar(elEditado.id, parcial)} />
           <div class="dialogo-botones">
-            <${Boton} tipo="no" prueba="quitar" alTocar=${() => {
+            <${Boton} tipo="secundario" prueba="quitar" alTocar=${() => {
               guardarJugadores(jugadores.filter((j) => j.id !== elEditado.id))
               setEditando(null)
             }}>Quitar<//>
@@ -106,7 +106,7 @@ export function EditorJugador({ jugador, cambiar }) {
             cambiar({ edad, nivel: nivelDeEdad(edad) })
           }} />
       </div>
-      <${Segmentos} etiqueta="Nivel" ayuda=${`Preguntas y retos para ${NIVELES[jugador.nivel - 1].edades}`} valor=${jugador.nivel}
+      <${Segmentos} etiqueta="Nivel" ayuda=${NIVELES[jugador.nivel - 1].edades} valor=${jugador.nivel}
         opciones=${NIVELES.map((n) => ({ valor: n.n, texto: n.nombre }))} alCambiar=${(nivel) => cambiar({ nivel })} prueba="editar-nivel" />
       <div class="editor-rejilla" role="radiogroup" aria-label="Animal">
         ${EMOJIS.map((e) => html`

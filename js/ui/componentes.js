@@ -110,7 +110,7 @@ let ultimoToque = 0
 export function Boton({ tipo = 'principal', grande, icono, alTocar, desactivado, repetible, prueba, etiqueta, clase, children }) {
   function tocar(evento) {
     const ahora = Date.now()
-    if (!repetible && !globalThis.__pruebas && ahora - ultimoToque < 300 && ahora >= ultimoToque) return
+    if (!repetible && !globalThis.__pruebas && ahora - ultimoToque < 350 && ahora >= ultimoToque) return
     ultimoToque = ahora
     sonar('toque')
     alTocar?.(evento)

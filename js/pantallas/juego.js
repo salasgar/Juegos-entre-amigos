@@ -24,11 +24,17 @@ export function Juego({ id }) {
 
 function Antesala({ juego, modulo, jugadores }) {
   const [opciones, cambiar] = useOpciones(juego.id, modulo.motor, jugadores, 'mesa')
+  const [yaJugado] = useState(() => leer(`jugado.${juego.id}`, false)) // las reglas, abiertas solo la primera vez
   return html`
     <${Pantalla} titulo=${juego.nombre} alSalir=${() => ir('/catalogo')} acento=${juego.color}>
       <${Cuerpo}>
         <div class="antesala-portada"><span aria-hidden="true">${juego.icono}</span><p>${juego.lema}</p></div>
-        <${Tarjeta}><h2>Cómo se juega</h2><${Reglas} reglas=${modulo.reglas} /><//>
+        <${Tarjeta}>
+          <details class="antesala-reglas" open=${!yaJugado}>
+            <summary>Cómo se juega</summary>
+            <${Reglas} reglas=${modulo.reglas} />
+          </details>
+        <//>
         ${modulo.Opciones && html`
           <${Tarjeta}>
             <h2>Opciones</h2>
@@ -43,6 +49,7 @@ function Antesala({ juego, modulo, jugadores }) {
 export function empezarPartida(id, motor, jugadores, opciones, { reemplazar = false } = {}) {
   const mesa = crearMesa({ motor, jugadores, opciones })
   guardar('partida', { juego: id, jugadores, opciones, estado: mesa.estado })
+  guardar(`jugado.${id}`, true)
   mesa.cerrar()
   ir('/partida', { reemplazar })
 }

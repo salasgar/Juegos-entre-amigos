@@ -44,7 +44,7 @@ export function ListaJuegos({ n, modo, alElegir }) {
         <li key=${juego.id}>
           <button type="button" class="tarjeta-juego" disabled=${Boolean(motivo) || !comprobado} style=${estiloAcento(juego.color)}
             onClick=${() => alElegir(juego.id)} data-prueba=${`juego-${juego.id}`} data-motivo=${motivo}>
-            <span class="tarjeta-juego-icono" aria-hidden="true">${juego.icono}</span>
+            <span class="tarjeta-juego-icono" aria-hidden="true"><i>${juego.icono}</i></span>
             <span class="tarjeta-juego-texto">
               <strong>${juego.nombre}</strong>
               <span>${juego.lema}</span>

@@ -255,8 +255,8 @@ button:disabled { cursor: default; }
 .interruptor[aria-checked="true"] span { background: var(--si); box-shadow: none; }
 .interruptor[aria-checked="true"] span::after { transform: translateX(30px); background: var(--sobre-si); }
 
-.segmentos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: var(--radio-s); background: var(--fondo-2); box-shadow: inset 0 0 0 2px var(--borde); }
-.segmentos button { min-height: 48px; padding: 4px 6px; border-radius: 11px; font-size: 0.95rem; font-weight: 700; line-height: 1.1; color: var(--texto-suave); }
+.segmentos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min-content, 1fr); gap: 4px; padding: 4px; border-radius: var(--radio-s); background: var(--fondo-2); box-shadow: inset 0 0 0 2px var(--borde); }
+.segmentos button { min-height: 48px; padding: 4px 5px; border-radius: 11px; font-size: 0.92rem; font-weight: 700; line-height: 1.1; color: var(--texto-suave); }
 .segmentos button[aria-checked="true"] { background: var(--acento); color: var(--sobre-acento); }
 
 /* ── Jugadores ── */
@@ -276,6 +276,7 @@ button:disabled { cursor: default; }
 .avatar-s .avatar-cara { --lado: 34px; }
 .avatar-l .avatar-cara { --lado: 76px; }
 .avatar-xl .avatar-cara { --lado: 132px; }
+@media (max-height: 640px) { .avatar-xl .avatar-cara { --lado: 96px; } .cronometro-l { --lado: 140px; } }
 .avatar-nombre { max-width: 100%; font-weight: 800; overflow-wrap: anywhere; line-height: 1.1; text-align: center; }
 
 .ficha {
@@ -403,13 +404,13 @@ button:disabled { cursor: default; }
 /* Inicio: los animales, en corro alrededor del nombre, como los jugadores alrededor de la mesa. */
 .corro { position: relative; display: grid; place-items: center; width: min(330px, 84vw); aspect-ratio: 1; }
 .corro .avatar-cara {
-  --lado: 50px;
+  --lado: min(50px, 13vw);
   --angulo: calc(var(--i) * 30deg);
   position: absolute;
-  transform: rotate(var(--angulo)) translateY(calc(min(330px, 84vw) / -2 + 25px)) rotate(calc(var(--angulo) * -1));
+  transform: rotate(var(--angulo)) translateY(calc(min(330px, 84vw) / -2 + var(--lado) / 2)) rotate(calc(var(--angulo) * -1));
 }
-.corro h1 { font-size: 2.7rem; font-weight: 900; line-height: 0.9; letter-spacing: -0.02em; text-align: center; }
-.corro h1 small { font-size: 1.3rem; letter-spacing: 0; font-weight: 800; }
+.corro h1 { display: grid; gap: 2px; font-size: min(2.7rem, 12vw); font-weight: 900; line-height: 1; letter-spacing: -0.02em; text-align: center; }
+.corro h1 small { font-size: 0.48em; letter-spacing: 0; font-weight: 800; }
 .inicio-lema { max-width: 30ch; color: var(--texto-suave); font-weight: 600; text-wrap: balance; }
 .inicio-seguir { width: 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: center; text-align: left; box-shadow: inset 0 0 0 3px var(--acento); }
 .inicio-seguir-botones { display: grid; }
@@ -447,16 +448,23 @@ button:disabled { cursor: default; }
 .catalogo { display: grid; gap: 12px; }
 .tarjeta-juego { display: grid; grid-template-columns: 76px minmax(0, 1fr); width: 100%; padding: 0; border-radius: var(--radio); overflow: hidden; background: var(--superficie); box-shadow: inset 0 0 0 1px var(--borde); text-align: left; }
 .tarjeta-juego:active:not(:disabled) { transform: scale(0.985); }
+.tarjeta-juego-icono i { font-style: normal; }
 .tarjeta-juego-icono { display: grid; place-items: center; background: var(--acento); font-size: 2.3rem; line-height: 1; }
 .tarjeta-juego-texto { display: grid; gap: 3px; padding: 12px 14px; font-size: 0.95rem; line-height: 1.25; }
 .tarjeta-juego-texto strong { font-size: 1.15rem; font-weight: 800; }
 .tarjeta-juego-texto > span:not(.tarjeta-juego-fichas) { color: var(--texto-suave); }
 .tarjeta-juego-fichas { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 .tarjeta-juego .ficha { padding: 2px 9px; font-size: 0.76rem; }
-.tarjeta-juego:disabled .tarjeta-juego-icono { background: var(--superficie-2); filter: grayscale(0.8); }
+.tarjeta-juego:disabled .tarjeta-juego-icono { background: var(--superficie-2); }
+.tarjeta-juego:disabled .tarjeta-juego-icono i { filter: grayscale(0.85); opacity: 0.75; }
 .tarjeta-juego:disabled strong { color: var(--texto-suave); }
 
 /* Antesala y resultado */
+.antesala-reglas > summary { display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 1.35rem; font-weight: 800; cursor: pointer; list-style: none; }
+.antesala-reglas > summary::-webkit-details-marker { display: none; }
+.antesala-reglas > summary::after { content: "▾"; color: var(--texto-suave); }
+.antesala-reglas[open] > summary::after { content: "▴"; }
+.antesala-reglas[open] > summary { margin-bottom: 12px; }
 .antesala-portada { display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 1.1rem; font-weight: 700; }
 .antesala-portada span { font-size: 4rem; line-height: 1.1; }
 .titular { text-align: center; font-size: clamp(1.6rem, 8vw, 2.2rem); overflow-wrap: anywhere; }
