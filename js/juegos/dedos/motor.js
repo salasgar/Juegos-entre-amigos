@@ -248,6 +248,9 @@ export function instanteBueno(prueba, params) {
   return prueba === 'semaforo' ? params.espera : params.inicios[params.buena]
 }
 
+/** A centésimas, que es como se enseñan: dos tiempos que se ven iguales tienen que empatar. */
+const centesimas = (ms) => Math.round(ms / 10) * 10
+
 /** Lo que ha hecho un jugador, a partir de sus tiempos. */
 export function juzgar(prueba, params, tiempos) {
   const primero = tiempos[0]
@@ -255,7 +258,7 @@ export function juzgar(prueba, params, tiempos) {
     case 'reaccion': {
       if (primero === undefined) return { estado: 'sin', dato: null }
       const bueno = instanteBueno(prueba, params)
-      return primero < bueno ? { estado: 'antes', dato: null } : { estado: 'ok', dato: Math.round(primero - bueno) }
+      return primero < bueno ? { estado: 'antes', dato: null } : { estado: 'ok', dato: centesimas(primero - bueno) }
     }
     case 'toques': {
       const n = tiempos.filter((t) => t <= params.total).length
@@ -265,12 +268,12 @@ export function juzgar(prueba, params, tiempos) {
       if (prueba === 'cuenta') {
         return primero === undefined
           ? { estado: 'sin', dato: null }
-          : { estado: 'ok', dato: Math.round(Math.abs(primero - params.total)) }
+          : { estado: 'ok', dato: centesimas(Math.abs(primero - params.total)) }
       }
       // Suelta a tiempo: el tiempo es el del momento de soltar. Sin él, o después de rebosar, fuera.
       return primero === undefined || primero >= params.total
         ? { estado: 'rebosa', dato: null }
-        : { estado: 'ok', dato: Math.round(params.total - primero) }
+        : { estado: 'ok', dato: centesimas(params.total - primero) }
     }
   }
 }

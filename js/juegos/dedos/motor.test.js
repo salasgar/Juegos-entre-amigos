@@ -237,6 +237,8 @@ test('juzgar y ventajas, caso por caso', () => {
   assert.deepEqual(juzgar('semaforo', { espera: 2000 }, []), { estado: 'sin', dato: null })
   assert.deepEqual(juzgar('cuenta', { total: 5000 }, []), { estado: 'sin', dato: null })
   assert.deepEqual(juzgar('suelta', { total: 6000 }, []), { estado: 'rebosa', dato: null })
+  // Se comparan las centésimas que se enseñan, no los milisegundos.
+  assert.deepEqual(juzgar('cuenta', { total: 5000 }, [5846]), juzgar('cuenta', { total: 5000 }, [4154]))
   assert.deepEqual(conVentaja('reaccion', 400, 1, true), { valor: 150, ventaja: 250 })
   assert.deepEqual(conVentaja('reaccion', 400, 2, true), { valor: 280, ventaja: 120 })
   assert.deepEqual(conVentaja('toques', 10, 1, true), { valor: 16, ventaja: 1.6 })
