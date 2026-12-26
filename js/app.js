@@ -14,6 +14,7 @@ import { casa, useRuta } from './pantallas/rutas.js'
 import { CrearSala, Unirse } from './pantallas/sala-entrada.js'
 import { Sala } from './pantallas/sala.js'
 import { Velada } from './pantallas/velada.js'
+import { registrarServiceWorker } from './pantallas/version.js'
 import { html, render } from './ui/componentes.js'
 
 const RUTAS = [
@@ -59,3 +60,4 @@ document.addEventListener('pointerup', () => {
 }, true)
 
 render(html`<${App} />`, document.getElementById('app'))
+registrarServiceWorker()

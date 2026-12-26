@@ -6,6 +6,7 @@ import { tipoTransporte } from '../red/transporte.js'
 import { Boton, Confirmar, Cuerpo, html, Pie, Tarjeta, useAlmacen, useState } from '../ui/componentes.js'
 import { ir } from './rutas.js'
 import { salaPendiente } from './sala.js'
+import { VersionNueva } from './version.js'
 
 export function Inicio() {
   const partida = useAlmacen('partida', () => leer('partida'))
@@ -23,6 +24,7 @@ export function Inicio() {
             <h1><span>Juegos</span> <small>entre</small> <span>amigos</span></h1>
           </div>
           <p class="inicio-lema">Trece juegos para jugar juntos, de 4 años en adelante. Solo hacen falta los móviles.</p>
+          <${VersionNueva} />
           ${juego && html`
             <${Tarjeta} clase="inicio-seguir" acento=${juego.color}>
               <p><b>${juego.icono} ${juego.nombre}</b><br /><small>Hay una partida a medias</small></p>

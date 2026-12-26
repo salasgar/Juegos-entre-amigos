@@ -46,10 +46,11 @@ export async function prueba(nombre, opciones, pasos) {
  *   reloj      true → reloj que se puede adelantar con `adelantar(ms)`
  *   pestanas   cuántas páginas del mismo navegador (se devuelven en `paginas`)
  *   almacen    más claves guardadas: { ajustes: { voz: false } }
+ *   raiz       otra copia del sitio que servir (para cambiarle cosas sin tocar la de verdad)
  *   ventana    tamaño de la pantalla, { width: 320, height: 568 } (390×844 si no se dice)
  */
-export async function abrir({ ventana = { width: 390, height: 844 }, jugadores = [], ruta = '#/', reloj = false, pestanas = 1, almacen = {}, juegos = {}, uids = [] } = {}) {
-  const servidor = await arrancarServidor()
+export async function abrir({ raiz = RAIZ, ventana = { width: 390, height: 844 }, jugadores = [], ruta = '#/', reloj = false, pestanas = 1, almacen = {}, juegos = {}, uids = [] } = {}) {
+  const servidor = await arrancarServidor(raiz)
   // Con launchServer se puede matar el proceso al acabar: cerrar por las buenas este Chrome tarda 30 s.
   const chrome = await chromium.launchServer({ channel: 'chrome', headless: true })
   const navegador = await chromium.connect(chrome.wsEndpoint())
@@ -200,8 +201,8 @@ function vigilar(pagina, errores) {
   })
 }
 
-async function arrancarServidor() {
-  const proceso = spawn('python3', [join(RAIZ, 'herramientas', 'servir.py'), '0'], { stdio: ['ignore', 'pipe', 'inherit'] })
+async function arrancarServidor(raiz) {
+  const proceso = spawn('python3', [join(raiz, 'herramientas', 'servir.py'), '0'], { stdio: ['ignore', 'pipe', 'inherit'] })
   const parar = () => proceso.kill()
   process.once('exit', parar)
   const url = await new Promise((resolver, rechazar) => {
