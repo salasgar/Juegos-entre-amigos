@@ -86,7 +86,7 @@ export default {
     { p: '¿Qué ingrediente hace que la masa del pan suba?', o: ['La levadura', 'La sal', 'El aceite', 'El agua'], d: 2 },
     { p: '¿Cuántas piezas tiene el juego tangram?', o: ['Siete', 'Cinco', 'Nueve', 'Doce'], d: 2 },
     { p: '¿Cuál es la prueba más larga del atletismo en pista en los Juegos Olímpicos?', o: ['10000 metros', '5000 metros', '3000 metros obstáculos', '1500 metros'], d: 3 },
-    { p: '¿En qué país nació el baloncesto, según su inventor James Naismith?', o: ['Estados Unidos', 'Canadá', 'Inglaterra', 'Australia'], d: 3, e: 'Naismith era canadiense, pero lo inventó en Massachusetts en 1891.' },
+    { p: '¿En qué país inventó James Naismith el baloncesto?', o: ['Estados Unidos', 'Canadá', 'Inglaterra', 'Australia'], d: 3, e: 'Naismith era canadiense, pero lo inventó en Massachusetts en 1891.' },
     { p: '¿Qué ciudad española fue sede de los Juegos Olímpicos de 1992?', o: ['Barcelona', 'Madrid', 'Sevilla', 'Valencia'], d: 3, e: 'Ese mismo año Sevilla celebró la Exposición Universal.' },
     { p: '¿Cuál es el número máximo de puntos de un turno de tres dardos?', o: ['180', '150', '200', '120'], d: 3, e: 'Se consigue con tres triples del 20.' },
     { p: '¿Qué especia da color a una paella tradicional?', o: ['El azafrán', 'La canela', 'El comino', 'La nuez moscada'], d: 3 },
