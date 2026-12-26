@@ -48,7 +48,7 @@ export default {
     { a: '🌊 Mar', b: '🛁 Bañera' },
     { a: '🔥 Fuego', b: '🕯️ Vela' },
     { a: '🌳 Árbol', b: '🌸 Flor' },
-    { a: '⛰️ Montaña', b: '🏝️ Isla' },
+    { a: '⛰️ Montaña', b: '🌋 Volcán' },
 
     { a: '🚗 Coche', b: '🚌 Autobús' },
     { a: '🚂 Tren', b: '✈️ Avión' },
@@ -146,7 +146,7 @@ export default {
     { a: 'Sombra', b: 'Reflejo' },
 
     { a: 'Astronauta', b: 'Piloto' },
-    { a: 'Dentista', b: 'Peluquería' },
+    { a: 'Dentista', b: 'Peluquera' },
     { a: 'Futbolista', b: 'Tenista' },
     { a: 'Detective', b: 'Espía' },
     { a: 'Árbitro', b: 'Entrenador' },
@@ -266,7 +266,7 @@ export default {
     { a: 'Kebab', b: 'Taco' },
     { a: 'Receta', b: 'Instrucciones' },
     { a: 'Paga', b: 'Propina' },
-    { a: 'Rebajas', b: 'Sorteo' },
+    { a: 'Rebajas', b: 'Mercadillo' },
     { a: 'Reciclaje', b: 'Segunda mano' },
   ],
   4: [
