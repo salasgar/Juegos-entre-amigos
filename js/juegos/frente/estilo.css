@@ -1,0 +1,57 @@
+/* En la frente (prefijo fr-) */
+.fr-turno { display: grid; justify-items: center; gap: 8px; max-width: 100%; font-weight: 700; }
+.fr-grande { font-size: 1.5rem; font-weight: 900; }
+
+.fr-opciones { display: grid; gap: 8px; }
+.fr-modos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.fr-modos button {
+  min-height: 48px; padding: 8px; font: inherit; font-weight: 700; color: var(--texto); cursor: pointer;
+  background: var(--superficie-2); border: 2px solid var(--borde); border-radius: var(--radio-s);
+}
+.fr-modos button:last-child { grid-column: 1 / -1; }
+.fr-modos button[aria-checked="true"] { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+
+/* La pantalla en la frente: siempre apaisada. Con el móvil en vertical, se gira el contenido. */
+.fr-lienzo {
+  --fr-paso: #ffa23f;
+  position: fixed; inset: 0; display: flex; align-items: stretch; background: var(--fondo); overflow: hidden;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.fr-girado {
+  inset: auto; top: 50%; left: 50%; width: 100vh; height: 100vw; width: 100dvh; height: 100dvw;
+  transform: translate(-50%, -50%) rotate(var(--giro));
+}
+.fr-zona {
+  flex: 0 0 21%; min-width: 92px; display: grid; align-content: center; justify-items: center; gap: 4px;
+  border: 0; padding: 8px; font: inherit; font-size: 1.3rem; font-weight: 900; color: var(--sobre-si); cursor: pointer;
+}
+.fr-zona b { font-size: 3rem; line-height: 1; }
+.fr-zona:active { filter: brightness(1.15); }
+/* A media altura del borde izquierdo está la ✕ de salir. */
+.fr-zona-paso { background: var(--fr-paso); align-content: end; padding-bottom: 24px; }
+.fr-zona-acierto { background: var(--si); align-content: end; padding-bottom: 24px; }
+.fr-centro {
+  flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 14px;
+}
+/* Con el contenido girado, la ✕ (media altura del borde izquierdo de la pantalla) cae abajo o arriba del centro. */
+.fr-hueco-abajo .fr-centro { padding-bottom: 66px; }
+.fr-hueco-arriba .fr-centro { padding-top: 66px; }
+.fr-carta {
+  flex: 1; align-self: stretch; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; text-align: center;
+}
+.fr-carta p { align-self: stretch; font-weight: 900; line-height: 1.08; text-wrap: balance; flex: none; }
+.fr-emoji { font-size: min(8rem, 28vmin); line-height: 1.15; flex: none; }
+.fr-como { font-weight: 800; color: var(--texto-suave); text-align: center; }
+
+.fr-cuenta { flex: 1; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; font-size: 1.6rem; font-weight: 900; }
+.fr-cuenta b { font-size: min(11rem, 45vmin); line-height: 1; }
+
+.fr-destello {
+  position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; font-size: 3.6rem; font-weight: 900;
+  color: var(--sobre-si); pointer-events: auto;
+}
+.fr-destello-acierto { background: var(--si); }
+.fr-destello-paso { background: var(--fr-paso); }
+
+.fr-lista { list-style: none; padding: 0; display: grid; gap: 6px; justify-items: start; text-align: left; font-weight: 700; }
