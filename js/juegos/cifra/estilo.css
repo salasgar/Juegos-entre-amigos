@@ -54,4 +54,6 @@
   .cf-suma strong { font-size: 1.8rem; }
   .cf-volver { gap: 6px; }
   .cf-volver .boton { min-height: 48px; padding: 4px 6px; font-size: 0.95rem; }
+  .cuerpo:has(.cf-volver) + .pie { padding-top: 6px; padding-bottom: calc(8px + var(--abajo)); }
+  .cuerpo:has(.cf-volver) + .pie .boton { min-height: 52px; font-size: 1.1rem; }
 }

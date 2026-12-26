@@ -16,6 +16,8 @@
   --no: #ff7a76;
   --sobre-no: #330b0a;
   --aviso: #ffd23f;
+  --si-texto: var(--si); /* --si y --no como color de letra: en claro, más oscuros */
+  --no-texto: var(--no);
   --sombra: 0 8px 24px rgb(0 0 0 / 0.35);
   --velo: rgb(8 6 24 / 0.72);
 
@@ -40,6 +42,8 @@
     --si: #2fbf66;
     --no: #f4605b;
     --aviso: #f3b600;
+    --si-texto: #12703a;
+    --no-texto: #b3261e;
     --sombra: 0 8px 24px rgb(60 40 90 / 0.14);
     --velo: rgb(29 26 51 / 0.5);
     color-scheme: light;
@@ -57,6 +61,8 @@
   --si: #2fbf66;
   --no: #f4605b;
   --aviso: #f3b600;
+  --si-texto: #12703a;
+  --no-texto: #b3261e;
   --sombra: 0 8px 24px rgb(60 40 90 / 0.14);
   --velo: rgb(29 26 51 / 0.5);
   color-scheme: light;
@@ -65,7 +71,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  font: 18px/1.4 var(--letra);
+  font: 112.5%/1.4 var(--letra); /* 18 px con la letra normal; crece si el móvil la tiene grande */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -173,7 +179,7 @@ button:disabled { cursor: default; }
   box-shadow: inset 0 0 0 1px var(--borde);
 }
 
-.texto-grande { font-weight: 800; line-height: 1.15; text-wrap: balance; overflow-wrap: break-word; max-width: 100%; }
+.texto-grande { font-weight: 800; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
 .texto-grande-xl { font-size: clamp(2.4rem, 13vw, 3.6rem); }
 .texto-grande-l { font-size: clamp(1.9rem, 9.4vw, 2.7rem); }
 .texto-grande-m { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
@@ -241,7 +247,7 @@ button:disabled { cursor: default; }
 .campo::placeholder { color: var(--texto-suave); opacity: 1; font-weight: 500; }
 .campo:focus { outline: none; border-color: var(--acento); }
 
-.fila-opcion { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; text-align: left; }
+.fila-opcion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; text-align: left; }
 .fila-opcion-columna { flex-direction: column; align-items: stretch; gap: 8px; }
 .fila-opcion-texto { display: grid; font-weight: 700; }
 .fila-opcion-texto small { font-weight: 500; }
@@ -259,7 +265,7 @@ button:disabled { cursor: default; }
 .interruptor[aria-checked="true"] span::after { transform: translateX(30px); background: var(--sobre-si); }
 
 .segmentos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min-content, 1fr); gap: 4px; padding: 4px; border-radius: var(--radio-s); background: var(--fondo-2); box-shadow: inset 0 0 0 2px var(--borde); }
-.segmentos button { min-height: 48px; padding: 4px 5px; border-radius: 11px; font-size: 0.92rem; font-weight: 700; line-height: 1.1; color: var(--texto-suave); }
+.segmentos button { min-height: 48px; padding: 4px 5px; border-radius: 11px; font-size: min(0.92rem, 4.2vw); font-weight: 700; line-height: 1.1; color: var(--texto-suave); }
 .segmentos button[aria-checked="true"] { background: var(--acento); color: var(--sobre-acento); }
 
 /* ── Jugadores ── */
@@ -319,7 +325,7 @@ button:disabled { cursor: default; }
 .selector-jugador .avatar-cara { --lado: 60px; }
 .selector-jugador-denso .avatar-cara { --lado: 50px; }
 .selector-nombre { font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
-.selector-jugador-denso .selector-nombre { font-size: 0.86rem; }
+.selector-jugador-denso .selector-nombre { font-size: min(0.86rem, 3.5vw); }
 .selector-jugador button[aria-pressed="true"] { background: var(--superficie-2); box-shadow: inset 0 0 0 5px var(--color); }
 .selector-jugador button[aria-pressed="true"] .selector-nombre::after { content: " ✓"; }
 .selector-jugador button:disabled { opacity: 0.4; }
@@ -429,15 +435,15 @@ button:disabled { cursor: default; }
 .grupo { display: grid; gap: 8px; }
 .grupo li { display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 10px; border-radius: var(--radio); background: var(--superficie); box-shadow: inset 0 0 0 1px var(--borde); }
 .grupo-quien { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0; text-align: left; }
-.grupo-quien strong { min-width: 0; overflow-wrap: anywhere; line-height: 1.1; }
+.grupo-quien strong { min-width: 0; overflow-wrap: anywhere; line-height: 1.1; font-size: min(1rem, 4.3vw); }
 .grupo-nivel { flex: none; min-height: 48px; padding: 0 2px; }
 .grupo-orden { flex: none; display: flex; }
-.grupo-orden button { width: 36px; height: 48px; padding: 0; font-size: 0.85rem; color: var(--texto-suave); }
+.grupo-orden button { width: 40px; height: 48px; padding: 0; font-size: 0.85rem; color: var(--texto-suave); }
 .grupo-orden button:disabled { opacity: 0.25; }
 .ficha-nivel { min-height: 34px; box-shadow: inset 0 0 0 1px var(--borde); }
 
 .editor-jugador { display: grid; gap: 16px; }
-.editor-campos { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 10px; }
+.editor-campos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 80px); gap: 10px; }
 .editor-rejilla { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
 .editor-rejilla button { display: grid; place-items: center; min-height: 48px; padding: 0; border-radius: 14px; font-size: 1.6rem; line-height: 1; }
 .editor-rejilla i { width: 32px; height: 32px; border-radius: 50%; }
@@ -450,6 +456,8 @@ button:disabled { cursor: default; }
 .catalogo-grupo .avatar-cara { box-shadow: 0 0 0 2px var(--fondo); }
 .catalogo-grupo b { flex: none; font-size: 0.95rem; color: var(--texto-suave); text-decoration: underline; text-underline-offset: 4px; }
 .catalogo { display: grid; gap: 12px; }
+.catalogo-titulo { font-size: 0.95rem; font-weight: 800; color: var(--texto-suave); padding: 6px 4px 0; }
+.ficha-peques { box-shadow: inset 0 0 0 2px var(--si); }
 .tarjeta-juego { display: grid; grid-template-columns: 76px minmax(0, 1fr); width: 100%; padding: 0; border-radius: var(--radio); overflow: hidden; background: var(--superficie); box-shadow: inset 0 0 0 1px var(--borde); text-align: left; }
 .tarjeta-juego:active:not(:disabled) { transform: scale(0.985); }
 .tarjeta-juego-icono i { font-style: normal; }

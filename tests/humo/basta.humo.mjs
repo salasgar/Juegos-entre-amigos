@@ -18,7 +18,16 @@ await prueba('¡Basta! en un móvil', { jugadores: grupo([4, 1, 2]), ruta: '#/ju
   // Con el reloj parado, la pantalla se repinta al adelantarlo.
   const tocar = async (cual) => { await app.tocar(cual); await adelantar(100) }
   const { parar } = reloj(app)
-  const ver = (prueba) => pagina.locator(`[data-prueba="${prueba}"]`).waitFor()
+  // Con el reloj parado no corren los temporizadores con los que Preact carga y pinta (el módulo del juego llega cuando
+  // llega): se empuja el reloj a poquitos hasta que aparezca lo que se espera.
+  const ver = async (prueba) => {
+    const buscado = pagina.locator(`[data-prueba="${prueba}"]`)
+    for (let i = 0; i < 200 && !(await buscado.isVisible()); i++) {
+      await adelantar(20)
+      await new Promise((seguir) => setTimeout(seguir, 30))
+    }
+    await buscado.waitFor()
+  }
   await captura(pagina, 'mesa-1-antesala', CARPETA)
   for (let i = 0; i < 4; i++) await tocar('fallos-menos')
   await captura(pagina, 'mesa-2-opciones', CARPETA)

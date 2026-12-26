@@ -73,7 +73,7 @@
 .sb-todos button.sb-yo { box-shadow: inset 0 0 0 2px var(--acento); }
 .sb-nombre { overflow-wrap: anywhere; line-height: 1.1; }
 .sb-si, .sb-no { font-size: 1.2rem; font-weight: 900; text-align: center; }
-.sb-si { color: var(--si); }
-.sb-no { color: var(--no); }
+.sb-si { color: var(--si-texto); }
+.sb-no { color: var(--no-texto); }
 .sb-ganados { font-size: 0.85rem; text-align: right; color: var(--texto-suave); white-space: nowrap; }
 .sb-todos b { text-align: right; font-variant-numeric: tabular-nums; }

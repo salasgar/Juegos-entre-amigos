@@ -3,7 +3,7 @@ import { enumerar } from '../../nucleo/texto.js'
 import { vibrar } from '../../nucleo/vibracion.js'
 import {
   Avatar, Aviso, Boton, BotonVoz, CampoTexto, clases, Contador, Cronometro, Cuerpo, Ficha, html, Marcador, Pie, Segmentos,
-  Tarjeta, useEffect, useState,
+  Tarjeta, useEffect, useLayoutEffect, useState,
 } from '../../ui/componentes.js'
 import { Espera, ListaHechos } from '../../ui/espera.js'
 import { MAXIMO } from './motor.js'
@@ -39,7 +39,8 @@ const ConAyuda = ({ yo }) => yo?.nivel === 1 && html`<${Aviso} icono="🤝">Aqu�
 
 function Escribir({ vista, yo, jugadores, enviar, modo, esAnfitrion, reloj }) {
   const [texto, setTexto] = useState('')
-  useEffect(() => {
+  // De efecto «layout»: el campo se vacía a la vez que sale el aviso, sin llevarse lo que ya se esté escribiendo.
+  useLayoutEffect(() => {
     if (!vista.yaSupo) return
     setTexto('')
     sonar('acierto')

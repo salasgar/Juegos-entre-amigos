@@ -23,9 +23,6 @@
 .sala-juego > span { font-size: 2.8rem; line-height: 1.1; }
 .sala-juego > div { min-width: 0; }
 
-/* En una sala no pintan nada los juegos de un solo móvil. */
-.sala-catalogo li:has([data-motivo="Solo con un móvil"]) { display: none; }
-
 .sala-sin-conexion { flex: none; padding: 10px 16px; background: var(--aviso); color: #1d1a33; font-size: 0.95rem; font-weight: 700; text-align: center; }
 
 @media (max-width: 370px) {

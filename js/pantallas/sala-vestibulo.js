@@ -25,7 +25,7 @@ export function Vestibulo({ codigo, sesion, salir }) {
       <${Pantalla} titulo="¿A qué jugamos?" alSalir=${() => setEligiendo(false)}>
         <${Cuerpo}>
           <div class="sala-catalogo">
-            <${ListaJuegos} n=${jugadores.length} modo="sala" alElegir=${(id) => { anfitrion.elegirJuego(id, leer(`opciones.${id}`, {})); setEligiendo(false) }} />
+            <${ListaJuegos} n=${jugadores.length} hayPeques=${jugadores.some((j) => j.nivel === 1)} modo="sala" alElegir=${(id) => { anfitrion.elegirJuego(id, leer(`opciones.${id}`, {})); setEligiendo(false) }} />
           </div>
         <//>
       <//>`

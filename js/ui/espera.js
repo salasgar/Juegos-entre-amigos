@@ -23,7 +23,7 @@ export const ListaHechos = ({ jugadores, hechos }) => html`
     ${jugadores.map((j) => {
       const hecho = hechos.includes(j.id)
       return html`
-        <li key=${j.id} class=${clases(hecho && 'activo')} style=${hecho ? undefined : 'opacity: 0.6'} data-hecho=${hecho ? 'si' : 'no'} data-nombre=${j.nombre}>
+        <li key=${j.id} class=${clases(hecho && 'activo')} style=${hecho ? undefined : 'opacity: 0.7'} data-hecho=${hecho ? 'si' : 'no'} data-nombre=${j.nombre}>
           <${Avatar} jugador=${j} tamano="s" />
           <span class="lista-nombre">${j.nombre}</span>
           <b aria-label=${hecho ? 'Listo' : 'Falta'}>${hecho ? '✓' : '…'}</b>

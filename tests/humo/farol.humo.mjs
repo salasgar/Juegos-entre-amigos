@@ -120,6 +120,7 @@ await prueba('El Farol en una sala', { sala: true, jugadores: grupo([4, 3, 2, 1]
       if (ronda === 1 && nombre === 'Hugo') {
         await escribir(p, verdad)
         await prueba$(p, 'era-verdad').waitFor()
+        await p.waitForFunction(() => document.querySelector('[data-prueba="farol"]')?.value === '')
       }
       if (ronda === 1 && nombre === 'Ana') await captura(p, 'sala-1-escribir', CARPETA)
       // Leo y Maximiliano escriben lo mismo.
