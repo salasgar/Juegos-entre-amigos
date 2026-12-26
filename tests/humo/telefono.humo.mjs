@@ -124,6 +124,11 @@ await prueba('Teléfono loco en una sala', { sala: true, jugadores: grupo([4, 1,
         if (paso === 1 && nombre === 'Leo') await captura(p, 'sala-4-dibujar-peque', CARPETA)
         if (paso === 3 && nombre === 'Maximiliano') await captura(p, 'sala-7-dibujar-desde-texto', CARPETA)
         if (paso === 3 && nombre === 'Hugo') return // no le da a «Listo»
+        if (paso === 1 && nombre === 'Leo') { // recarga a medias: sigue en su sitio y con su dibujo
+          await p.reload()
+          await p.locator(LIENZO).waitFor()
+          assert.equal(await trazos(p), '2')
+        }
       } else {
         if (paso === 2 && nombre === 'Leo') await captura(p, 'sala-5-escribir-peque', CARPETA)
         await p.locator(CAMPO).fill(`Un gato muy raro según ${nombre}`)
