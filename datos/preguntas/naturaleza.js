@@ -20,7 +20,7 @@ export default {
     { p: '¿Qué le gusta comer al conejo?', o: ['🥕 La zanahoria', '🍕 La pizza', '🍭 Los caramelos', '🧀 El queso'], d: 2 },
     { p: '¿Dónde guardan los pájaros sus huevos?', o: ['🪺 En un nido', '🚗 En un coche', '🛁 En la bañera', '👟 En un zapato'], d: 2 },
     { p: '¿Qué se pone uno cuando hace mucho frío?', o: ['🧥 El abrigo', '🩳 El bañador', '🕶️ Las gafas', '🩴 Las chanclas'], d: 2 },
-    { p: '¿Qué sale a veces después de la lluvia?', o: ['🌈 El arcoíris', '🌋 Un volcán', '🏖️ La arena', '⭐ Una estrella de mar'], d: 2 },
+    { p: '¿Qué sale a veces después de la lluvia?', o: ['🌈 El arcoíris', '🌋 Un volcán', '🏖️ La arena', '⭐ Una estrella'], d: 2 },
     { p: '¿En qué se convierte una oruga?', o: ['🦋 En mariposa', '🐸 En rana', '🐦 En pájaro', '🕷️ En araña'], d: 3 },
     { p: '¿Qué animal tiene ocho brazos?', o: ['🐙 El pulpo', '🦀 El cangrejo', '🐟 El pez', '🐢 La tortuga'], d: 3 },
     { p: '¿Qué bicho tiene ocho patas?', o: ['🕷️ La araña', '🐜 La hormiga', '🐝 La abeja', '🐞 La mariquita'], d: 3 },
