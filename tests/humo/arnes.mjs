@@ -39,13 +39,14 @@ export async function prueba(nombre, opciones, pasos) {
 
 /**
  * Abre la aplicación. Opciones:
+ *   juegos     { id: 'código de su index.js' } → juegos de mentira que sustituyen a los de verdad
  *   jugadores  perfiles que ya están en el móvil (ver `grupo`)
  *   ruta       por dónde se entra: '#/', '#/juego/patata'…
  *   reloj      true → reloj que se puede adelantar con `adelantar(ms)`
  *   pestanas   cuántas páginas del mismo navegador (se devuelven en `paginas`)
  *   almacen    más claves guardadas: { ajustes: { voz: false } }
  */
-export async function abrir({ jugadores = [], ruta = '#/', reloj = false, pestanas = 1, almacen = {} } = {}) {
+export async function abrir({ jugadores = [], ruta = '#/', reloj = false, pestanas = 1, almacen = {}, juegos = {} } = {}) {
   const servidor = await arrancarServidor()
   // Con launchServer se puede matar el proceso al acabar: cerrar por las buenas este Chrome tarda 30 s.
   const chrome = await chromium.launchServer({ channel: 'chrome', headless: true })
@@ -61,6 +62,9 @@ export async function abrir({ jugadores = [], ruta = '#/', reloj = false, pestan
     for (const [clave, valor] of Object.entries(datos)) localStorage.setItem(`ja.${clave}`, JSON.stringify(valor))
   }, { datos: { sembrado: true, jugadores, ...almacen } })
   if (reloj) await contexto.clock.install()
+  for (const [id, codigo] of Object.entries(juegos)) {
+    await contexto.route(`**/js/juegos/${id}/index.js`, (r) => r.fulfill({ contentType: 'text/javascript', body: codigo }))
+  }
 
   const paginas = []
   for (let i = 0; i < pestanas; i++) {

@@ -105,3 +105,61 @@ await prueba('Plataforma: doce jugadores y pantalla pequeña', { jugadores: grup
   await pagina.goto(app.url + '#/')
   await captura(pagina, 'inicio-pequena', CARPETA)
 })
+
+// Un juego de mentira con lo que Cinco Segundos no usa: pantallas privadas con cortina, un tiempo que empieza al
+// destaparla, pantalla completa y otra unidad en la clasificación.
+const JUGUETE = `
+  import { Boton, Cuerpo, html, Pie, TextoGrande } from '../../ui/componentes.js'
+  const motor = {
+    id: 'impostor',
+    opcionesPorDefecto: () => ({}),
+    crear: ({ jugadores }) => ({ ids: jugadores.map((j) => j.id), secretos: {}, fin: null, visto: false }),
+    aQuienToca: (e) => { const id = e.ids.find((x) => !(x in e.secretos)); return id ? { id, privado: true } : null },
+    aplicar(e, a, ctx) {
+      const toca = motor.aQuienToca(e)?.id ?? null
+      if (a.tipo === 'destapar' && a.de === toca) return { ...e, fin: ctx.ahora + 60000 }
+      if (a.tipo === 'elegir' && toca && a.de === toca) return { ...e, fin: null, secretos: { ...e.secretos, [toca]: a.n } }
+      if (a.tipo === 'tarde' && e.fin && ctx.ahora >= e.fin) return { ...e, fin: null, secretos: { ...e.secretos, [toca]: 0 } }
+      if (a.tipo === 'ver' && !toca) return { ...e, visto: true }
+      return e
+    },
+    vistaDe: (e, id) => ({ final: !motor.aQuienToca(e), mio: id }),
+    plazo: (e) => (e.fin ? { fin: e.fin, accion: { tipo: 'tarde' } } : null),
+    terminado: (e) => e.visto,
+    puntuaciones: (e) => e.secretos,
+    unidad: () => ['título', 'títulos'],
+  }
+  const Vista = ({ vista, yo, enviar }) => vista.final
+    ? html\`<\${Boton} alTocar=\${() => enviar({ tipo: 'ver' })} prueba="ver">Ver el final<//>\`
+    : html\`<\${Cuerpo} centrado><\${TextoGrande}>Secreto de \${yo.nombre}<//><//>
+        <\${Pie}><\${Boton} alTocar=\${() => enviar({ tipo: 'elegir', n: yo.nivel })} prueba="elegir">Elegir<//><//>\`
+  export { motor, Vista }
+  export const reglas = ['De mentira.']
+  export const pantallaCompleta = (vista) => vista.final`
+
+await prueba('Plataforma: cortina, tiempo privado y pantalla completa',
+  { jugadores: grupo([4, 1, 2]), ruta: '#/juego/impostor', reloj: true, juegos: { impostor: JUGUETE } }, async (app) => {
+    const { pagina, tocar, esperarTexto, adelantar } = app
+    await tocar('empezar')
+    await esperarTexto('Pasa el móvil a')
+    await captura(pagina, 'cortina', CARPETA)
+    await adelantar(70_000) // con la cortina puesta no corre el tiempo
+    await tocar('cortina')
+    await esperarTexto('Secreto de Ana')
+    await pagina.reload()
+    await tocar('cortina') // al recargar, vuelve a taparse
+    await tocar('elegir')
+    await tocar('cortina')
+    await esperarTexto('Secreto de Leo')
+    await adelantar(61_000) // se le acaba el tiempo y pasa al siguiente
+    await tocar('cortina')
+    await esperarTexto('Secreto de Maximiliano')
+    await tocar('elegir')
+    await captura(pagina, 'pantalla-completa', CARPETA)
+    assert.equal(await pagina.locator('.cabecera').count(), 0)
+    await tocar('salir')
+    await tocar('confirmar-no')
+    await tocar('ver')
+    await esperarTexto('¡Gana Ana!')
+    await esperarTexto('4 títulos')
+  })
