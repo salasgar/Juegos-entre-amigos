@@ -109,6 +109,7 @@ function crearServidor() {
         /** Se corta la conexión: el servidor escribe lo que se le había dejado dicho. */
         caer() {
           red.conectado = false
+          for (const mirar of red.alCambiarConexion ?? []) mirar(false) // como el SDK: primero se entera de que no hay red
           servidor.forzar([...red.avisos])
           red.avisos.clear()
         },
@@ -153,6 +154,7 @@ function crearSDK(servidor, uid, red, errorDeEntrada) {
       }
     }
     // Lo de .info llega antes de que onValue vuelva, como en el SDK cuando ya tiene el dato.
+    if (ruta === '.info/connected') (red.alCambiarConexion ??= new Set()).add(mirar)
     if (ruta in especiales()) empezar()
     else setImmediate(empezar)
     return () => { activa = false; baja() }

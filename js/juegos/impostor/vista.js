@@ -106,7 +106,7 @@ function Voto({ vista, yo, jugadores, jugador, enviar, modo, esAnfitrion }) {
     <//>
     <${Pie}>
       ${votado
-        ? html`<p class="centro im-votado" data-prueba="votado">Has votado a ${elegido === yo.id ? 'ti' : jugador(elegido).nombre} ✓<br />
+        ? html`<p class="centro im-votado" data-prueba="votado">${elegido === yo.id ? 'Te has votado' : `Has votado a ${jugador(elegido).nombre}`} ✓<br />
             <small>Puedes cambiarlo hasta que voten todos</small></p>`
         : html`<${Boton} grande desactivado=${!elegido} alTocar=${() => enviar({ tipo: 'votar', id: elegido })} prueba="votar">
             ${!elegido ? 'Elige a alguien' : elegido === yo.id ? 'Votarme a mí' : `Votar a ${jugador(elegido).nombre}`}

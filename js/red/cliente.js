@@ -34,8 +34,10 @@ export function crearCliente({ transporte, codigo, uid, alCambiar = () => {} }) 
   })
   escuchar('jugadores', (valor) => {
     jugadores = listaDeJugadores(valor)
-    const estoy = jugadores.some((j) => j.id === uid)
-    if (estoy && !dentro) presentarse() // ha recargado la página: sigue en su sitio
+    const yo = jugadores.find((j) => j.id === uid)
+    const estoy = Boolean(yo)
+    // Ha recargado la página (sigue en su sitio), o el aviso de una caída vieja llega cuando ya ha vuelto.
+    if (estoy && (!dentro || (conectado && !yo.conectado))) presentarse()
     if (dentro && visto && !estoy) anularCaida?.() // lo han quitado: que al cerrar la página no deje restos
     visto ||= estoy
   })
@@ -109,14 +111,18 @@ export function crearCliente({ transporte, codigo, uid, alCambiar = () => {} }) 
     /** Deja la sala. A mitad de partida conserva el sitio, por si vuelve; si no, desaparece de la lista. */
     salir() {
       const enPartida = ['partida', 'cargando'].includes(situacion())
-      if (dentro && meta) {
+      const estaba = dentro
+      dentro = false // antes de escribir: que la propia escritura no vuelva a presentarlo
+      if (estaba && meta) {
         transporte.escribir(`${base}/jugadores/${uid}${enPartida ? '/conectado' : ''}`, enPartida ? false : null).catch(fallo)
       }
       parar()
     },
     /** Se va de la pantalla sin despedirse (atrás del navegador): sale como desconectado y puede volver. */
     ausentarse() {
-      if (activo && dentro && meta && jugadores?.some((j) => j.id === uid)) {
+      const estaba = dentro
+      dentro = false
+      if (activo && estaba && meta && jugadores?.some((j) => j.id === uid)) {
         transporte.escribir(`${base}/jugadores/${uid}/conectado`, false).catch(fallo)
       }
       parar()

@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core'
 import { COLORES, EMOJIS } from '../../js/nucleo/jugadores.js'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
-const ESPERA = 8000
+const ESPERA = Number(process.env.HUMO_ESPERA_MS) || 8000
 const NOMBRES = ['Ana', 'Leo', 'Maximiliano', 'Hugo', 'Inés', 'Pablo', 'Vera', 'Bruno', 'Olga', 'Nico', 'Sara', 'Iker']
 
 /** Perfiles inventados con esos niveles: grupo([4, 1, 2]). El tercero tiene un nombre largo a propósito. */
@@ -46,15 +46,16 @@ export async function prueba(nombre, opciones, pasos) {
  *   reloj      true → reloj que se puede adelantar con `adelantar(ms)`
  *   pestanas   cuántas páginas del mismo navegador (se devuelven en `paginas`)
  *   almacen    más claves guardadas: { ajustes: { voz: false } }
+ *   ventana    tamaño de la pantalla, { width: 320, height: 568 } (390×844 si no se dice)
  */
-export async function abrir({ jugadores = [], ruta = '#/', reloj = false, pestanas = 1, almacen = {}, juegos = {}, uids = [] } = {}) {
+export async function abrir({ ventana = { width: 390, height: 844 }, jugadores = [], ruta = '#/', reloj = false, pestanas = 1, almacen = {}, juegos = {}, uids = [] } = {}) {
   const servidor = await arrancarServidor()
   // Con launchServer se puede matar el proceso al acabar: cerrar por las buenas este Chrome tarda 30 s.
   const chrome = await chromium.launchServer({ channel: 'chrome', headless: true })
   const navegador = await chromium.connect(chrome.wsEndpoint())
   const errores = []
   const contexto = await navegador.newContext({
-    viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-ES', colorScheme: 'dark',
+    viewport: ventana, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-ES', colorScheme: 'dark',
   })
   contexto.setDefaultTimeout(ESPERA)
   await contexto.addInitScript(({ datos }) => {

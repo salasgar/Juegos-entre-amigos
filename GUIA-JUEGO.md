@@ -353,6 +353,8 @@ await prueba('Patata caliente', { jugadores: grupo([4, 1, 2]), ruta: '#/juego/pa
   si algo se sale por los lados. **Ábrelas y míralas.**
 - En las pruebas la voz «acaba» a los 150 ms y los toques seguidos cuentan todos. Con `reloj: true`, la hora sigue
   corriendo sola y además se puede adelantar.
+- El arnés espera 8 s como mucho a cada cosa. Con el equipo cargado: `HUMO_ESPERA_MS=40000 npm run humo`.
+- Otra pantalla: `prueba(nombre, { ventana: { width: 320, height: 568 } }, …)`.
 - Otros selectores: `tocar('.mi-clase')`, `tocar('[data-nombre="Leo"]')` o `pagina.locator(…).tap()`.
 
 ## 10. Salas

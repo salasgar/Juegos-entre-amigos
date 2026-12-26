@@ -112,6 +112,9 @@ function Prueba({ vista, jugadores, enviar }) {
   const suelta = prueba === 'suelta'
   useFotograma()
   const m = useRef(null)
+  // Con «Salir» o la ayuda delante, la prueba no corre: al quitarlos empieza de nuevo, con los mismos parámetros.
+  const tapada = Boolean(document.querySelector('dialog[open]'))
+  if (tapada) m.current = null
   m.current ??= {
     montada: ahora(),
     inicio: suelta ? null : ahora(), // cuándo empezó la prueba
@@ -129,7 +132,7 @@ function Prueba({ vista, jugadores, enviar }) {
 
   // ¿Ha acabado? Se mira en cada fotograma.
   useEffect(() => {
-    if (d.enviado) return
+    if (d.enviado || tapada) return
     if (d.inicio === null) {
       const todos = jugadores.every((j) => j.id in d.dedos)
       if (todos || ahora() - d.montada >= ESPERA_DEDOS) {

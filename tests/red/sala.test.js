@@ -274,3 +274,14 @@ test('sin conexión se avisa, y al volver llega lo que se mandó', async () => {
   assert.equal(s.clientes[0].foto().jugadores[2].conectado, true)
   assert.equal(s.clientes[2].foto().vista.mio, 3)
 })
+
+test('un aviso de caída que llega tarde no deja como desconectado a quien está dentro', async () => {
+  const s = await montar()
+  const otra = await s.mundo.pestana('u2') // la conexión vieja del mismo jugador
+  await otra.transporte.escribir(`salas/${s.codigo}/jugadores/u2/conectado`, false)
+  await calma()
+  assert.equal(s.clientes[0].foto().jugadores[1].conectado, true)
+  s.clientes[1].ausentarse() // irse a propósito sí cuenta
+  await calma()
+  assert.equal(s.clientes[0].foto().jugadores[1].conectado, false)
+})

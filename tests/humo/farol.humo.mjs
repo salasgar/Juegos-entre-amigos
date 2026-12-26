@@ -70,7 +70,8 @@ await prueba('El Farol en un móvil', { jugadores: grupo([4, 1, 2]), ruta: '#/ju
         await captura(pagina, 'mesa-2-escribir', CARPETA)
         await escribir(pagina, verdad.toLowerCase())
         await prueba$(pagina, 'era-verdad').waitFor()
-        assert.equal(await prueba$(pagina, 'farol').inputValue(), '')
+        // El campo se vacía en un efecto, después de pintar el aviso: con el equipo cargado tarda, así que se espera.
+        await pagina.waitForFunction(() => document.querySelector('[data-prueba="farol"]')?.value === '')
         await captura(pagina, 'mesa-3-era-la-verdad', CARPETA)
         await pagina.reload()
         await turno(nombre)
