@@ -16,7 +16,7 @@ export default {
     c(2, '🐠', 'Animal del mar'), c(2, '🦁', 'Animal salvaje'), c(2, '🐦', 'Ave'), c(2, '🌷', 'Flor o planta'),
     c(2, '🔨', 'Herramienta'), c(2, '🫀', 'Parte del cuerpo'), c(2, '🪑', 'Mueble'), c(2, '🎲', 'Juego'),
     c(2, '🏬', 'Tienda o lugar del barrio'), c(2, '🎒', 'Cosa que va en una mochila'), c(2, '🧳', 'Cosa para ir de viaje'),
-    c(2, '😊', 'Cómo puede ser una persona'), c(2, '🏃', 'Verbo (algo que se hace)'), c(2, '🥗', 'Ingrediente de una ensalada o un guiso'),
+    c(2, '😊', 'Cómo es un buen amigo'), c(2, '🏃', 'Verbo (algo que se hace)'), c(2, '🥗', 'Ingrediente de una ensalada o un guiso'),
     c(2, '🎪', 'Lugar para pasarlo bien'), c(2, '🌦️', 'Algo del tiempo o del cielo'), c(2, '🎁', 'Regalo que te gustaría'),
 
     c(3, '🌊', 'Río, mar o lago'), c(3, '🏛️', 'Personaje histórico'), c(3, '🎻', 'Instrumento musical'),
