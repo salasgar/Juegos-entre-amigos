@@ -1,0 +1,42 @@
+/* El Impostor (prefijo im-) */
+.im-secreta {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 230px;
+  padding: 16px;
+  border-radius: var(--radio);
+  background: repeating-linear-gradient(45deg, var(--superficie), var(--superficie) 14px, var(--superficie-2) 14px, var(--superficie-2) 28px);
+  box-shadow: inset 0 0 0 3px var(--acento);
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-align: center;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.im-secreta > span:not(.im-tapa, .im-emoji) { padding: 4px 12px; border-radius: 999px; background: var(--superficie); }
+.im-secreta-visible { background: var(--acento); color: var(--sobre-acento); }
+.im-secreta strong { font-size: clamp(1.7rem, 9.5vw, 2.8rem); line-height: 1.1; font-weight: 900; text-wrap: balance; overflow-wrap: anywhere; }
+.im-tapa { font-size: 3.4rem; line-height: 1.1; }
+.im-emoji { font-size: 4.6rem; line-height: 1.1; }
+.im-secreta-pequena { grid-auto-flow: column; justify-content: center; gap: 10px; min-height: 72px; padding: 10px 14px; font-size: 0.95rem; box-shadow: inset 0 0 0 2px var(--acento); }
+.im-secreta-pequena .im-tapa, .im-secreta-pequena .im-emoji { font-size: 1.8rem; }
+.im-secreta-pequena strong { font-size: 1.5rem; }
+
+.im-empieza { font-size: 1.35rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.im-tanda { font-size: 1.6rem; }
+.im-votado { font-weight: 800; min-height: 60px; }
+
+.im-culpable { display: flex; align-items: center; justify-content: center; gap: 16px; box-shadow: inset 0 0 0 3px var(--acento); }
+.im-culpable p, .im-palabras p { display: grid; min-width: 0; font-weight: 700; }
+.im-culpable strong { font-size: clamp(1.4rem, 7vw, 2rem); line-height: 1.1; overflow-wrap: anywhere; }
+.im-palabras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: center; }
+.im-palabras strong { font-size: 1.25rem; line-height: 1.15; overflow-wrap: anywhere; }
+
+.im-votos { display: grid; gap: 6px; }
+.im-votos li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 1.8em; align-items: center; gap: 8px; min-height: 46px; padding: 4px 10px 4px 6px; border-radius: var(--radio-s); background: var(--superficie); font-size: 0.92rem; font-weight: 700; }
+.im-votos .im-bien { box-shadow: inset 0 0 0 2px var(--si); }
+.im-quien { display: flex; align-items: center; gap: 7px; min-width: 0; line-height: 1.1; overflow-wrap: anywhere; }
+.im-votos b { text-align: right; }
