@@ -1,0 +1,56 @@
+// Arranque: tema, desbloqueo del sonido con el primer toque y la pantalla que diga la dirección.
+import { ajustes } from './nucleo/ajustes.js'
+import { suscribir } from './nucleo/almacen.js'
+import { desbloquear } from './nucleo/sonido.js'
+import { desbloquearVoz } from './nucleo/voz.js'
+import { Ajustes } from './pantallas/ajustes.js'
+import { Catalogo } from './pantallas/catalogo.js'
+import { Inicio } from './pantallas/inicio.js'
+import { Juego } from './pantallas/juego.js'
+import { Jugadores } from './pantallas/jugadores.js'
+import { Partida } from './pantallas/partida.js'
+import { Resultado } from './pantallas/resultado.js'
+import { casa, useRuta } from './pantallas/rutas.js'
+import { Velada } from './pantallas/velada.js'
+import { html, render } from './ui/componentes.js'
+
+const RUTAS = [
+  ['/', Inicio],
+  ['/jugadores', Jugadores],
+  ['/catalogo', Catalogo],
+  ['/juego/:id', Juego],
+  ['/partida', Partida],
+  ['/resultado', Resultado],
+  ['/marcador', Velada],
+  ['/ajustes', Ajustes],
+]
+
+function App() {
+  const ruta = useRuta()
+  for (const [patron, Pagina] of RUTAS) {
+    const datos = casa(patron, ruta)
+    if (datos) return html`<${Pagina} key=${ruta} ...${datos} />`
+  }
+  return html`<${Inicio} />`
+}
+
+function ponerTema() {
+  const { tema } = ajustes()
+  document.documentElement.dataset.tema = tema
+  const fondo = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim()
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', fondo)
+}
+
+ponerTema()
+suscribir('ajustes', ponerTema)
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', ponerTema)
+
+// iPhone solo deja sonar y hablar después de un toque, y a veces vuelve a dormir el audio: se intenta en cada uno.
+let vozLista = false
+document.addEventListener('pointerup', () => {
+  desbloquear()
+  if (!vozLista) desbloquearVoz()
+  vozLista = true
+}, true)
+
+render(html`<${App} />`, document.getElementById('app'))

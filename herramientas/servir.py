@@ -33,10 +33,16 @@ class Servidor(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class ServidorConCola(http.server.ThreadingHTTPServer):
+    # El navegador pide decenas de módulos a la vez: con la cola de 5 que trae Python, rechazaría algunos.
+    request_queue_size = 128
+    daemon_threads = True
+
+
 def principal():
     puerto = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
     manejador = functools.partial(Servidor, directory=RAIZ)
-    with http.server.ThreadingHTTPServer(("127.0.0.1", puerto), manejador) as servidor:
+    with ServidorConCola(("127.0.0.1", puerto), manejador) as servidor:
         print(f"http://127.0.0.1:{servidor.server_address[1]}/", flush=True)
         try:
             servidor.serve_forever()

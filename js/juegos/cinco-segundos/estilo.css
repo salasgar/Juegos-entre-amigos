@@ -1,0 +1,9 @@
+/* Cinco Segundos (prefijo cs-) */
+.cs-turno { display: grid; justify-items: center; gap: 10px; max-width: 100%; font-weight: 700; }
+.cs-ultimo { font-weight: 800; }
+.cs-condicion { display: grid; justify-items: center; gap: 4px; max-width: 100%; }
+.cs-condicion > p:first-of-type { font-size: 1.4rem; font-weight: 600; color: var(--texto-suave); }
+.cs-condicion b { color: var(--texto); font-weight: 900; }
+.cs-emoji { font-size: 5rem; line-height: 1.15; }
+.cs-espera { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 180px; font-weight: 700; }
+.cs-espera span { font-size: 3.4rem; line-height: 1.2; animation: latido 1s infinite; }
