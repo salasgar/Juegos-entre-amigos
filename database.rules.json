@@ -1,0 +1,71 @@
+{
+  "rules": {
+    "salas": {
+      "$codigo": {
+        ".write": "auth != null && ((!newData.exists() && data.child('meta/anfitrion').val() === auth.uid) || ((!data.child('meta').exists() || data.child('meta/creada').val() < now - 43200000) && newData.child('meta/anfitrion').val() === auth.uid && newData.child('meta/creada').val() > now - 3600000 && !newData.child('jugadores').exists() && !newData.child('publico').exists() && !newData.child('vistas').exists() && !newData.child('acciones').exists() && !newData.child('anfitrion').exists()))",
+        ".validate": "$codigo.matches(/^[BCDFGHJKLMNPRSTVWXZ]{4}$/) && newData.hasChildren(['meta'])",
+        "meta": {
+          ".read": "auth != null",
+          ".write": "auth != null && data.child('anfitrion').val() === auth.uid && newData.exists()",
+          ".validate": "newData.hasChildren(['anfitrion', 'creada', 'fase'])",
+          "anfitrion": { ".validate": "newData.val() === auth.uid" },
+          "creada": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+          "fase": { ".validate": "newData.val() === 'vestibulo' || newData.val() === 'partida' || newData.val() === 'resultado'" },
+          "juego": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "$otro": { ".validate": false }
+        },
+        "jugadores": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && data.parent().parent().child('meta').exists() && (auth.uid === $uid || data.parent().parent().child('meta/anfitrion').val() === auth.uid)",
+            ".validate": "newData.hasChildren(['nombre', 'nivel'])",
+            "nombre": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20" },
+            "nivel": { ".validate": "newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4" },
+            "color": { ".validate": "newData.isString() && newData.val().length <= 7" },
+            "emoji": { ".validate": "newData.isString() && newData.val().length <= 16" },
+            "conectado": { ".validate": "newData.isBoolean()" },
+            "entro": { ".validate": "newData.isNumber()" },
+            "$otro": { ".validate": false }
+          }
+        },
+        "publico": {
+          ".read": "auth != null",
+          ".write": "auth != null && data.parent().child('meta/anfitrion').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length <= 200000"
+        },
+        "vistas": {
+          ".write": "auth != null && data.parent().child('meta/anfitrion').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['v', 'p'])",
+            "v": { ".validate": "newData.isString() && newData.val().length <= 200000" },
+            "p": { ".validate": "newData.isNumber()" },
+            "n": { ".validate": "newData.isNumber()" },
+            "t": { ".validate": "newData.isNumber()" },
+            "$otro": { ".validate": false }
+          }
+        },
+        "acciones": {
+          ".read": "auth != null && data.parent().child('meta/anfitrion').val() === auth.uid",
+          ".write": "auth != null && !newData.exists() && data.parent().child('meta/anfitrion').val() === auth.uid",
+          "$clave": {
+            ".write": "auth != null && ((!newData.exists() && data.parent().parent().child('meta/anfitrion').val() === auth.uid) || (!data.exists() && newData.child('de').val() === auth.uid && data.parent().parent().child('jugadores').hasChild(auth.uid)))",
+            ".validate": "newData.hasChildren(['de', 'a', 'p'])",
+            "de": { ".validate": "newData.val() === auth.uid" },
+            "a": { ".validate": "newData.isString() && newData.val().length <= 20000" },
+            "p": { ".validate": "newData.isNumber()" },
+            "$otro": { ".validate": false }
+          }
+        },
+        "anfitrion": {
+          ".read": "auth != null && data.parent().child('meta/anfitrion').val() === auth.uid",
+          ".write": "auth != null && data.parent().child('meta/anfitrion').val() === auth.uid",
+          ".validate": "newData.hasChildren(['estado'])",
+          "estado": { ".validate": "newData.isString() && newData.val().length <= 5000000" },
+          "$otro": { ".validate": false }
+        },
+        "$otro": { ".validate": false }
+      }
+    }
+  }
+}
