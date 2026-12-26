@@ -1,0 +1,57 @@
+/* La Cifra (prefijo cf-) */
+.cf-ronda { text-align: center; font-weight: 700; }
+.cf-quien { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.cf-turno { font-size: clamp(1.5rem, 8vw, 2.2rem); line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.cf-anterior { display: flex; align-items: center; gap: 10px; }
+
+.cf-cabeza { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; justify-items: center; gap: 8px; }
+.cf-objetivo, .cf-mejor { display: grid; justify-items: center; text-align: center; font-weight: 700; line-height: 1.1; }
+.cf-objetivo span, .cf-mejor span { font-size: 0.85rem; color: var(--texto-suave); }
+.cf-objetivo { min-width: 130px; padding: 8px 14px; border-radius: var(--radio); background: var(--superficie); box-shadow: inset 0 0 0 4px var(--acento); }
+.cf-objetivo strong { font-size: clamp(2.6rem, 15vw, 4rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.cf-mejor strong { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.cf-bolas { display: grid; grid-template-columns: repeat(5, 12px); gap: 4px; padding-top: 4px; }
+.cf-bolas i { width: 12px; height: 12px; border-radius: 50%; background: var(--texto); }
+
+.cf-fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cf-ficha { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 76px; padding: 6px; border: 0; border-radius: var(--radio); background: var(--superficie); box-shadow: inset 0 0 0 2px var(--borde), 0 3px 0 var(--borde); color: var(--texto); font: inherit; font-size: 2rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; touch-action: manipulation; }
+.cf-nueva { box-shadow: inset 0 0 0 3px var(--acento), 0 3px 0 var(--borde); }
+.cf-ficha.cf-elegida, .cf-op.cf-elegida { background: var(--acento); color: var(--sobre-acento); box-shadow: inset 0 0 0 3px var(--texto); }
+.cf-peque .cf-ficha { min-height: 112px; font-size: 2.4rem; }
+.cf-dado { display: grid; grid-template-columns: repeat(3, 11px); grid-auto-rows: 11px; gap: 3px; }
+.cf-punto { border-radius: 50%; background: currentColor; }
+.cf-suma { text-align: center; font-size: 1.3rem; font-weight: 700; }
+.cf-suma strong { font-size: 2.4rem; vertical-align: -4px; }
+
+.cf-ops { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.cf-op { min-height: 62px; border: 0; border-radius: var(--radio); background: var(--superficie-2); color: var(--texto); font: inherit; font-size: 2.2rem; font-weight: 800; line-height: 1; touch-action: manipulation; }
+.cf-op:disabled { opacity: 0.45; }
+.cf-volver { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cf-error { padding: 8px 12px; border-radius: var(--radio-s); box-shadow: inset 0 0 0 2px var(--aviso); text-align: center; font-weight: 700; }
+.cf-cuentas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cf-cuentas li { padding: 3px 10px; border-radius: var(--radio-s); background: var(--superficie-2); font-variant-numeric: tabular-nums; }
+
+.cf-tuyo { font-size: 1.6rem; font-weight: 900; text-align: center; }
+.cf-resultado { display: grid; gap: 6px; text-align: center; }
+.cf-exacto { box-shadow: inset 0 0 0 3px var(--si); }
+.cf-fila { display: flex; align-items: center; gap: 8px; text-align: left; }
+.cf-nombre { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cf-gana { font-size: 1.5rem; }
+.cf-solucion { display: grid; gap: 4px; padding-top: 6px; border-top: 1px solid var(--borde); }
+
+/* Móviles bajos (320×568): el tablero entero a la vista sin desplazarse. */
+@media (max-height: 640px) {
+  .cf-quien { display: none; }
+  .cf-objetivo { padding: 4px 12px; }
+  .cf-objetivo strong { font-size: 2.4rem; }
+  .cf-bolas, .cf-bolas i { gap: 3px; }
+  .cf-fichas, .cf-ops { gap: 6px; }
+  .cf-ficha { min-height: 52px; font-size: 1.6rem; }
+  .cf-op { min-height: 48px; font-size: 1.7rem; }
+  .cf-fichas.cf-peque { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cf-peque .cf-ficha { min-height: 80px; font-size: 1.6rem; padding: 4px 0; }
+  .cf-peque .cf-dado { grid-template-columns: repeat(3, 8px); grid-auto-rows: 8px; gap: 2px; }
+  .cf-suma strong { font-size: 1.8rem; }
+  .cf-volver { gap: 6px; }
+  .cf-volver .boton { min-height: 48px; padding: 4px 6px; font-size: 0.95rem; }
+}
