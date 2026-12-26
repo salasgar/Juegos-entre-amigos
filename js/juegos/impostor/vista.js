@@ -33,7 +33,7 @@ function PalabraSecreta({ palabra, alVer, pequena }) {
       onContextMenu=${(e) => e.preventDefault()}>
       ${visible
         ? html`${emoji && html`<span class="im-emoji" aria-hidden="true">${emoji}</span>`}<strong data-prueba="palabra-vista">${texto}</strong>`
-        : html`<span class="im-tapa" aria-hidden="true">🤫</span><span>${pequena ? 'Mantén pulsado para ver tu palabra' : 'Mantén pulsado aquí para ver tu palabra'}</span>`}
+        : html`<span class="im-tapa" aria-hidden="true">🤫</span><span>${pequena ? 'Mi palabra (mantén pulsado)' : 'Mantén pulsado aquí para ver tu palabra'}</span>`}
     </button>`
 }
 

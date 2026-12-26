@@ -16,7 +16,7 @@
   touch-action: none;
   -webkit-touch-callout: none;
 }
-.im-secreta > span:not(.im-tapa, .im-emoji) { padding: 4px 12px; border-radius: 999px; background: var(--superficie); }
+.im-secreta > span:not(.im-tapa, .im-emoji) { padding: 6px 14px; border-radius: var(--radio-s); background: var(--superficie); text-wrap: balance; }
 .im-secreta-visible { background: var(--acento); color: var(--sobre-acento); }
 .im-secreta strong { font-size: clamp(1.7rem, 9.5vw, 2.8rem); line-height: 1.1; font-weight: 900; text-wrap: balance; overflow-wrap: anywhere; }
 .im-tapa { font-size: 3.4rem; line-height: 1.1; }

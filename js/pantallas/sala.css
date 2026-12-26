@@ -27,3 +27,9 @@
 .sala-catalogo li:has([data-motivo="Solo con un móvil"]) { display: none; }
 
 .sala-sin-conexion { flex: none; padding: 10px 16px; background: var(--aviso); color: #1d1a33; font-size: 0.95rem; font-weight: 700; text-align: center; }
+
+@media (max-width: 370px) {
+  .sala-invitacion { grid-template-columns: minmax(0, 1fr) 112px; gap: 10px; padding: 12px; }
+  .sala-qr { width: 112px; height: 112px; }
+  .sala-codigo strong { font-size: 2.1rem; }
+}

@@ -72,7 +72,7 @@ export default {
 
 **`accion`**: `{ tipo, de, anfitrion, …datos }`. `de` y `anfitrion` los pone la plataforma, no la vista: `de` es el id de
 quien la envía, o `null` si viene de la pantalla común o de un plazo; `anfitrion` es `true` si viene de quien dirige la
-partida (en mesa, siempre).
+partida (en mesa, siempre; en sala, el jugador que la ha creado) o de un plazo.
 - Una acción que no toca (fase equivocada, jugador equivocado, datos raros) **se ignora: devuelve el mismo `estado`**,
   la misma referencia. Nunca lances una excepción.
 - No te fíes de los datos: comprueba tipos y rangos de lo que manda la vista.
@@ -242,6 +242,8 @@ Se importan todos de `../../ui/componentes.js`, junto con `html` y los hooks (`u
 | `Confirmar` | `<${Confirmar} titulo="¿Seguro?" texto="…" si="Borrar" no="Volver" alAceptar=${fn} alCerrar=${fn} />` |
 | `Aviso` | `<${Aviso} tipo="error">…<//>` — `info`, `exito`, `error` |
 
+En `../../ui/espera.js`, para los juegos con sala: `Espera` y `ListaHechos` (apartado 10).
+
 `Pantalla`, `Cortina` y `Reglas` son de la plataforma: no las uses en un juego.
 
 Hooks propios: `useLectura(texto, { activa, alAcabar })` lee en voz alta (apartado 4); `useRestante(fin, reloj)` da los
@@ -355,7 +357,93 @@ await prueba('Patata caliente', { jugadores: grupo([4, 1, 2]), ruta: '#/juego/pa
 
 ## 10. Salas
 
-Pendiente de la tarea 02.
+En una sala cada jugador tiene su móvil. El motor corre **solo en el del anfitrión** (quien ha creado la sala, que también
+juega): recibe las acciones de todos y manda a cada uno su vista. El código, el vestíbulo, las reconexiones, el resultado
+y la velada los pone la plataforma. El ejemplo de referencia es `js/juegos/impostor/`: motor y vista, los dos modos.
+
+**El motor es el mismo que en mesa.** Lo que cambia:
+
+- `modo` es `'sala'` en `crear`, `opcionesPorDefecto`, la `Vista` y las `Opciones`. Guárdalo en el estado.
+- **Las fases en que cada uno hace lo suyo son simultáneas**: llegan acciones de todos, en cualquier orden. `aQuienToca` no
+  se consulta y no hay cortina ni acción `destapar`.
+- `accion.de` es siempre quien la ha enviado: fíate de él y no de un id que venga en los datos. Nunca es `null` (salvo en
+  los plazos): si una acción la puede mandar «cualquiera desde la pantalla común» en mesa, en sala decide quién.
+- **Toda fase que espere a que respondan todos la tiene que poder cerrar el anfitrión** con `{ tipo: 'forzar' }`, porque
+  un móvil se queda sin batería. Quien no ha respondido se queda sin respuesta, y el motor tiene que seguir bien. Un
+  `plazo` no lo sustituye: hacen falta los dos si hay tiempo.
+- **Pasar de pantalla** (siguiente ronda, siguiente pregunta) es cosa del anfitrión: `accion.anfitrion ? … : estado`.
+- `yo` nunca es `null` en la vista, y `vistaDe(estado, null)` no se usa en sala.
+- Los ids de los jugadores son otros (largos y sin sentido): no los pintes ni supongas su forma.
+- Los jugadores de una partida no cambian: quien llega tarde espera, y quien se va conserva su sitio por si vuelve.
+
+```js
+// motor: cada uno contesta cuando quiere; al contestar el último, o si lo dice el anfitrión, se sigue
+case 'voto/votar': return votar(estado, accion.de, accion.id)
+case 'voto/forzar': return accion.anfitrion ? aResultado(estado) : estado
+```
+
+**Vistas sin secretos y pequeñas.** La vista viaja por la red a ese móvil, y cualquiera puede abrirla con las herramientas
+del navegador: lo que un jugador no debe saber no puede estar en ella. Para enseñar quién falta, manda los ids de quienes
+han contestado, nunca lo que han contestado. Se manda entera cada vez que cambia: sin repetir lo que no cambia ni lo que
+ya no se usa. De 1 a 5 KB es lo normal; el tope, 200 KB (una vista) y 20 KB (una acción). Las vistas viajan como texto
+JSON: los `null`, las listas y los objetos vacíos llegan tal cual.
+
+**La vista en sala.** Recibe además `esAnfitrion`: los botones de seguir y de forzar solo salen si es `true`; a los demás
+se les dice a qué se espera. Cuando un jugador ya ha hecho lo suyo:
+
+```js
+import { Espera, ListaHechos } from '../../ui/espera.js'
+
+if (modo === 'sala' && vista.listos.includes(yo.id)) return html`
+  <${Espera} jugadores=${jugadores} hechos=${vista.listos} esAnfitrion=${esAnfitrion}
+    alForzar=${() => enviar({ tipo: 'forzar' })}>lo que quieras encima de la lista<//>`
+```
+
+`Espera` es la pantalla entera (cuántos faltan, la lista con ✓ y, para el anfitrión, «Seguir sin esperar»); admite `titulo` y
+`forzar` (el texto del botón). `ListaHechos` es solo la lista. `enviar` no espera respuesta: la pantalla cambia cuando
+llega la vista nueva, en unas décimas. Si hace falta que un botón no se pulse dos veces, que el motor ignore la segunda.
+
+Dos `useState` que dan guerra en sala: la misma pantalla sigue montada de una ronda a otra (en mesa la cortina la
+desmonta). Pon al componente de la fase una `key` con la fase y la ronda, como hace `Vista` en `impostor/vista.js`.
+
+**Recorrido por `impostor/`.**
+- `motor.js`: fases `palabra → pistas → voto → resultado`. En mesa, `aQuienToca` da el primero que falta en `palabra` y en
+  `voto`, con `privado: true`; en sala esas mismas acciones (`listo`, `votar`) llegan en cualquier orden y **el motor no
+  distingue los modos**. `vistaDe` da a cada uno su palabra, y la vista del impostor tiene la misma forma que las demás.
+- `vista.js`: un componente por fase para los dos modos; `modo` y `esAnfitrion` solo cambian textos y botones.
+- `motor.test.js`: `sinSecretos` recorre la vista de cada jugador antes de cada acción y falla si encuentra lo ajeno. La
+  misma partida se juega en los dos modos.
+
+**Pruebas del motor en sala**: `simular(motor, { modo: 'sala', … })`, con `partida.enviar(accion, 'j3')` en un orden que no sea
+el de la lista, y `partida.enviar({ tipo: 'forzar' }, 'j1', { anfitrion: true })` con respuestas sin dar. Comprueba también que
+`forzar` de quien no es el anfitrión se ignora.
+
+**Prueba de humo en sala**: `prueba` con `sala: true` abre una pestaña por jugador, crea la sala y mete a todos. El primero es
+el anfitrión, y los ids son `j1`, `j2`…
+
+```js
+await prueba('Mi juego en una sala', { sala: true, jugadores: grupo([4, 1, 2]), juego: 'mi-juego' },
+  async ({ pagina, paginas, tocarEn, de, enTodas }) => {
+    await tocarEn(0, 'rondas-menos')                        // 0, 'Ana' o 'j1': la anfitriona, que es también `pagina`
+    await tocarEn(0, 'empezar')
+    await enTodas(async (p, jugador) => {                   // en cada pestaña, de una en una
+      await p.locator('[data-prueba="listo"]').tap()
+    })
+    await tocarEn('Leo', 'jugador-j1')
+    await captura(de('Leo'), 'voto', 'NN-mi-juego')
+    await de('Leo').reload()                                // sigue en su sitio
+    for (const p of paginas) await p.locator('[data-prueba="podio"]').waitFor()
+  })
+```
+
+Con `reloj: true`, `adelantar` mueve el reloj de todas las pestañas a la vez. Para verlo a mano: `npm run servir`, abre
+`http://127.0.0.1:8765/` en varias pestañas, crea una sala en una y entra con el código en las demás. **Cada pestaña es un
+jugador** y recargarla no lo cambia; comparten el perfil recordado, así que hay que escribir el nombre en cada una. Con
+`?local` en la dirección las salas van siempre entre pestañas, aunque haya Firebase configurado (así van las pruebas).
+
+**Por dentro**, por si hay que buscar un fallo: `js/red/transporte.js` (la interfaz y lo que cumple cualquier transporte),
+`transporte-local.js`, `transporte-firebase.js`, `sala.js` (los datos de una sala y su código), `anfitrion.js` (corre el motor)
+y `cliente.js` (lo que ve un móvil). Las pantallas, en `js/pantallas/sala*.js`. Ningún juego los toca.
 
 ## 11. Trampas
 
@@ -375,6 +463,8 @@ Pendiente de la tarea 02.
 
 - [ ] Las reglas de la ficha del juego están todas, sin añadidos.
 - [ ] `reglas`: de 4 a 8 frases cortas que entiende un niño de 10 años, y dicen qué hacer con los peques.
+- [ ] Si tiene sala: una partida entera en `simular` y otra en el navegador con `sala: true`; `forzar` cierra cada fase que
+  espera a todos, y solo lo puede hacer el anfitrión.
 - [ ] Funciona con el mínimo y el máximo de jugadores del registro, con niveles mezclados y con un nivel 1.
 - [ ] Un peque puede jugar su parte sin leer (o las reglas dicen que juega con ayuda).
 - [ ] Ninguna fase se puede quedar atascada: siempre hay un botón o un plazo que la cierra.
