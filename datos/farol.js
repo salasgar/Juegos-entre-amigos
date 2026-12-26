@@ -313,7 +313,7 @@ export default {
       f: ['Neptuno', 'Saturno', 'Marte'], fuente: 'NASA' },
     { tipo: 'dato', p: 'El satélite más grande del sistema solar es ___', r: 'Ganímedes',
       f: ['Titán', 'la Luna', 'Calisto'], fuente: 'NASA' },
-    { tipo: 'dato', p: 'El planeta Neptuno se encontró gracias antes a los ___ que al telescopio', r: 'cálculos',
+    { tipo: 'dato', p: 'Antes de verlo con un telescopio, se supo dónde estaba Neptuno gracias a unos ___', r: 'cálculos',
       f: ['mapas antiguos', 'marineros', 'meteoritos'], fuente: 'Historia de la astronomía: Le Verrier, 1846' },
     { tipo: 'dato', p: 'El edificio del Museo del Prado se pensó como gabinete de ___', r: 'Historia Natural',
       f: ['mapas', 'relojes', 'monedas'], fuente: 'Museo del Prado: historia del edificio' },
