@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+tests/humo/capturas/
+__pycache__/

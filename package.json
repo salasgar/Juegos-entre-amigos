@@ -1,0 +1,15 @@
+{
+  "name": "juegos-entre-amigos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Juegos de mesa sin mesa: solo hacen falta los móviles. Este fichero existe solo para las pruebas; la web no se compila.",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\" \"js/**/*.test.js\" \"datos/**/*.test.js\"",
+    "humo": "node tests/humo/correr.mjs",
+    "servir": "python3 herramientas/servir.py 8765"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
