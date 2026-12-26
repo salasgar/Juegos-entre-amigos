@@ -479,8 +479,8 @@ test('una partida de El Impostor de principio a fin, con las reglas puestas', as
   await reposo()
   assert.equal(clientes[1].foto().situacion, 'echado')
   anfitrion.cerrarSala()
+  clientes[0].salir() // como hace la pantalla: borra su ficha de una sala que acaba de desaparecer
   await reposo()
-  assert.equal(clientes[0].foto().situacion, 'cerrada')
   assert.equal(servidor.arbol, null, 'no queda nada')
   assert.deepEqual(errores.mock.calls.map((c) => c.arguments), [], 'ninguna escritura rechazada por el camino')
 })

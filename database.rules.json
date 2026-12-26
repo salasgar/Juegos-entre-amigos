@@ -17,7 +17,7 @@
         "jugadores": {
           ".read": "auth != null",
           "$uid": {
-            ".write": "auth != null && data.parent().parent().child('meta').exists() && (auth.uid === $uid || data.parent().parent().child('meta/anfitrion').val() === auth.uid)",
+            ".write": "auth != null && ((auth.uid === $uid && (!newData.exists() || data.parent().parent().child('meta').exists())) || data.parent().parent().child('meta/anfitrion').val() === auth.uid)",
             ".validate": "newData.hasChildren(['nombre', 'nivel'])",
             "nombre": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20" },
             "nivel": { ".validate": "newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4" },
