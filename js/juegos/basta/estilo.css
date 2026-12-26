@@ -1,0 +1,46 @@
+/* ¡Basta! (prefijo bs-) */
+.bs-arriba { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.bs-arriba-texto { flex: 1; display: grid; justify-items: start; gap: 4px; min-width: 0; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.bs-escribir .bs-arriba { position: sticky; top: -8px; z-index: 2; margin: -8px 0 0; padding: 8px 0; background: var(--fondo); }
+.bs-letra { flex: none; display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--acento); color: var(--sobre-acento); font-size: 2.2rem; font-weight: 900; line-height: 1; }
+.bs-letra-grande { width: 120px; height: 120px; border-radius: 30px; font-size: 5rem; }
+.bs-corte { color: var(--texto); background: var(--superficie-2); border-radius: var(--radio-s); padding: 4px 10px; box-shadow: inset 0 0 0 2px var(--aviso); }
+.bs-campo { display: grid; gap: 2px; }
+.bs-campo .campo { scroll-margin-top: 110px; }
+.bs-campo .etiqueta { font-size: 1rem; color: var(--texto); }
+.bs-mal { font-weight: 700; color: var(--texto); }
+.bs-mal::before { content: "⚠️ "; }
+.bs-extra { font-weight: 700; color: var(--texto-suave); }
+.bs-pie { flex: none; }
+.bs-pie .pie { padding-top: 8px; }
+.bs-boton-basta { font-size: 1.6rem; min-height: 68px; }
+
+.bs-ayuda { font-size: 0.92rem; }
+.bs-lista { display: grid; gap: 6px; }
+.bs-fila { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 12px 6px 8px; border-radius: var(--radio-s); background: var(--superficie); color: var(--texto); text-align: left; box-shadow: inset 0 0 0 1px var(--borde); }
+.bs-fila:disabled { cursor: default; }
+.bs-protestada { box-shadow: inset 0 0 0 3px var(--no); }
+.bs-medio { display: grid; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.bs-medio small { color: var(--texto-suave); font-weight: 600; }
+.bs-medio strong { font-size: 1.15rem; }
+.bs-cero .bs-medio strong { text-decoration: line-through; }
+.bs-fila b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.bs-bono { font-weight: 800; }
+
+.bs-categoria { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%; }
+.bs-categoria strong { min-width: 0; font-size: clamp(1.4rem, 7vw, 2rem); font-weight: 900; line-height: 1.1; text-wrap: balance; overflow-wrap: break-word; }
+.bs-emoji { font-size: 2.6rem; line-height: 1; }
+.bs-empieza, .bs-cualquiera { font-size: 1.35rem; font-weight: 700; }
+.bs-que { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; }
+.bs-quien { display: grid; justify-items: center; gap: 4px; max-width: 100%; }
+.bs-quien strong { font-size: 1.8rem; line-height: 1.1; overflow-wrap: anywhere; }
+/* En pantallas bajas, todo más junto: la cuenta atrás tiene que verse sin desplazar. */
+@media (max-height: 640px) {
+  .bs-letra-grande { width: 84px; height: 84px; font-size: 3.4rem; }
+  .bs-emoji { font-size: 1.8rem; }
+  .bs-turno .cuerpo-dentro { gap: 6px; }
+  .bs-turno .bs-quien { grid-auto-flow: column; align-items: center; gap: 10px; }
+  .bs-turno .avatar-l .avatar-cara { --lado: 40px; }
+  .bs-turno .bs-letra { width: 40px; height: 40px; border-radius: 12px; font-size: 1.6rem; }
+  .bs-turno .cronometro-m { --lado: 68px; }
+}
