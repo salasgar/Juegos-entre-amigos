@@ -90,7 +90,7 @@ function useSesion(codigo) {
   useEffect(() => {
     const s = ref.current = { foto: null, cliente: null, anfitrion: null, error: '' }
     let vigente = true
-    let arrancado = false
+    let soltarTurno = null
 
     function fallar(error) {
       console.error('La sala no funciona:', error)
@@ -109,14 +109,15 @@ function useSesion(codigo) {
         alCambiar() {
           s.foto = s.cliente.foto()
           repintar()
-          if (!s.foto.esAnfitrion || arrancado) return
-          arrancado = true
+          if (!s.foto.esAnfitrion || soltarTurno) return
           const cargarMotor = async (id) => (await cargarJuego(id))?.motor ?? null
-          crearAnfitrion({ transporte, codigo, uid, cargarMotor }).then((anfitrion) => {
-            if (!vigente) return anfitrion.parar()
-            s.anfitrion = anfitrion
-            repintar()
-          }).catch(fallar)
+          soltarTurno = pedirTurno(`ja.${codigo}.${uid}`, () => {
+            crearAnfitrion({ transporte, codigo, uid, cargarMotor }).then((anfitrion) => {
+              if (!vigente) return anfitrion.parar()
+              s.anfitrion = anfitrion
+              repintar()
+            }).catch(fallar)
+          })
         },
       })
     }).catch(fallar)
@@ -124,10 +125,32 @@ function useSesion(codigo) {
     return () => {
       vigente = false
       s.anfitrion?.parar()
+      soltarTurno?.()
       s.cliente?.ausentarse()
     }
   }, [codigo, intento])
   return { ...ref.current, reintentar }
+}
+
+/**
+ * Si el anfitrión abre la sala en dos pestañas, solo una puede llevar la partida: la otra espera a que se cierre la
+ * primera. Llama a `hacer` cuando toque y devuelve la función para dejar el sitio.
+ */
+function pedirTurno(nombre, hacer) {
+  let soltar = () => {}
+  if (!navigator.locks) {
+    hacer()
+    return soltar
+  }
+  const corte = new AbortController()
+  navigator.locks.request(nombre, { signal: corte.signal }, () => new Promise((resolver) => {
+    soltar = resolver
+    hacer()
+  })).catch(() => {}) // se ha ido antes de que le tocara
+  return () => {
+    corte.abort()
+    soltar()
+  }
 }
 
 const NoHay = ({ codigo }) => html`
