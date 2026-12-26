@@ -11,6 +11,7 @@ const reglas = [
   'Cada persona tiene un reto de su nivel. A los peques el móvil se lo lee, y mientras tanto la mecha no corre.',
   'Cuando suene el tic-tac rápido, queda muy poco. A quien le explote, pierde la ronda.',
   'Cada ronda, un punto para todos menos para quien ha explotado. Gana quien más tenga.',
+  'Con «Eliminación», cada explosión quita una de tus tres vidas y gana quien aguante hasta el final.',
 ]
 
 export { motor, Opciones, reglas, Vista }

@@ -82,9 +82,9 @@ function Turno({ vista, quien, despues, reto, enviar }) {
 function Explosion({ vista, quien, jugadores, enviar }) {
   return html`
     <${Cuerpo} centrado key="explosion">
-      <div class="pt-boom" aria-hidden="true">💥</div>
+      <div class=${vista.vidas ? 'pt-compacta' : ''}><div class="pt-boom" aria-hidden="true">💥</div></div>
       <${TextoGrande}>Le ha explotado a ${quien.nombre}<//>
-      <${Avatar} jugador=${quien} tamano="l" />
+      ${!vista.vidas && html`<${Avatar} jugador=${quien} tamano="l" />`}
       ${vista.vidas
         ? html`
           <ul class="pt-lista">
