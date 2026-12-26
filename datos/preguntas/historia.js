@@ -35,7 +35,7 @@ export default {
   2: [
     { p: '¿En qué año llegó Cristóbal Colón a América?', o: ['En 1492', 'En 1812', 'En 1215', 'En 1700'], d: 1 },
     { p: '¿Dónde pintaban animales las personas de la Prehistoria?', o: ['En las cuevas', 'En los libros', 'En las monedas', 'En las ventanas'], d: 1 },
-    { p: '¿Qué pueblo de la Antigüedad construyó las pirámides de Guiza?', o: ['Los egipcios', 'Los romanos', 'Los vikingos', 'Los chinos'], d: 1 },
+    { p: '¿Qué pueblo de la Antigüedad momificaba a sus reyes, los faraones?', o: ['Los egipcios', 'Los romanos', 'Los vikingos', 'Los chinos'], d: 1 },
     { p: '¿Cómo se llamaban los reyes del antiguo Egipto?', o: ['Faraones', 'Césares', 'Sultanes', 'Zares'], d: 1 },
     { p: '¿Qué época es anterior a la invención de la escritura?', o: ['La Prehistoria', 'La Edad Media', 'La Edad Moderna', 'El Renacimiento'], d: 1 },
     { p: '¿Qué idioma hablaban los antiguos romanos?', o: ['El latín', 'El italiano', 'El griego', 'El árabe'], d: 1 },
@@ -49,7 +49,7 @@ export default {
     { p: '¿Qué ciudad romana quedó enterrada por la erupción del Vesubio?', o: ['Pompeya', 'Atenas', 'Cartago', 'Tarraco'], d: 2 },
     { p: '¿Qué reina de Castilla apoyó el viaje de Colón?', o: ['Isabel I', 'Juana I', 'Isabel II', 'Urraca I'], d: 2 },
     { p: '¿Qué pueblo antiguo celebraba los primeros Juegos Olímpicos?', o: ['Los griegos', 'Los egipcios', 'Los vikingos', 'Los incas'], d: 2 },
-    { p: '¿Qué monumento musulmán de Granada es famoso en todo el mundo?', o: ['La Alhambra', 'La Giralda', 'La Sagrada Familia', 'El Escorial'], d: 2 },
+    { p: '¿Qué torre de Sevilla fue al principio la torre de una mezquita?', o: ['La Giralda', 'La Torre del Oro', 'La Torre de Hércules', 'El Miguelete'], d: 2 },
     { p: '¿Qué gran río era la fuente de vida del antiguo Egipto?', o: ['El Nilo', 'El Tíber', 'El Danubio', 'El Amazonas'], d: 2 },
     { p: '¿Cuántos años tiene un milenio?', o: ['1.000', '100', '10.000', '500'], d: 2 },
     { p: '¿Para qué se construyó la Gran Muralla china?', o: ['Para defenderse', 'Para pasear por ella', 'Para regar campos', 'Para guardar grano'], d: 2 },
