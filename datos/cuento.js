@@ -8,7 +8,7 @@
 
 export const tipos = {
   animal: {
-    emoji: '🐾', forma: 'un animal, sin «el» ni «un»', ej: 'jirafa', min: 1,
+    emoji: '🐾', forma: 'un animal, con «un» o «una»', ej: 'una jirafa', min: 1,
     pide: { 1: 'Di un animal', 2: 'Un animal que dé un poco de miedo', 3: 'Un animal en peligro de extinción', 4: 'Un animal que no te gustaría encontrarte en la ducha' },
   },
   comida: {
@@ -29,7 +29,7 @@ export const tipos = {
   },
   cuerpo: {
     emoji: '👃', forma: 'una parte del cuerpo, con «el» o «la»', ej: 'la nariz', min: 1,
-    pide: { 1: 'Di una parte del cuerpo', 2: 'Una parte del cuerpo que haga gracia', 3: 'Una parte del cuerpo que casi nunca se nombra', 4: 'Una parte del cuerpo que solo recuerdas cuando duele' },
+    pide: { 1: 'Di una parte del cuerpo', 2: 'Una parte del cuerpo que tenga cosquillas', 3: 'Una parte del cuerpo que casi nadie se mira, como «el codo»', 4: 'Una parte del cuerpo que solo recuerdas cuando duele' },
   },
   color: {
     emoji: '🎨', forma: 'un color', ej: 'verde', min: 1,
@@ -92,11 +92,11 @@ export const tipos = {
 export const cuentos = [
   {
     titulo: 'El viaje imposible', clase: 'Cuento',
-    texto: 'Érase una vez {1:animal} que vivía en {2:lugar} y soñaba con ver mundo. Una mañana cogió {3:objeto}, se puso {4:ropa} y salió en {5:transporte} sin avisar a nadie. Por el camino se encontró con {6:persona}, que se puso a {7:verbo} sin dar explicaciones. «¡{8:grito}!», dijo {1}, y siguió adelante. Al atardecer llegó a un castillo de color {9:color} donde solo se comía {10:comida}. Allí conoció a alguien que trabajaba de {11:profesion} y que le enseñó la gran regla de los viajeros: antes de dormir, hay que hacer «¡{12:ruido}!» tres veces. Desde entonces, {1} vuelve cada verano y nadie sabe por qué. Si alguna vez veis pasar algo muy rápido por vuestra calle, saludad, por si acaso.',
+    texto: 'Érase una vez {1:animal} que vivía en {2:lugar} y soñaba con ver mundo. Una mañana cogió {3:objeto}, se puso {4:ropa} y salió en {5:transporte} sin avisar a nadie. Por el camino se encontró con {6:persona}, que se puso a {7:verbo} sin dar explicaciones. «¡{8:grito}!», fue su respuesta, y siguió adelante. Al atardecer llegó a un castillo de color {9:color} donde solo se comía {10:comida}. Allí conoció a alguien que trabajaba de {11:profesion} y que le enseñó la gran regla de los viajeros: antes de dormir, hay que hacer «¡{12:ruido}!» tres veces. Desde entonces vuelve cada verano y nadie sabe por qué. Si alguna vez veis pasar algo muy rápido por vuestra calle, saludad, por si acaso.',
   },
   {
     titulo: 'El dragón de la cocina', clase: 'Cuento',
-    texto: 'Había una vez un reino donde todo olía a {1:comida}. Allí mandaba {2:persona}, que guardaba en {3:lugar} un tesoro: un saco repleto de {4:cosas}. Una noche apareció un dragón con cara de {5:cara} que solo sabía {6:verbo}. «¡{7:grito}!», gritaron los vecinos. Alguien que trabajaba de {8:profesion} salió a defender el reino armado con {9:objeto}. El dragón, al verlo, se tapó {10:cuerpo}, hizo «¡{11:ruido}!» y confesó que solo quería jugar a {12:deporte}. Y así fue como el reino ganó un amigo y perdió la siesta, porque desde aquel día no se juega a otra cosa. Todavía hoy, si pasáis por allí, os invitan a una partida.',
+    texto: 'Había una vez un reino donde todo olía a {1:comida}. Allí mandaba {2:persona}, que guardaba en {3:lugar} un tesoro: un saco repleto de {4:cosas}. Una noche apareció un dragón con cara de {5:cara} que solo sabía {6:verbo}. «¡{7:grito}!», gritaron los vecinos. Alguien que trabajaba de {8:profesion} salió a defender el reino armado con {9:objeto}. El dragón, al verlo, se tapó {10:cuerpo}, hizo «¡{11:ruido}!» y confesó que solo quería practicar {12:deporte}. Y así fue como el reino ganó un amigo y perdió la siesta, porque desde aquel día no se hace otra cosa. Todavía hoy, si pasáis por allí, os invitan a probar.',
   },
   {
     titulo: 'La princesa del patinete', clase: 'Cuento',
@@ -124,19 +124,19 @@ export const cuentos = [
   },
   {
     titulo: 'Borrasca en la sierra', clase: 'El tiempo',
-    texto: 'Atención, aviso especial: la borrasca bautizada como {1:persona} llega a {2:lugar}. Los expertos, con cara de {3:cara}, anuncian que nevarán {4:cosas} hasta las rodillas. Conviene abrigarse con {5:ropa} y desplazarse solo en {6:transporte}. Un aviso para quienes trabajan de {7:profesion}: hoy toca quedarse en casa a jugar a {8:deporte}. Las autoridades piden vigilar {9:cuerpo} y no olvidar {10:objeto}. Si oís «¡{11:ruido}!», no os asustéis: es solo {12:animal} estornudando. Os mantendremos informados en cuanto podamos salir de casa, que de momento no se ve ni la puerta del garaje. Tened paciencia.',
+    texto: 'Atención, aviso especial: la borrasca bautizada como {1:persona} llega a {2:lugar}. Los expertos, con cara de {3:cara}, anuncian que nevarán {4:cosas} hasta las rodillas. Conviene abrigarse con {5:ropa} y desplazarse solo en {6:transporte}. Un aviso para quienes trabajan de {7:profesion}: hoy toca quedarse en casa y practicar {8:deporte} en el salón. Las autoridades piden vigilar {9:cuerpo} y no olvidar {10:objeto}. Si oís «¡{11:ruido}!», no os asustéis: es solo {12:animal} estornudando. Os mantendremos informados en cuanto podamos salir de casa, que de momento no se ve ni la puerta del garaje. Tened paciencia.',
   },
   {
     titulo: 'El invento del año', clase: 'Anuncio de la tele',
-    texto: '¿Cansados de {1:verbo} a mano? ¡Ha llegado el invento del año! Parece {2:objeto}, pero hace mucho más: prepara {3:comida}, ordena {4:cosas} y hasta canta {5:cancion}. Lo usa hasta {6:persona}, que dice: «Desde que lo tengo, ya no me duele {7:cuerpo}». Disponible en color {8:color} y con forma de {9:animal}. Si llamáis ahora al número {10:numero}, os regalamos {11:ropa} totalmente gratis. ¡No esperéis más! Solo en tiendas de {12:lugar}. Oferta válida solo para quien llame antes de que acabe este anuncio. No se admiten devoluciones, ni preguntas difíciles, ni visitas a la fábrica sin cita previa.',
+    texto: '¿Cansados de {1:verbo} a mano? ¡Ha llegado el invento del año! Parece {2:objeto}, pero hace mucho más: prepara {3:comida}, ordena {4:cosas} y hasta canta {5:cancion}. Lo usa hasta {6:persona}, que dice: «Desde que lo tengo, ya no me duele {7:cuerpo}». Disponible en color {8:color} y decorado con {9:animal}. Si llamáis ahora al número {10:numero}, os regalamos {11:ropa} totalmente gratis. ¡No esperéis más! Solo en tiendas de {12:lugar}. Oferta válida solo para quien llame antes de que acabe este anuncio. No se admiten devoluciones, ni preguntas difíciles, ni visitas a la fábrica sin cita previa.',
   },
   {
     titulo: 'Vacaciones de ensueño', clase: 'Anuncio de la tele',
-    texto: 'Este año regálate un viaje a {1:lugar}. Volarás en {2:transporte} rodeado de {3:cosas} y te recibirá alguien que trabaja de {4:profesion}. Cada mañana podrás {5:verbo} mientras saboreas {6:comida}. Para los más activos, torneos de {7:deporte} junto a {8:animal}. No olvides {9:ropa} ni {10:objeto}. Al volver, tendrás cara de {11:cara} y gritarás de pura alegría. Plazas limitadas. Para reservar, pregunta por {12:persona}. El precio incluye desayuno, sombrilla y un guía que nunca se pierde, o casi nunca. Si no quedáis contentos, os devolvemos las gracias por haber venido y una foto de recuerdo para la nevera.',
+    texto: 'Este año regálate un viaje a {1:lugar}. Volarás en {2:transporte} rodeado de {3:cosas} y te recibirá alguien que trabaja de {4:profesion}. Cada mañana podrás {5:verbo} mientras saboreas {6:comida}. Para los más activos, torneos de {7:deporte} junto a {8:animal}. No olvides {9:ropa} ni {10:objeto}. Al volver, tendrás cara de {11:cara} y gritarás de pura alegría. Plazas limitadas. Para reservar, pregunta por {12:persona}. El precio incluye desayuno, sombrilla y un guía que nunca se pierde, o casi nunca. Si algo no te gusta, te devolvemos las gracias por haber venido y una foto de recuerdo para la nevera.',
   },
   {
     titulo: 'Carta al director', clase: 'Carta al colegio',
-    texto: 'Estimada dirección del colegio: les escribo para proponer un cambio {1:adjetivo}. Creo que en el recreo deberíamos {2:verbo} y que en el comedor se sirviera {3:comida} todos los días. También pido que nos visite {4:animal} una vez por semana y que las clases de {5:deporte} se den en {6:lugar}. El uniforme podría ser {7:ropa} de color {8:color}. Prometo traer {9:objeto} y portarme bien. Si aceptan, les regalaré una colección de {10:cosas}. Reciban un abrazo de parte de {11:persona}. Esperamos su respuesta antes del viernes, porque la clase entera está muy ilusionada.',
+    texto: 'Estimada dirección del colegio: les escribo para proponer un cambio {1:adjetivo}. Creo que en el recreo deberíamos {2:verbo} y que en el comedor debería haber {3:comida} todos los días. También pido que nos visite {4:animal} una vez por semana y que las clases de {5:deporte} se den en {6:lugar}. El uniforme podría ser {7:ropa} de color {8:color}. Prometo traer {9:objeto} y portarme bien. Si aceptan, les regalaré una colección de {10:cosas}. Reciban un abrazo de parte de {11:persona}. Esperamos su respuesta antes del viernes, porque la clase entera está muy ilusionada.',
   },
   {
     titulo: 'Petición urgente', clase: 'Carta al colegio',
@@ -144,11 +144,11 @@ export const cuentos = [
   },
   {
     titulo: 'Perdón por el retraso', clase: 'Excusa por llegar tarde',
-    texto: 'Siento muchísimo llegar tarde. Todo empezó cuando me levanté con {1:cuerpo} de color {2:color}. Luego tuve que buscar {3:ropa}, que al final estaba en {4:lugar}. Cuando por fin salí en {5:transporte}, se cruzó {6:animal} que no paraba de {7:verbo}. Tuve que darle {8:comida} para que me dejara pasar. Después, {9:persona} me pidió ayuda para contar {10:cosas}, y eso lleva tiempo. Al llegar, el timbre hizo «¡{11:ruido}!» y comprendí que tenía cara de {12:cara}. No volverá a pasar. Creo. Mañana saldré de casa con una hora de margen, lo prometo de verdad.',
+    texto: 'Siento muchísimo llegar tarde. Todo empezó cuando me levanté con {1:cuerpo} de color {2:color}. Luego tuve que buscar {3:ropa} por todos los rincones de {4:lugar}. Cuando por fin salí en {5:transporte}, se cruzó {6:animal} que no paraba de {7:verbo}. Tuve que darle {8:comida} para que me dejara pasar. Después, {9:persona} me pidió ayuda para contar {10:cosas}, y eso lleva tiempo. Al llegar, el timbre hizo «¡{11:ruido}!» y comprendí que tenía cara de {12:cara}. No volverá a pasar. Creo. Mañana saldré de casa con una hora de margen, lo prometo de verdad.',
   },
   {
     titulo: 'No ha sido culpa mía', clase: 'Excusa por llegar tarde',
-    texto: 'Os juro que salí a tiempo, pero en la puerta me esperaba alguien que trabajaba de {1:profesion} para entregarme {2:objeto}. Para firmar el recibo tuve que {3:verbo} durante un buen rato. Luego el ascensor se paró en el piso número {4:numero} y empezó a sonar {5:cancion}. Al salir pisé {6:comida}, resbalé y me di un golpe en {7:cuerpo}. Grité «¡{8:grito}!» y {9:persona} vino a socorrerme en {10:transporte}. Así que, si me ven con {11:ropa}, que no pregunten. Si hace falta, puedo traer testigos, aunque no garantizo que se acuerden de todo.',
+    texto: 'Os juro que salí a tiempo, pero en la puerta me esperaba alguien que trabajaba de {1:profesion} para entregarme {2:objeto}. Para firmar el recibo tuve que {3:verbo} durante un buen rato. Luego el ascensor se paró en el piso número {4:numero} y empezó a sonar {5:cancion}. Al salir pisé {6:comida}, resbalé y me di un golpe en {7:cuerpo}. Grité «¡{8:grito}!» y {9:persona} vino a socorrerme en {10:transporte}. Así que, si me veis con {11:ropa}, no preguntéis. Si hace falta, puedo traer testigos, aunque no garantizo que se acuerden de todo.',
   },
   {
     titulo: 'Vuestro horóscopo', clase: 'Horóscopo',
@@ -164,7 +164,7 @@ export const cuentos = [
   },
   {
     titulo: 'Carrera de obstáculos', clase: 'Retransmisión deportiva',
-    texto: 'Arranca la carrera más loca del año, desde {1:lugar} hasta la meta. En cabeza va {2:persona} en {3:transporte}; le persigue {4:animal}, que corre con {5:cuerpo} en alto. Tercera curva: hay un charco lleno de {6:cosas}. ¡Cuidado! Vuela {7:ropa} de color {8:color}. El público no para de {9:verbo}. Queda poco, se nota la cara de {10:cara} en la línea de salida. Y gana… quien lleve {11:objeto}. «¡Otra vez!», grita la afición. Esto ha sido todo, amigos del deporte. Volveremos el año que viene, si es que alguien consigue recoger todo lo que ha quedado por la pista.',
+    texto: 'Arranca la carrera más loca del año, desde {1:lugar} hasta la meta. En cabeza va {2:persona} en {3:transporte}; le persigue {4:animal}, que corre con {5:cuerpo} en alto. Tercera curva: hay un charco lleno de {6:cosas}. ¡Cuidado también con {7:ropa} de color {8:color}! El público no para de {9:verbo}. Queda poco, se nota la cara de {10:cara} en la grada. Y gana… quien lleve {11:objeto}. «¡Otra vez!», grita la afición. Esto ha sido todo, amigos del deporte. Volveremos el año que viene, si es que alguien consigue recoger todo lo que ha quedado por la pista.',
   },
   {
     titulo: 'Manual de tu nuevo robot', clase: 'Instrucciones',
@@ -176,6 +176,6 @@ export const cuentos = [
   },
   {
     titulo: 'El reportaje del zoo', clase: 'Noticia del telediario',
-    texto: 'Conectamos con el zoo de {1:lugar}, donde hoy ha nacido {2:animal} de color {3:color}. Sus cuidadores, que antes trabajaban de {4:profesion}, cuentan que ya sabe {5:verbo}. De momento solo come {6:comida} y duerme abrazado a {7:objeto}. Al verlo, el público exclamó «¡{8:grito}!» y muchos se quedaron con cara de {9:cara}. Para celebrarlo habrá un torneo de {10:deporte} y música: sonará {11:cancion}. El nombre elegido, por votación popular, es {12:persona}. Desde el zoo, informó la redacción. Las visitas empiezan el sábado y se recomienda reservar, porque ya hay cola desde la puerta.',
+    texto: 'Conectamos con el zoo de {1:lugar}, donde hoy ha nacido {2:animal} de color {3:color}. Sus cuidadores, que antes trabajaban de {4:profesion}, cuentan que ya sabe {5:verbo}. De momento solo come {6:comida} y duerme sin soltar {7:objeto}. Al verlo, el público exclamó «¡{8:grito}!» y muchos se quedaron con cara de {9:cara}. Para celebrarlo habrá un torneo de {10:deporte} y música: sonará {11:cancion}. El nombre elegido, por votación popular, es {12:persona}. Desde el zoo, informó la redacción. Las visitas empiezan el sábado y se recomienda reservar, porque ya hay cola desde la puerta.',
   },
 ]
