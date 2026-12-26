@@ -1,0 +1,29 @@
+/* El Farol (prefijo fa-) */
+.fa-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; }
+.fa-pregunta { display: grid; justify-items: center; gap: 8px; width: 100%; text-align: center; box-shadow: inset 0 0 0 3px var(--acento); }
+.fa-antes { font-weight: 700; color: var(--texto-suave); }
+.fa-palabra { font-size: clamp(1.7rem, 9vw, 2.6rem); font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+.fa-interrogacion { color: var(--texto-suave); }
+.fa-dato { font-size: clamp(1.15rem, 5.6vw, 1.45rem); font-weight: 800; line-height: 1.35; text-wrap: balance; }
+.fa-hueco { display: inline-block; width: 3.4em; height: 0.95em; margin: 0 0.15em; border-bottom: 4px solid var(--acento); }
+.fa-nota { font-size: 0.95rem; text-align: center; }
+
+.fa-lista { display: grid; gap: 8px; width: 100%; }
+.fa-opcion { min-height: 54px; padding: 10px 14px; border: 2px solid var(--borde); border-radius: var(--radio-s); background: var(--superficie); color: var(--texto); font: inherit; font-size: 1.1rem; font-weight: 700; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.fa-elegida { border-color: var(--acento); background: var(--acento); color: var(--sobre-acento); }
+.fa-votado { display: grid; justify-items: center; gap: 2px; text-align: center; }
+.fa-votado strong { font-size: 1.3rem; line-height: 1.2; overflow-wrap: anywhere; }
+
+.fa-carta { display: grid; justify-items: center; gap: 10px; width: 100%; text-align: center; background: var(--superficie-2); }
+.fa-texto { font-size: clamp(1.4rem, 7vw, 2rem); font-weight: 900; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+.fa-verdad { box-shadow: inset 0 0 0 4px var(--si); }
+.fa-autor { font-size: 1.15rem; overflow-wrap: anywhere; }
+.fa-picaron { display: grid; justify-items: center; gap: 6px; width: 100%; }
+/* El teatro: primero se lee la respuesta y un momento después se sabe de quién era. */
+.fa-despues { animation: fa-aparece 0.35s ease-out 1.1s both; }
+@keyframes fa-aparece { from { opacity: 0; transform: translateY(8px); } }
+.fa-gente { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.fa-gente li { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 999px; background: var(--superficie); font-weight: 700; }
+.fa-ganan { display: grid; gap: 6px; width: 100%; }
+.fa-ganan li { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 3px 12px 3px 6px; border-radius: var(--radio-s); background: var(--superficie); font-weight: 700; }
+.fa-ganan li span:not(.avatar) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
