@@ -143,7 +143,7 @@ function Resultado({ vista, yo, jugadores, jugador, enviar, esAnfitrion }) {
               <span class="im-quien"><${Avatar} jugador=${j} tamano="s" />${j.nombre}</span>
               <span aria-label="ha votado a">→</span>
               ${a
-                ? html`<span class="im-quien"><${Avatar} jugador=${a} tamano="s" />${a.id === j.id ? 'Sí mismo' : a.nombre}</span>`
+                ? html`<span class="im-quien"><${Avatar} jugador=${a} tamano="s" />${a.nombre}</span>`
                 : html`<span class="suave">No ha votado</span>`}
               <b>${bien ? '+1' : ''}</b>
             </li>`

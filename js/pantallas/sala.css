@@ -1,0 +1,29 @@
+/* Las pantallas de las salas (prefijo sala-) */
+.sala-campo-codigo { width: min(280px, 100%); }
+.sala-campo-codigo .etiqueta { text-align: center; }
+.sala-campo-codigo .campo { min-height: 84px; padding: 0; border-width: 3px; font-size: 2.8rem; font-weight: 900; letter-spacing: 0.18em; text-indent: 0.18em; text-align: center; text-transform: uppercase; }
+.sala-perfil { display: flex; align-items: center; gap: 14px; }
+.sala-perfil .avatar-cara { --lado: 60px; }
+.sala-espera { font-size: 4.5rem; line-height: 1.1; }
+
+.sala-invitacion { grid-template-columns: minmax(0, 1fr) 138px; align-items: center; padding: 16px; }
+.sala-codigo { display: grid; gap: 4px; }
+.sala-codigo strong { font-size: clamp(2.3rem, 12.6vw, 3.1rem); font-weight: 900; line-height: 1; letter-spacing: 0.06em; }
+.sala-codigo .boton { min-height: 48px; margin-top: 8px; padding: 6px 12px; font-size: 1rem; }
+.sala-qr { display: block; width: 138px; height: 138px; border-radius: var(--radio-s); }
+.sala-invitacion > small { grid-column: 1 / -1; overflow-wrap: anywhere; }
+
+.sala-presentes { display: grid; gap: 10px; }
+.sala-presentes .lista-jugadores { justify-content: flex-start; }
+.sala-presentes li { padding: 0; }
+.sala-presentes li button { display: flex; align-items: center; gap: 7px; min-height: 48px; max-width: 100%; padding: 4px 14px 4px 7px; font-weight: 700; }
+.sala-ausente .avatar, .sala-ausente .lista-nombre { opacity: 0.5; }
+
+.sala-juego { display: flex; align-items: center; gap: 14px; }
+.sala-juego > span { font-size: 2.8rem; line-height: 1.1; }
+.sala-juego > div { min-width: 0; }
+
+/* En una sala no pintan nada los juegos de un solo móvil. */
+.sala-catalogo li:has([data-motivo="Solo con un móvil"]) { display: none; }
+
+.sala-sin-conexion { flex: none; padding: 10px 16px; background: var(--aviso); color: #1d1a33; font-size: 0.95rem; font-weight: 700; text-align: center; }

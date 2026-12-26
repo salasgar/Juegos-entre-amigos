@@ -2,13 +2,17 @@ import { borrar, leer } from '../nucleo/almacen.js'
 import { leerVelada } from '../nucleo/clasificacion.js'
 import { COLORES, EMOJIS } from '../nucleo/jugadores.js'
 import { buscarJuego } from '../juegos/registro.js'
+import { tipoTransporte } from '../red/transporte.js'
 import { Boton, Confirmar, Cuerpo, html, Pie, Tarjeta, useAlmacen, useState } from '../ui/componentes.js'
 import { ir } from './rutas.js'
+import { salaPendiente } from './sala.js'
 
 export function Inicio() {
   const partida = useAlmacen('partida', () => leer('partida'))
   const [descartar, setDescartar] = useState(false)
   const juego = partida && buscarJuego(partida.juego)
+  const haySalas = tipoTransporte() !== null
+  const sala = haySalas && salaPendiente()
   return html`
     <div class="pantalla inicio">
       <main class="contenido">
@@ -27,12 +31,17 @@ export function Inicio() {
                 <${Boton} tipo="suave" alTocar=${() => setDescartar(true)} prueba="descartar">Descartar<//>
               </div>
             <//>`}
+          ${sala && html`
+            <${Tarjeta} clase="inicio-seguir">
+              <p><b>Sala ${sala}</b><br /><small>Puedes volver a tu sitio</small></p>
+              <${Boton} alTocar=${() => ir(`/sala/${sala}`)} prueba="volver-sala">Volver<//>
+            <//>`}
         <//>
         <${Pie}>
           <${Boton} grande icono="📱" alTocar=${() => ir('/jugadores')} prueba="un-movil">Jugar con un móvil<//>
           <div class="inicio-salas">
-            <${Boton} tipo="secundario" desactivado prueba="crear-sala">Crear sala<br /><small>Muy pronto</small><//>
-            <${Boton} tipo="secundario" desactivado prueba="unirse">Unirse a una sala<br /><small>Muy pronto</small><//>
+            <${Boton} tipo="secundario" desactivado=${!haySalas} alTocar=${() => ir('/crear-sala')} prueba="crear-sala">Crear sala${!haySalas && html`<br /><small>Muy pronto</small>`}<//>
+            <${Boton} tipo="secundario" desactivado=${!haySalas} alTocar=${() => ir('/unirse')} prueba="unirse">Unirse a una sala${!haySalas && html`<br /><small>Muy pronto</small>`}<//>
           </div>
           <nav class="inicio-enlaces">
             ${leerVelada().partidas > 0 && html`<${Boton} tipo="suave" alTocar=${() => ir('/marcador')} prueba="ir-marcador">🏆 Marcador<//>`}

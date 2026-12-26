@@ -19,10 +19,11 @@ export const grupo = (niveles) => niveles.map((nivel, i) => ({
 /**
  * Ejecuta una prueba y cierra todo al acabar, vaya bien o mal:
  *   await prueba('Patata caliente', { jugadores: grupo([4, 1, 2]), ruta: '#/juego/patata' }, async ({ pagina, … }) => { … })
+ * Con `sala: true`, una pestaña por jugador y todos dentro de una sala (ver `abrirSala`).
  */
 export async function prueba(nombre, opciones, pasos) {
   const inicio = Date.now()
-  const app = await abrir(opciones)
+  const app = await (opciones.sala ? abrirSala(opciones) : abrir(opciones))
   try {
     await pasos(app)
     app.comprobarConsola()
@@ -46,7 +47,7 @@ export async function prueba(nombre, opciones, pasos) {
  *   pestanas   cuántas páginas del mismo navegador (se devuelven en `paginas`)
  *   almacen    más claves guardadas: { ajustes: { voz: false } }
  */
-export async function abrir({ jugadores = [], ruta = '#/', reloj = false, pestanas = 1, almacen = {}, juegos = {} } = {}) {
+export async function abrir({ jugadores = [], ruta = '#/', reloj = false, pestanas = 1, almacen = {}, juegos = {}, uids = [] } = {}) {
   const servidor = await arrancarServidor()
   // Con launchServer se puede matar el proceso al acabar: cerrar por las buenas este Chrome tarda 30 s.
   const chrome = await chromium.launchServer({ channel: 'chrome', headless: true })
@@ -70,6 +71,7 @@ export async function abrir({ jugadores = [], ruta = '#/', reloj = false, pestan
   for (let i = 0; i < pestanas; i++) {
     const pagina = await contexto.newPage()
     vigilar(pagina, errores)
+    if (uids[i]) await pagina.addInitScript((uid) => sessionStorage.setItem('ja.uid', uid), uids[i]) // quién es en una sala
     await pagina.goto(servidor.url + ruta)
     await pagina.waitForSelector('#app *', { state: 'attached' })
     paginas.push(pagina)
@@ -90,6 +92,58 @@ export async function abrir({ jugadores = [], ruta = '#/', reloj = false, pestan
       servidor.parar()
     },
   }
+}
+
+/**
+ * Una sala con todos dentro: una pestaña por jugador, y el primero es el anfitrión. Los ids de los jugadores son los de
+ * `grupo` (j1, j2…). Opciones: jugadores, juego (si se da, el anfitrión ya lo ha elegido), y reloj, almacen y juegos
+ * como en `abrir`. Además de lo de `abrir`, devuelve:
+ *   codigo                           el de la sala
+ *   de(quien)                        la pestaña de alguien, por nombre, id o número (0 es el anfitrión)
+ *   tocarEn(quien, cual)             toca algo en su pestaña
+ *   enTodas(async (pagina, jugador) => { … })   lo hace en cada pestaña, de una en una
+ */
+export async function abrirSala({ jugadores, juego, ruta = '?local#/', ...resto }) {
+  const app = await abrir({ ...resto, ruta, pestanas: jugadores.length, jugadores: [], uids: jugadores.map((j) => j.id) })
+  const { paginas } = app
+  const de = (quien) => paginas[typeof quien === 'number' ? quien : jugadores.findIndex((j) => j.id === quien || j.nombre === quien)]
+  try {
+    await tocar(paginas[0], 'crear-sala')
+    let codigo
+    for (const [i, jugador] of jugadores.entries()) {
+      const pagina = paginas[i]
+      if (i > 0) await pagina.goto(`${app.url}?local#/sala/${codigo}`)
+      await rellenarPerfil(pagina, jugador)
+      codigo ??= await pagina.locator('[data-prueba="codigo-sala"]').innerText()
+      await pagina.locator(`[data-prueba="presentes"] [data-nombre="${jugador.nombre}"]`).waitFor()
+    }
+    await paginas[0].locator(`[data-prueba="presentes"] li:nth-child(${jugadores.length})`).waitFor()
+    if (juego) {
+      await tocar(paginas[0], 'elegir-juego')
+      await tocar(paginas[0], `juego-${juego}`)
+      for (const pagina of paginas) await pagina.locator('[data-prueba="juego-elegido"]').waitFor()
+    }
+    return {
+      ...app,
+      codigo,
+      de,
+      tocarEn: (quien, cual) => tocar(de(quien), cual),
+      async enTodas(hacer) { for (const [i, pagina] of paginas.entries()) await hacer(pagina, jugadores[i]) },
+    }
+  } catch (error) {
+    if (app.errores.length) console.error('Consola del navegador:\n' + app.errores.join('\n'))
+    await captura(app.pagina, 'fallo-al-abrir-la-sala', null, { revisar: false }).catch(() => {})
+    await app.cerrar()
+    throw error
+  }
+}
+
+/** Dice quién es en la pantalla «¿Quién eres?» y acepta. */
+export async function rellenarPerfil(pagina, { nombre, edad, emoji }) {
+  await pagina.locator('[data-prueba="editar-nombre"]').fill(nombre)
+  await pagina.locator('[data-prueba="editar-edad"]').fill(String(edad ?? ''))
+  if (emoji) await pagina.locator(`[aria-label="Animal ${emoji}"]`).tap()
+  await tocar(pagina, 'aceptar-perfil')
 }
 
 /** Toca lo que lleve `data-prueba="cual"` (o un selector CSS, si empieza por . # [ o lleva espacios). */
