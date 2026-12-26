@@ -1,0 +1,79 @@
+/* Sabelotodo (prefijo sb-) */
+.sb-cabecera, .sb-marco { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sb-doble { background: var(--aviso); color: #1d1a33; }
+.sb-turno { font-size: 1.9rem; overflow-wrap: anywhere; }
+
+.sb-ruleta { position: relative; width: clamp(180px, 62vw, 260px); aspect-ratio: 1; margin-top: 8px; }
+.sb-flecha { position: absolute; z-index: 1; top: -14px; left: 0; right: 0; text-align: center; font-size: 1.7rem; line-height: 1; color: var(--texto); }
+.sb-rueda {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--superficie-2), var(--sombra);
+  transform: rotate(var(--fin));
+  animation-name: sb-girar;
+  animation-timing-function: cubic-bezier(0.15, 0.6, 0.2, 1);
+  animation-fill-mode: both;
+}
+@keyframes sb-girar { from { transform: rotate(0deg); } to { transform: rotate(var(--fin)); } }
+.sb-rueda > span { position: absolute; inset: 0; display: flex; justify-content: center; }
+.sb-rueda b { margin-top: 9%; font-size: 2.1rem; line-height: 1; }
+.sb-tema { font-size: 1.45rem; font-weight: 900; line-height: 1.2; text-wrap: balance; min-height: 2.4em; display: grid; place-content: center; padding: 4px 12px; border-bottom: 5px solid var(--acento); }
+
+.sb-reloj { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 80px; }
+.sb-oreja { font-size: 1.5rem; font-weight: 800; }
+.sb-pregunta { font-size: 1.3rem; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.sb-opciones { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.sb-opciones button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border-radius: var(--radio);
+  background: var(--superficie);
+  box-shadow: inset 0 0 0 3px var(--acento);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.sb-opciones button:active { background: var(--acento); color: var(--sobre-acento); }
+.sb-opciones.sb-peque { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sb-peque button { min-height: 150px; font-size: 1.15rem; }
+.sb-emoji { font-size: 3.8rem; line-height: 1.1; }
+
+.sb-veredicto { display: grid; justify-items: center; gap: 2px; padding: 12px; border-radius: var(--radio); background: var(--superficie); box-shadow: inset 0 0 0 3px var(--no); }
+.sb-veredicto.sb-bien { box-shadow: inset 0 0 0 3px var(--si); }
+.sb-veredicto strong { font-size: 2.4rem; font-weight: 900; line-height: 1.1; }
+.sb-solucion { display: grid; gap: 8px; text-align: left; }
+.sb-enunciado { font-weight: 800; line-height: 1.25; }
+.sb-respuestas { display: grid; gap: 6px; }
+.sb-respuestas li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 12px; border-radius: var(--radio-s); background: var(--superficie); font-weight: 700; box-shadow: inset 0 0 0 2px var(--no); overflow-wrap: anywhere; }
+.sb-respuestas li.sb-buena { box-shadow: inset 0 0 0 2px var(--si); }
+.sb-respuestas li > span:nth-child(2) { flex: 1; min-width: 0; }
+.sb-explica { padding: 8px 12px; border-radius: var(--radio-s); background: var(--superficie-2); font-size: 0.95rem; }
+
+.sb-pista { margin-top: -10px; font-size: 0.85rem; }
+.sb-todos { display: grid; gap: 6px; }
+.sb-todos button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 1.4em 4.2em 3em;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 12px 6px 8px;
+  border-radius: var(--radio-s);
+  background: var(--superficie);
+  font-weight: 700;
+  text-align: left;
+}
+.sb-todos button.sb-yo { box-shadow: inset 0 0 0 2px var(--acento); }
+.sb-nombre { overflow-wrap: anywhere; line-height: 1.1; }
+.sb-si, .sb-no { font-size: 1.2rem; font-weight: 900; text-align: center; }
+.sb-si { color: var(--si); }
+.sb-no { color: var(--no); }
+.sb-ganados { font-size: 0.85rem; text-align: right; color: var(--texto-suave); white-space: nowrap; }
+.sb-todos b { text-align: right; font-variant-numeric: tabular-nums; }
