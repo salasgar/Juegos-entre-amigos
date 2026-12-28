@@ -356,6 +356,9 @@ await prueba('Patata caliente', { jugadores: grupo([4, 1, 2]), ruta: '#/juego/pa
 - **Sin conexión**: tras cambiar cualquier fichero que se publique (`css/`, `js/`, `datos/`, `vendor/`, `iconos/`,
   `index.html`), `node herramientas/lista-cache.mjs` y comitea `sw.js`. `npm test` falla si se olvida.
 - El arnés espera 8 s como mucho a cada cosa. Con el equipo cargado: `HUMO_ESPERA_MS=40000 npm run humo`.
+- `tests/humo/todo.humo.mjs` juega **todos** los juegos del registro, en cada modo, con el mínimo y el máximo de jugadores,
+  tocando al azar lo que haya en pantalla hasta la clasificación: un juego nuevo entra solo. Si se atasca, mira la fase
+  en que se queda (`HUMO_TRAZA=1 node tests/humo/todo.humo.mjs <id>`): suele ser una fase sin botón ni plazo.
 - Otra pantalla: `prueba(nombre, { ventana: { width: 320, height: 568 } }, …)`.
 - Otros selectores: `tocar('.mi-clase')`, `tocar('[data-nombre="Leo"]')` o `pagina.locator(…).tap()`.
 
