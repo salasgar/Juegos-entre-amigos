@@ -84,31 +84,44 @@ const estiloDe = (autor) => (autor ? `background: ${autor.color}; color: ${color
 const Marca = ({ autor, palabra }) => html`
   ${autor && html`<span class="cu-autor" aria-label=${`de ${autor.nombre}`}>${autor.emoji}</span>`}${palabra}`
 
-function Cuento({ vista, jugador, enviar, modo, esAnfitrion }) {
-  const lee = modo === 'mesa' || esAnfitrion // en sala solo suena un móvil
+/** Lee el cuento en voz alta, frase a frase. Una lectura nueva no empieza mientras otra sigue en marcha. */
+function useLecturaDelCuento(vista) {
   const [leyendo, setLeyendo] = useState(false)
   const turno = useRef(0)
+  const enCurso = useRef(false)
   async function leer() {
+    if (enCurso.current) return
+    enCurso.current = true
     const mio = ++turno.current
     setLeyendo(true)
     for (const frase of [`${vista.titulo}.`, ...frases(vista.trozos)]) {
       if (mio !== turno.current || !(await decir(frase))) break
     }
-    if (mio === turno.current) setLeyendo(false)
+    if (mio === turno.current) {
+      enCurso.current = false
+      setLeyendo(false)
+    }
   }
   const parar = () => {
     turno.current += 1
+    enCurso.current = false
     callar()
     setLeyendo(false)
   }
+  useEffect(() => () => {
+    turno.current += 1
+    callar()
+  }, [])
+  return { leyendo, leer, parar }
+}
+
+function Cuento({ vista, jugador, enviar, modo, esAnfitrion }) {
+  const lee = modo === 'mesa' || esAnfitrion // en sala solo suena un móvil
+  const { leyendo, leer, parar } = useLecturaDelCuento(vista)
   useEffect(() => {
     sonar('redoble')
     const espera = lee && setTimeout(leer, 600)
-    return () => {
-      clearTimeout(espera)
-      turno.current += 1
-      callar()
-    }
+    return () => clearTimeout(espera)
   }, [])
   return html`
     <${Cuerpo} key="cuento">
@@ -135,6 +148,8 @@ function Voto({ vista, yo, jugadores, jugador, enviar, modo, esAnfitrion }) {
   const voto = sala && vista.votantes.includes(yo.id)
   const palabra = vista.trozos.find((t) => t.h === elegida)?.palabra
   const votado = vista.miVoto !== null && elegida === vista.miVoto
+  const lee = modo === 'mesa' || esAnfitrion // en sala solo suena un móvil
+  const { leyendo, leer, parar } = useLecturaDelCuento(vista)
   return html`
     <${Cuerpo} key="voto">
       <div class="centro pila">
@@ -164,6 +179,8 @@ function Voto({ vista, yo, jugadores, jugador, enviar, modo, esAnfitrion }) {
           <//>`)}
       ${sala && esAnfitrion && html`
         <${Boton} tipo="suave" alTocar=${() => enviar({ tipo: 'forzar' })} prueba="forzar">Cerrar la votación ya<//>`}
+      ${lee && html`
+        <${Boton} tipo="suave" icono=${leyendo ? '⏹' : '🔊'} alTocar=${leyendo ? parar : leer} prueba="leer">${leyendo ? 'Parar' : 'Volver a oír el cuento'}<//>`}
     <//>`
 }
 

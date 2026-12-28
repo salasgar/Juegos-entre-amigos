@@ -46,6 +46,16 @@ await prueba('Cuento disparatado en un móvil', { jugadores: grupo([4, 1, 2]), r
     }
     await tocar('votar-ya')
     await pagina.locator('button.cu-votable').first().tap()
+    if (cuento === 1) {
+      // «Volver a oír el cuento» durante el voto: empieza a leer (el botón pasa a «Parar») y se puede cortar.
+      const leer = pagina.locator('[data-prueba="leer"]')
+      await leer.getByText('Volver a oír el cuento').waitFor()
+      await leer.tap()
+      await leer.getByText('Parar').waitFor()
+      await captura(pagina, 'mesa-5b-voto-leyendo', CARPETA)
+      await leer.tap()
+      await leer.getByText('Volver a oír el cuento').waitFor()
+    }
     if (cuento === 1) await captura(pagina, 'mesa-5-voto', CARPETA)
     await tocar('votar')
     puntos += 2
@@ -84,6 +94,7 @@ await prueba('Cuento disparatado en una sala', { sala: true, jugadores: grupo([4
     await tocarEn(0, 'votar-ya')
     await enTodas(async (p, { nombre }) => {
       await p.locator('button.cu-votable').first().waitFor()
+      if (cuento === 1) assert.equal(await p.locator('[data-prueba="leer"]').count(), nombre === 'Ana' ? 1 : 0, 'en el voto solo lee la anfitriona')
       if (cuento === 2 && nombre === 'Hugo') return
       await p.locator('button.cu-votable').first().tap()
       if (cuento === 1 && nombre === 'Leo') await captura(p, 'sala-5-voto', CARPETA)
