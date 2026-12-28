@@ -59,7 +59,7 @@ export function crearMotor(bancos) {
     id: 'cumbre',
 
     opcionesPorDefecto({ jugadores }) {
-      return { alturas: jugadores.length > 5 ? 7 : 10 }
+      return { alturas: jugadores.length > 5 ? 7 : 10, vueltas: jugadores.length > 5 ? 10 : VUELTAS_MAXIMAS }
     },
 
     crear({ jugadores, opciones, modo }) {
@@ -68,6 +68,7 @@ export function crearMotor(bancos) {
       return {
         modo,
         alturas: opciones.alturas === 7 ? 7 : 10,
+        vueltas: Math.min(VUELTAS_MAXIMAS, Math.max(5, Math.trunc(opciones.vueltas) || VUELTAS_MAXIMAS)),
         ids,
         niveles: Object.fromEntries(jugadores.map((j) => [j.id, j.nivel])),
         altura: porId(() => 0),
@@ -241,7 +242,7 @@ function siguienteTurno(estado) {
   for (let i = 0; i < ids.length; i++) {
     turno = (turno + 1) % ids.length
     if (turno === 0) vuelta += 1
-    if (vuelta > VUELTAS_MAXIMAS) break
+    if (vuelta > estado.vueltas) break
     if (puede(ids[turno])) return { ...limpio, turno, vuelta }
   }
   return { ...limpio, acabada: true }

@@ -5,7 +5,7 @@ import { separarEmoji } from '../../nucleo/texto.js'
 import { vibrar } from '../../nucleo/vibracion.js'
 import { decir } from '../../nucleo/voz.js'
 import {
-  Avatar, Boton, BotonVoz, clases, Confeti, Cronometro, Cuerpo, Ficha, html, Pie, Segmentos, Tarjeta, TextoGrande, useEffect,
+  Avatar, Boton, BotonVoz, clases, Confeti, Contador, Cronometro, Cuerpo, Ficha, html, Pie, Segmentos, Tarjeta, TextoGrande, useEffect,
   useLectura,
 } from '../../ui/componentes.js'
 import { ListaHechos } from '../../ui/espera.js'
@@ -246,5 +246,7 @@ export function Opciones({ opciones, cambiar }) {
     <${Segmentos} etiqueta="La montaña" valor=${opciones.alturas} prueba="alturas"
       ayuda=${opciones.alturas === 7 ? 'Partida más corta' : 'Partida completa'}
       opciones=${[{ valor: 7, texto: '7 alturas' }, { valor: 10, texto: '10 alturas' }]}
-      alCambiar=${(alturas) => cambiar({ alturas })} />`
+      alCambiar=${(alturas) => cambiar({ alturas })} />
+    <${Contador} etiqueta="Vueltas como máximo" ayuda="Si nadie llega arriba, la partida acaba aquí" valor=${opciones.vueltas} min=${5} max=${14}
+      alCambiar=${(vueltas) => cambiar({ vueltas })} prueba="vueltas" />`
 }

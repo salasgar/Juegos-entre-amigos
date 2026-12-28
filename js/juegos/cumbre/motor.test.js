@@ -315,3 +315,19 @@ test('con los bancos de verdad hay preguntas para todos los niveles y no se repi
   }
   assert.equal(new Set(vistas).size, vistas.length)
 })
+
+test('tope de vueltas por defecto: 14 hasta 5 jugadores, 10 desde 6; lo elegido a mano se respeta', () => {
+  const por = (n) => prueba.opcionesPorDefecto({ jugadores: jugadoresDePrueba(Array(n).fill(4)), modo: 'mesa' }).vueltas
+  assert.equal(por(5), 14)
+  assert.equal(por(6), 10)
+  assert.equal(por(8), 10)
+  for (const vueltas of [6, 10, 14]) {
+    const p = nueva([4, 4], { opciones: { vueltas } })
+    let turnos = 0
+    while (!p.estado.acabada) {
+      assert.ok(p.enviar({ tipo: 'forzar' }, null, { anfitrion: true }))
+      turnos++
+    }
+    assert.equal(turnos, vueltas * 2)
+  }
+})
