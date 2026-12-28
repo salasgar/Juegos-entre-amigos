@@ -6,12 +6,12 @@ import banco from './ciencia.js'
 
 const NIVELES = [1, 2, 3, 4]
 
-test('al menos 25 preguntas por nivel y 8 de cada dificultad', () => {
+test('al menos 55 preguntas por nivel y 18 de cada dificultad', () => {
   for (const n of NIVELES) {
-    assert.ok(banco[n].length >= 25, `nivel ${n}: ${banco[n].length}`)
+    assert.ok(banco[n].length >= 55, `nivel ${n}: ${banco[n].length}`)
     for (const d of [1, 2, 3]) {
       const cuantas = banco[n].filter((q) => q.d === d).length
-      assert.ok(cuantas >= 8, `nivel ${n}, dificultad ${d}: ${cuantas}`)
+      assert.ok(cuantas >= 18, `nivel ${n}, dificultad ${d}: ${cuantas}`)
     }
   }
 })
