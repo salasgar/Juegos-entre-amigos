@@ -61,10 +61,10 @@ export default {
       case 'paso/listo': return entregar(estado, accion, ctx)
       case 'paso/forzar': return accion.anfitrion && estado.modo === 'sala' ? forzar(estado, ctx) : estado
       case 'paso/tiempo': return vencido(estado, ctx) ? cerrarPaso(estado, ctx) : estado
-      case 'final/siguiente': return accion.anfitrion ? mostrarMas(estado) : estado
+      case 'final/siguiente': return accion.anfitrion && aTiempo(estado, accion) ? mostrarMas(estado) : estado
       case 'voto/votar': return votar(estado, accion)
       case 'voto/forzar': return accion.anfitrion && estado.modo === 'sala' ? aCorazones(estado) : estado
-      case 'corazones/siguiente': return accion.anfitrion ? siguiente(estado, ctx) : estado
+      case 'corazones/siguiente': return accion.anfitrion && aTiempo(estado, accion) ? siguiente(estado, ctx) : estado
       default: return estado
     }
   },
@@ -277,6 +277,13 @@ const items = (cadena) => [
   { tipo: 'frase', texto: cadena.frase, autor: cadena.propia ? cadena.dueno : null },
   ...cadena.pasos,
 ]
+
+/**
+ * «Siguiente» lleva la pantalla en que se tocó (`cadena` y, en el final, `vistos`). En sala, dos toques seguidos con la
+ * red lenta llegan los dos: el segundo trae una pantalla que ya no es la de ahora y no cuenta.
+ */
+const aTiempo = (estado, { cadena, vistos }) => (cadena === undefined || cadena === estado.actual + 1)
+  && (vistos === undefined || estado.fase !== 'final' || vistos === estado.visto)
 
 function mostrarMas(estado) {
   const total = items(estado.cadenas[estado.actual]).length

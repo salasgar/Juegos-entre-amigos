@@ -182,7 +182,7 @@ function Final({ vista, jugador, enviar, modo, esAnfitrion }) {
     <//>
     <${Pie}>
       ${esAnfitrion
-        ? html`<${Boton} grande alTocar=${() => enviar({ tipo: 'siguiente' })} prueba="siguiente">${vista.quedan ? 'Siguiente' : 'A votar ❤️'}<//>`
+        ? html`<${Boton} grande alTocar=${() => enviar({ tipo: 'siguiente', cadena: vista.cadena, vistos: vista.items.length })} prueba="siguiente">${vista.quedan ? 'Siguiente' : 'A votar ❤️'}<//>`
         : html`<p class="centro suave">Quien dirige la partida va enseñando la cadena.</p>`}
     <//>`
 }
@@ -241,7 +241,7 @@ function Corazones({ vista, yo, jugadores, jugador, enviar, modo, esAnfitrion })
     <//>
     <${Pie}>
       ${esAnfitrion
-        ? html`<${Boton} grande alTocar=${() => enviar({ tipo: 'siguiente' })} prueba="seguir">
+        ? html`<${Boton} grande alTocar=${() => enviar({ tipo: 'siguiente', cadena: vista.cadena })} prueba="seguir">
             ${vista.ultima ? 'Ver la clasificación' : modo === 'mesa' ? 'Siguiente ronda' : 'Siguiente cadena'}<//>`
         : html`<p class="centro suave">Quien dirige la partida pasa a lo siguiente.</p>`}
     <//>`

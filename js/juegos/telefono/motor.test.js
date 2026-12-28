@@ -218,7 +218,12 @@ test('el final se enseña paso a paso, se vota y puntúa; nadie vota lo suyo', (
   assert.equal(partida.vista('j2').items.length, 1)
   assert.equal(partida.vista('j2').quedan, 3)
   partida.ignora({ tipo: 'siguiente' }, 'j2')
-  for (let i = 2; i <= 4; i++) {
+  // Un segundo toque que llega tarde (trae la pantalla de antes) no se salta nada.
+  assert.ok(partida.enviar({ tipo: 'siguiente', cadena: 1, vistos: 1 }, 'j1', anfitrion))
+  partida.ignora({ tipo: 'siguiente', cadena: 1, vistos: 1 }, 'j1', anfitrion)
+  partida.ignora({ tipo: 'siguiente', cadena: 2, vistos: 2 }, 'j1', anfitrion)
+  assert.equal(partida.vista('j2').items.length, 2)
+  for (let i = 3; i <= 4; i++) {
     partida.enviar({ tipo: 'siguiente' }, 'j1', anfitrion)
     assert.equal(partida.vista('j2').items.length, i)
   }
