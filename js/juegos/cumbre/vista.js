@@ -203,13 +203,16 @@ function Grupo({ vista, yo, jugadores, quien, soyYo, enviar, modo, esAnfitrion, 
 
 // ───────────────────────── La respuesta ─────────────────────────
 
-/** La frase de lo que ha pasado en la montaña. */
+/** La frase de lo que ha pasado en la montaña. Sin nombre, a quien ha respondido: «Subes…». */
 function consecuencia(vista, nombre) {
   const { como, antes, ahora, id } = vista.ultima
-  if (como === 'acierto') return ahora === vista.alturas ? `¡${nombre} ha llegado a la cumbre!` : `${nombre} sube a la altura ${ahora}.`
-  if (vista.cuerdas[id] === 0) return `${nombre} se queda sin cuerdas en ${ahora === 0 ? 'la base' : `la altura ${ahora}`}.`
-  if (antes === ahora) return `${nombre} pierde una cuerda y sigue ${ahora === 0 ? 'en la base' : 'en su campamento'}.`
-  return `${nombre} pierde una cuerda y vuelve ${ahora === 0 ? 'a la base' : `al campamento de la altura ${ahora}`}.`
+  const [ha, sube, queda, pierde, su] = nombre
+    ? [`${nombre} ha`, `${nombre} sube`, `${nombre} se queda`, `${nombre} pierde`, 'su']
+    : ['Has', 'Subes', 'Te quedas', 'Pierdes', 'tu']
+  if (como === 'acierto') return ahora === vista.alturas ? `¡${ha} llegado a la cumbre!` : `${sube} a la altura ${ahora}.`
+  if (vista.cuerdas[id] === 0) return `${queda} sin cuerdas en ${ahora === 0 ? 'la base' : `la altura ${ahora}`}.`
+  if (antes === ahora) return `${pierde} una cuerda y ${nombre ? 'sigue' : 'sigues'} ${ahora === 0 ? 'en la base' : `en ${su} campamento`}.`
+  return `${pierde} una cuerda y ${nombre ? 'vuelve' : 'vuelves'} ${ahora === 0 ? 'a la base' : `al campamento de la altura ${ahora}`}.`
 }
 
 const TITULOS = { acierto: ['✅', '¡Correcto!'], fallo: ['❌', 'No era esa'], tiempo: ['⏰', '¡Se acabó el tiempo!'] }
@@ -229,7 +232,7 @@ function Respuesta({ vista, quien, soyYo, enviar, modo, esAnfitrion }) {
     <${Cuerpo} centrado key="respuesta">
       ${cima && html`<${Confeti} />`}
       <div class="cu-veredicto entra"><span aria-hidden="true">${icono}</span><h2 data-prueba="veredicto">${titulo}</h2></div>
-      <p class="cu-consecuencia">${consecuencia(vista, soyYo && modo === 'sala' ? `Tú (${quien.nombre})` : quien.nombre)}</p>
+      <p class="cu-consecuencia">${consecuencia(vista, soyYo && modo === 'sala' ? null : quien.nombre)}</p>
       <p class="cu-pregunta-resuelta">${vista.pregunta.p}</p>
       <${Respuestas} vista=${vista} marcar=${{ correcta: vista.correcta, elegida: vista.elegida }} />
       ${vista.e && html`<${Tarjeta} clase="cu-dato"><p>💡 ${vista.e}</p><//>`}

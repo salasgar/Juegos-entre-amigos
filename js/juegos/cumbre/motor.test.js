@@ -214,8 +214,20 @@ test('El grupo en sala se cierra con el plazo o con forzar (solo el anfitrión)'
     if (cerrar === 'vencer') p.vencer()
     else assert.ok(p.enviar({ tipo: 'forzar' }, 'j1', { anfitrion: true }))
     assert.equal(p.estado.fase, 'pregunta')
-    assert.deepEqual(p.estado.porcentajes, [0, 0, 0, 0])
+    assert.equal(p.estado.porcentajes, null, 'sin votos no hay porcentajes (no «0 %» en todas)')
   }
+})
+
+test('«Mitad» después de El grupo no borra lo que opinó el grupo', () => {
+  const p = nueva([4, 4, 4], { modo: 'sala' })
+  empezar(p)
+  p.enviar({ tipo: 'comodin', cual: 'grupo' }, 'j1')
+  p.enviar({ tipo: 'votar', i: 1 }, 'j2')
+  p.enviar({ tipo: 'votar', i: 1 }, 'j3')
+  assert.deepEqual(p.estado.porcentajes, [0, 100, 0, 0])
+  assert.ok(p.enviar({ tipo: 'comodin', cual: 'mitad' }, 'j1'))
+  assert.equal(p.estado.ocultas.length, 2)
+  assert.deepEqual(p.estado.porcentajes, [0, 100, 0, 0])
 })
 
 test('El grupo en mesa: se sigue con un botón, sin porcentajes ni plazo', () => {

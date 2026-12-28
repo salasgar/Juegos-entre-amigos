@@ -46,7 +46,7 @@ export function crearMotor(bancos) {
     if (cual === 'mitad') {
       const falsas = estado.pregunta.opciones.map((_, i) => i).filter((i) => i !== estado.pregunta.correcta && !estado.ocultas.includes(i))
       const ocultas = [...estado.ocultas, ...ctx.azar.barajar(falsas).slice(0, 2)].sort((a, b) => a - b)
-      return { ...gastado, ocultas, porcentajes: null }
+      return { ...gastado, ocultas } // si ya opinó el grupo, sus porcentajes siguen (la vista no pinta los de las quitadas)
     }
     if (cual === 'cambio') return ponerPregunta(gastado, ctx, estado.pregunta.d)
     // El grupo: el tiempo de la pregunta se para mientras opinan los demás.
@@ -221,8 +221,9 @@ function votar(estado, de, i, ctx) {
 /** Se reanuda el tiempo de la pregunta, con los porcentajes de lo que haya votado el grupo (en sala). */
 function volverDelGrupo(estado, ctx) {
   const votos = Object.values(estado.votos)
-  const porcentajes = estado.modo === 'sala'
-    ? estado.pregunta.opciones.map((_, i) => (votos.length ? Math.round((100 * votos.filter((v) => v === i).length) / votos.length) : 0))
+  // Sin ningún voto (cerrado por el anfitrión o por tiempo) no hay porcentajes que enseñar.
+  const porcentajes = estado.modo === 'sala' && votos.length
+    ? estado.pregunta.opciones.map((_, i) => Math.round((100 * votos.filter((v) => v === i).length) / votos.length))
     : null
   return {
     ...estado,
