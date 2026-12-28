@@ -10,6 +10,7 @@ export const CATEGORIAS = 6
 export const LARGO = 30 // letras como mucho en una respuesta
 export const DURACION = 90_000
 export const PRISA = 10_000
+export const VENTANA = 15_000 // en sala, lo que dura la posibilidad de cambiar letra o categorías
 export const BONO = 5
 const LECTURA = 8_000 // plazo de seguridad por si la voz no acaba
 const OBLIGATORIAS = { 1: 3, 2: 3, 3: 5, 4: 6 }
@@ -45,6 +46,8 @@ export default {
   aplicar(estado, accion, ctx) {
     switch (`${estado.fase}/${accion.tipo}`) {
       case 'escribir/escribir': return escribir(estado, accion)
+      case 'escribir/cambiar': return cambiarEnSala(estado, accion, ctx)
+      case 'presentar/cambiar': return cambiarEnMesa(estado, accion, ctx)
       case 'escribir/basta': return decirBasta(estado, accion, ctx)
       case 'escribir/tiempo': return ctx.ahora >= estado.fin ? aRevision(estado) : estado
       case 'escribir/forzar': return accion.anfitrion ? aRevision(estado) : estado
@@ -72,6 +75,7 @@ export default {
     if (fase === 'escribir') {
       return {
         ...vista,
+        cambio: puedeCambiar(estado) ? estado.cambioHasta : null, // hasta cuándo se pueden pedir otra letra u otras categorías
         fin: estado.fin,
         total: corte ? PRISA : DURACION,
         obligatorias: estado.ids.includes(id) ? OBLIGATORIAS[estado.niveles[id]] : CATEGORIAS,
@@ -120,10 +124,11 @@ function sacarCategorias(estado, ctx, d, n) {
   return ctx.elegir(`basta.${d}`, libres, n)
 }
 
+/** Dos de cada dificultad; si nadie pasa de niño, tres fáciles y tres medias. */
+const repartoDeCategorias = (estado) => (Math.max(...Object.values(estado.niveles)) <= 2 ? [[1, 3], [2, 3]] : [[1, 2], [2, 2], [3, 2]])
+
 function nuevaRonda(estado, ctx) {
-  // Dos de cada dificultad; si nadie pasa de niño, tres fáciles y tres medias.
-  const reparto = Math.max(...Object.values(estado.niveles)) <= 2 ? [[1, 3], [2, 3]] : [[1, 2], [2, 2], [3, 2]]
-  const categorias = reparto.flatMap(([d, n]) => sacarCategorias(estado, ctx, d, n))
+  const categorias = repartoDeCategorias(estado).flatMap(([d, n]) => sacarCategorias(estado, ctx, d, n))
   return {
     ...sacarLetra(estado, ctx),
     fase: 'escribir',
@@ -133,6 +138,7 @@ function nuevaRonda(estado, ctx) {
     respuestas: {},
     corte: null, // quién ha dicho «¡Basta!»
     fin: ctx.ahora + DURACION,
+    cambioHasta: ctx.ahora + VENTANA,
     cat: 0,
     protestas: {}, // { 'categoría/autor': [quién protesta] }
   }
@@ -158,6 +164,18 @@ function decirBasta(estado, { de, respuestas }, ctx) {
   const mias = respuestas.map(limpia)
   if (!puedeBasta(mias, estado.letra, OBLIGATORIAS[estado.niveles[de]])) return estado
   return { ...estado, respuestas: { ...estado.respuestas, [de]: mias }, corte: de, fin: ctx.ahora + PRISA }
+}
+
+/** Quien dirige puede pedir otra letra u otras categorías mientras nadie haya contestado y pasen pocos segundos. */
+const puedeCambiar = (estado) => !estado.corte && Object.keys(estado.respuestas).length === 0 && Number.isFinite(estado.cambioHasta)
+
+function cambiarEnSala(estado, { anfitrion, que }, ctx) {
+  if (anfitrion !== true || !puedeCambiar(estado) || ctx.ahora >= estado.cambioHasta) return estado
+  const nuevo = { ...estado, fin: ctx.ahora + DURACION, cambioHasta: ctx.ahora + VENTANA }
+  if (que === 'letra') return sacarLetra(nuevo, ctx)
+  if (que !== 'categorias') return estado
+  const categorias = repartoDeCategorias(estado).flatMap(([d, n]) => sacarCategorias(estado, ctx, d, n))
+  return { ...nuevo, categorias, catsUsadas: [...estado.catsUsadas, ...categorias.map((c) => c.t)] }
 }
 
 const aRevision = (estado) => ({ ...estado, fase: 'revision', cat: 0 })
@@ -213,21 +231,32 @@ function siguienteRonda(estado, ctx) {
 
 /** Una letra y una categoría nuevas. La categoría es más fácil cuanto más pequeños los haya. */
 function otraLetra(estado, ctx) {
+  return {
+    ...sacarLetra(estado, ctx),
+    ...conCategoriaNueva(estado, ctx),
+    fase: 'presentar',
+    fin: null,
+    total: null,
+    motivo: null,
+  }
+}
+
+/** En mesa, antes de pulsar «¡Ya!», quien lleva el móvil puede pedir otra letra o otra categoría. */
+function cambiarEnMesa(estado, { anfitrion, que }, ctx) {
+  if (anfitrion !== true) return estado
+  if (que === 'letra') return sacarLetra(estado, ctx)
+  if (que === 'categorias') return { ...estado, ...conCategoriaNueva(estado, ctx) }
+  return estado
+}
+
+function conCategoriaNueva(estado, ctx) {
   const menor = Math.min(...Object.values(estado.niveles))
   const tope = menor === 1 ? 1 : menor === 2 ? 2 : 3
   const posibles = banco.categorias.filter((c) => c.d <= tope)
   let libres = posibles.filter((c) => !estado.catsUsadas.includes(c.t))
   if (!libres.length) libres = posibles
   const categoria = ctx.elegir(`basta.voz.${tope}`, libres)
-  return {
-    ...sacarLetra(estado, ctx),
-    fase: 'presentar',
-    categoria,
-    catsUsadas: [...estado.catsUsadas, categoria.t],
-    fin: null,
-    total: null,
-    motivo: null,
-  }
+  return { categoria, catsUsadas: [...estado.catsUsadas, categoria.t] }
 }
 
 const nivelEnTurno = (estado) => estado.niveles[estado.ids[estado.indice]]

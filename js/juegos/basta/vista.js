@@ -3,7 +3,7 @@ import { empiezaPor } from '../../nucleo/texto.js'
 import { vibrar } from '../../nucleo/vibracion.js'
 import {
   Avatar, Boton, BotonVoz, CampoTexto, clases, Contador, Cronometro, Cuerpo, Ficha, html, ListaJugadores, Marcador, Pie,
-  useEffect, useLectura, useRef, useState,
+  useEffect, useLectura, useRef, useRestante, useState,
 } from '../../ui/componentes.js'
 import { BONO, CATEGORIAS, LARGO, puedeBasta } from './motor.js'
 
@@ -116,6 +116,7 @@ function Escribir({ vista, yo, jugador, enviar, reloj, esAnfitrion }) {
   return html`
     <${Cuerpo} clase="bs-escribir" key="escribir">
       ${cabecera}
+      ${esAnfitrion && vista.cambio && html`<${Cambios} hasta=${vista.cambio} reloj=${reloj} enviar=${enviar} plural />`}
       <div class="pila" onFocusOut=${vaciar}>
         ${categorias.map((c, i) => html`
           ${i === obligatorias && html`<p class="bs-extra">Si te da tiempo, para sumar más:</p>`}
@@ -133,6 +134,17 @@ function Escribir({ vista, yo, jugador, enviar, reloj, esAnfitrion }) {
         <//>
         ${!teclado && forzar}
       <//>
+    </div>`
+}
+
+/** Los dos cambios de quien dirige: desaparecen cuando alguien contesta o pasan unos segundos. */
+function Cambios({ hasta, reloj, enviar, plural }) {
+  const falta = useRestante(hasta, reloj)
+  if (falta <= 0) return null
+  return html`
+    <div class="bs-cambios" data-prueba="cambios">
+      <${Boton} tipo="suave" icono="🔤" alTocar=${() => enviar({ tipo: 'cambiar', que: 'letra' })} prueba="otra-letra">Otra letra<//>
+      <${Boton} tipo="suave" icono="🔀" alTocar=${() => enviar({ tipo: 'cambiar', que: 'categorias' })} prueba="otras-categorias">${plural ? 'Otras categorías' : 'Otra categoría'}<//>
     </div>`
 }
 
@@ -223,6 +235,10 @@ function Presentar({ vista, jugador, enviar }) {
       <${Categoria} categoria=${vista.categoria} />
       <${Avatar} jugador=${quien} tamano="l" />
       <p class="bs-empieza">Empieza <b>${quien.nombre}</b></p>
+      <div class="bs-cambios">
+        <${Boton} tipo="suave" icono="🔤" alTocar=${() => enviar({ tipo: 'cambiar', que: 'letra' })} prueba="otra-letra">Otra letra<//>
+        <${Boton} tipo="suave" icono="🔀" alTocar=${() => enviar({ tipo: 'cambiar', que: 'categorias' })} prueba="otras-categorias">Otra categoría<//>
+      </div>
     <//>
     <${Pie}>
       <${Boton} grande alTocar=${() => enviar({ tipo: 'comenzar' })} prueba="comenzar">¡Ya!<//>

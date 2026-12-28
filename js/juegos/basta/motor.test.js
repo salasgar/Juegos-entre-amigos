@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { jugadoresDePrueba, simular } from '../../../tests/ayuda/simulador.js'
-import motor, { letrasDe, SEGUNDOS } from './motor.js'
+import motor, { letrasDe, SEGUNDOS, VENTANA } from './motor.js'
 
 const sala = (niveles, opciones = {}, semilla = 1) =>
   simular(motor, { jugadores: jugadoresDePrueba(niveles), modo: 'sala', opciones, semilla })
@@ -192,3 +192,51 @@ for (const [niveles, fallos] of [[[4, 1], 10], [[3, 2, 1, 4, 4, 2, 3, 1, 2, 4, 3
     assert.ok(p.terminada)
   })
 }
+
+test('sala: quien dirige cambia letra o categorías hasta que alguien conteste, y reinicia el tiempo', () => {
+  const p = sala([4, 2, 3], { rondas: 3 }, 5)
+  const { letra, categorias, fin } = p.estado
+  assert.ok(p.vista('j2').cambio > p.ahora)
+  p.ignora({ tipo: 'cambiar', que: 'letra' }, 'j2')
+  p.ignora({ tipo: 'cambiar', que: 'otra' }, 'j1', { anfitrion: true })
+  p.esperar(4000)
+  assert.ok(p.enviar({ tipo: 'cambiar', que: 'letra' }, 'j1', { anfitrion: true }))
+  assert.notEqual(p.estado.letra, letra)
+  assert.ok(letrasDe(3).includes(p.estado.letra))
+  assert.deepEqual(p.estado.letrasUsadas, [letra, p.estado.letra])
+  assert.ok(p.estado.fin > fin, 'el tiempo vuelve a empezar')
+  assert.equal(p.vista('j2').letra, p.estado.letra, 'todos ven la letra nueva')
+  assert.ok(p.enviar({ tipo: 'cambiar', que: 'categorias' }, 'j1', { anfitrion: true }))
+  assert.equal(p.estado.categorias.length, 6)
+  assert.deepEqual(p.estado.categorias.map((c) => c.d), categorias.map((c) => c.d))
+  assert.ok(p.estado.categorias.every((c) => !categorias.some((o) => o.t === c.t)), 'categorías nuevas')
+  // En cuanto alguien contesta, ya no.
+  assert.ok(p.enviar({ tipo: 'escribir', i: 0, texto: `${p.estado.letra}a` }, 'j2'))
+  assert.equal(p.vista('j1').cambio, null)
+  p.ignora({ tipo: 'cambiar', que: 'letra' }, 'j1', { anfitrion: true })
+})
+
+test('sala: pasados unos segundos ya no se puede cambiar', () => {
+  const p = sala([4, 2], {}, 3)
+  p.esperar(VENTANA)
+  p.ignora({ tipo: 'cambiar', que: 'letra' }, 'j1', { anfitrion: true })
+  p.ignora({ tipo: 'cambiar', que: 'categorias' }, 'j1', { anfitrion: true })
+})
+
+test('mesa: en la presentación se cambia la letra o la categoría sin repetir letras, y no cuenta como fallo', () => {
+  const p = mesa([4, 2, 1], { fallos: 10 }, 9)
+  const vistas = new Set([p.estado.letra])
+  const { categoria } = p.estado
+  for (let i = 0; i < 5; i++) {
+    assert.ok(p.enviar({ tipo: 'cambiar', que: 'letra' }))
+    assert.ok(!vistas.has(p.estado.letra), 'letra repetida')
+    vistas.add(p.estado.letra)
+  }
+  assert.ok(p.enviar({ tipo: 'cambiar', que: 'categorias' }))
+  assert.notEqual(p.estado.categoria.t, categoria.t)
+  assert.equal(p.estado.fallos, 0)
+  assert.equal(p.estado.fase, 'presentar')
+  p.ignora({ tipo: 'cambiar', que: 'raro' })
+  p.enviar({ tipo: 'comenzar' })
+  p.ignora({ tipo: 'cambiar', que: 'letra' }) // ya en turno
+})

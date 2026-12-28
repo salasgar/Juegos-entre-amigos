@@ -35,6 +35,16 @@ await prueba('¡Basta! en un móvil', { jugadores: grupo([4, 1, 2]), ruta: '#/ju
   await tocar('empezar')
   await ver('comenzar')
   await captura(pagina, 'mesa-3-presentar', CARPETA)
+  // Antes del «¡Ya!», quien lleva el móvil puede pedir otra letra y otra categoría.
+  const letraMesa = async () => (await pagina.locator('[data-prueba="letra"]').getAttribute('aria-label')).replace('Letra ', '')
+  const categoriaMesa = () => pagina.locator('[data-prueba="categoria"]').textContent()
+  const letra0 = await letraMesa()
+  await tocar('otra-letra')
+  assert.notEqual(await letraMesa(), letra0)
+  const categoria0 = await categoriaMesa()
+  await tocar('otras-categorias')
+  assert.notEqual(await categoriaMesa(), categoria0)
+  await captura(pagina, 'mesa-3b-presentar-cambiado', CARPETA)
   await tocar('comenzar')
 
   const puntos = { Ana: 0, Leo: 0, Maximiliano: 0 }
@@ -92,6 +102,20 @@ await prueba('¡Basta! en una sala', { sala: true, jugadores: grupo([4, 3, 2, 1]
   await tocarEn(0, 'empezar')
   for (const p of paginas) await campo(p, 5).waitFor()
   await parar()
+
+  // Solo quien dirige puede pedir otra letra u otras categorías, antes de que nadie conteste.
+  assert.equal(await en(leo, 'cambios').count(), 0)
+  const L0 = await letraDe(ana)
+  const categorias0 = await ana.locator('.bs-campo label, .bs-campo input').evaluateAll((x) => x.map((e) => e.getAttribute('aria-label') ?? e.textContent).join('|'))
+  await captura(ana, 'sala-0-cambios', CARPETA)
+  await tocarEn(0, 'otras-categorias')
+  for (let i = 0; i < 100 && (await ana.locator('.bs-campo label, .bs-campo input').evaluateAll((x) => x.map((e) => e.getAttribute('aria-label') ?? e.textContent).join('|'))) === categorias0; i++) {
+    await adelantar(100)
+  }
+  await tocarEn(0, 'otra-letra')
+  for (let i = 0; i < 100 && (await letraDe(leo)) === L0; i++) await adelantar(100)
+  assert.notEqual(await letraDe(leo), L0)
+  assert.equal(await letraDe(leo), await letraDe(ana))
 
   // Ronda 1: Ana dice «¡Basta!».
   const L = await letraDe(ana)

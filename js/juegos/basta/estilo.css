@@ -44,3 +44,5 @@
   .bs-turno .bs-letra { width: 40px; height: 40px; border-radius: 12px; font-size: 1.6rem; }
   .bs-turno .cronometro-m { --lado: 68px; }
 }
+
+.bs-cambios { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
