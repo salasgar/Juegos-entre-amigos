@@ -40,7 +40,7 @@ export default {
       case 'cuenta/senalad': return ctx.ahora >= estado.plazo.fin ? { ...estado, fase: 'senalar', plazo: null } : estado
       case 'senalar/senalados': return manda ? senalados(estado, accion.ids) : estado
       case 'voto/votar': return votar(estado, accion.de, accion.id)
-      case 'voto/forzar': return manda ? aRecuento(estado) : estado
+      case 'voto/forzar': return manda && Object.keys(estado.votos).length ? aRecuento(estado) : estado
       case 'voto/otra': return manda && estado.modo === 'sala' ? nuevaPregunta(estado, ctx) : estado
       case 'recuento/seguir': return manda ? siguiente(estado, ctx) : estado
       case 'diplomas/seguir': return manda ? { ...estado, fase: 'fin' } : estado

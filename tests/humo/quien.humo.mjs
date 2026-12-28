@@ -96,6 +96,10 @@ await prueba('¿Quién de nosotros…? en una sala', { sala: true, jugadores: gr
       await captura(pagina, 'sala-1-voto-anfitriona', CARPETA)
       await captura(de('Leo'), 'sala-2-voto', CARPETA)
     }
+    if (ronda === 2) {
+      assert.equal(await pagina.locator('[data-prueba="forzar"]').isDisabled(), true, 'sin votos no se puede cerrar')
+      await pagina.locator('[data-prueba="sin-votos"]').waitFor()
+    }
     await enTodas(async (p, { nombre }) => {
       if (ronda === 2 && nombre === 'Hugo') return // Hugo no vota: cierra la anfitriona
       // Todos votan a Ana, menos Leo, que se vota a sí mismo.

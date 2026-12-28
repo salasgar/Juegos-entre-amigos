@@ -102,17 +102,14 @@ test('empate en la votación: valen todos los empatados; votar a uno mismo vale'
   assert.equal(p.estado.titulos.j3.length, 1)
 })
 
-test('forzar cierra la votación solo si lo dice quien dirige, también sin votos', () => {
+test('forzar cierra la votación solo si lo dice quien dirige y ya hay algún voto', () => {
   const p = jugar(3, { modo: 'sala' })
   p.ignora({ tipo: 'forzar' }, 'j2')
+  p.ignora({ tipo: 'forzar' }, 'j1', manda) // sin ningún voto no se cierra
   p.enviar({ tipo: 'votar', id: 'j3' }, 'j2')
   p.enviar({ tipo: 'forzar' }, 'j1', manda)
   assert.equal(p.estado.fase, 'recuento')
   assert.deepEqual(p.puntuaciones, { j1: 0, j2: 1, j3: 0 })
-  p.enviar({ tipo: 'seguir' }, 'j1', manda)
-  p.enviar({ tipo: 'forzar' }, 'j1', manda)
-  assert.deepEqual(p.estado.ganadores, [])
-  assert.equal(suma(p.puntuaciones), 1)
 })
 
 test('acciones fuera de sitio o de otro, ignoradas', () => {

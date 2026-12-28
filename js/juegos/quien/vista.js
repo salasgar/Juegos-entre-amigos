@@ -100,8 +100,9 @@ function Voto({ vista, yo, jugadores, jugador, enviar, modo, esAnfitrion }) {
       ${modo === 'sala' && esAnfitrion && html`
         <div class="qn-manda">
           <${Boton} tipo="suave" alTocar=${() => enviar({ tipo: 'otra' })} prueba="otra">Otra pregunta<//>
-          <${Boton} tipo="suave" alTocar=${() => enviar({ tipo: 'forzar' })} prueba="forzar">Cerrar la votación<//>
-        </div>`}
+          <${Boton} tipo="suave" desactivado=${!vista.hanVotado.length} alTocar=${() => enviar({ tipo: 'forzar' })} prueba="forzar">Cerrar la votación<//>
+        </div>
+        ${!vista.hanVotado.length && html`<p class="centro suave" data-prueba="sin-votos">Hace falta al menos un voto para cerrar.</p>`}`}
     <//>`
 }
 
