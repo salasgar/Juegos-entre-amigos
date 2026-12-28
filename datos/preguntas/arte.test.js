@@ -6,11 +6,11 @@ import banco from './arte.js'
 
 const niveles = [1, 2, 3, 4]
 
-test('arte: al menos 25 preguntas por nivel y 8 de cada dificultad', () => {
+test('arte: al menos 55 preguntas por nivel y 18 de cada dificultad', () => {
   assert.deepEqual(Object.keys(banco), niveles.map(String))
   for (const n of niveles) {
-    assert.ok(banco[n].length >= 25, `nivel ${n}: ${banco[n].length}`)
-    for (const d of [1, 2, 3]) assert.ok(banco[n].filter((q) => q.d === d).length >= 8, `nivel ${n}, d ${d}`)
+    assert.ok(banco[n].length >= 55, `nivel ${n}: ${banco[n].length}`)
+    for (const d of [1, 2, 3]) assert.ok(banco[n].filter((q) => q.d === d).length >= 18, `nivel ${n}, d ${d}`)
   }
 })
 
