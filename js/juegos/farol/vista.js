@@ -6,7 +6,7 @@ import {
   Tarjeta, useEffect, useLayoutEffect, useState,
 } from '../../ui/componentes.js'
 import { Espera, ListaHechos } from '../../ui/espera.js'
-import { MAXIMO } from './motor.js'
+import { clave, MAXIMO } from './motor.js'
 
 export function Vista(props) {
   const { vista, yo } = props
@@ -55,7 +55,8 @@ function Escribir({ vista, yo, jugadores, enviar, modo, esAnfitrion, reloj }) {
         <${Pregunta} vista=${vista} />
       <//>`
   }
-  const mandar = () => texto.trim() && enviar({ tipo: 'escribir', texto })
+  const vale = clave(texto) !== '' // solo emojis o signos: el motor no lo aceptaría
+  const mandar = () => vale && enviar({ tipo: 'escribir', texto })
   return html`
     <${Cuerpo} key="escribir">
       <${Cabeza} vista=${vista} reloj=${reloj} />
@@ -68,7 +69,7 @@ function Escribir({ vista, yo, jugadores, enviar, modo, esAnfitrion, reloj }) {
       <p class="suave fa-nota">Que parezca verdad: ganas un punto por cada persona que se la crea.</p>
     <//>
     <${Pie}>
-      <${Boton} grande desactivado=${!texto.trim()} alTocar=${mandar} prueba="enviar">Enviar mi farol<//>
+      <${Boton} grande desactivado=${!vale} alTocar=${mandar} prueba="enviar">Enviar mi farol<//>
       <${Boton} tipo="suave" alTocar=${() => enviar({ tipo: 'pasar' })} prueba="pasar">No se me ocurre nada<//>
     <//>`
 }
@@ -170,6 +171,6 @@ export function Opciones({ opciones, cambiar }) {
   return html`
     <${Contador} etiqueta="Rondas" valor=${opciones.rondas} min=${3} max=${10} alCambiar=${(rondas) => cambiar({ rondas })} prueba="rondas" />
     <${Segmentos} etiqueta="Nivel" valor=${opciones.nivel} prueba="nivel" alCambiar=${(nivel) => cambiar({ nivel })}
-      ayuda=${opciones.nivel === 'grupo' ? 'El del más joven, sin contar a los peques' : 'Para todos igual'}
+      ayuda=${opciones.nivel === 'grupo' ? 'El de quien tenga menos años, sin contar a los peques' : 'Para todos igual'}
       opciones=${[{ valor: 'grupo', texto: 'Auto' }, { valor: 2, texto: 'Niños' }, { valor: 3, texto: 'Jóvenes' }, { valor: 4, texto: 'Adultos' }]} />`
 }
