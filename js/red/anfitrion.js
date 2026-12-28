@@ -8,6 +8,8 @@ import { crearTemporizador } from '../nucleo/temporizador.js'
 import { arreglarRepetidos, leerJSON, listaDeJugadores, rutaDeSala } from './sala.js'
 
 const ESTADO_PEQUENO = 20_000 // letras: hasta aquí, la copia del estado que va por la red se actualiza en cada acción
+const VISTA_MAXIMA = 200_000 // letras: lo que admiten las reglas de Firebase para una vista
+const REINTENTOS = 5 // si la red rechaza un cambio, se vuelve a mandar todo, esperando cada vez un poco más
 const RECORDADAS = 30
 
 const deFabrica = () => ({
@@ -35,7 +37,7 @@ const copiaLocal = {
  * @param cargarMotor async (id) → el motor de ese juego, o null
  */
 export async function crearAnfitrion({
-  transporte, codigo, uid, cargarMotor, copia = copiaLocal, contexto = crearContexto({ hora: transporte.horaServidor }),
+  transporte, codigo, uid, cargarMotor, copia = copiaLocal, contexto = crearContexto({ hora: transporte.horaServidor }), reintentoMs = 3000,
 }) {
   const base = rutaDeSala(codigo)
   const temporizador = crearTemporizador(transporte.horaServidor)
@@ -43,6 +45,8 @@ export async function crearAnfitrion({
   const bajas = []
   let presentes = []
   let parado = false
+  let fallos = 0
+  let reintento = null
 
   let e = await recuperar()
   let motor = e.juego ? await cargarMotor(e.juego) : null
@@ -78,7 +82,8 @@ export async function crearAnfitrion({
     if (e.fase === 'partida') {
       for (const { id } of e.jugadores) {
         const v = vistaDe(id)
-        if (v) poner(`vistas/${id}`, `${e.p}${v}`, { v, p: e.p, n: e.n, t: transporte.horaServidor() })
+        if (v && v.length > VISTA_MAXIMA) console.error(`El motor «${e.juego}» da una vista de ${v.length} letras: no cabe y no se manda`)
+        else if (v) poner(`vistas/${id}`, `${e.p}${v}`, { v, p: e.p, n: e.n, t: transporte.horaServidor() })
       }
     } else {
       for (const ruta of Object.keys(enviado)) if (ruta.startsWith('vistas/')) poner(ruta, null)
@@ -86,7 +91,13 @@ export async function crearAnfitrion({
     const texto = JSON.stringify(e)
     const guardado = copia.guardar(codigo, e)
     if (!guardado || texto.length <= ESTADO_PEQUENO) cambios['anfitrion/estado'] = texto
-    transporte.actualizar(base, cambios).catch((error) => console.error('No se ha podido mandar un cambio de la sala:', error))
+    transporte.actualizar(base, cambios).then(() => { fallos = 0 }, (error) => {
+      for (const ruta of Object.keys(cambios)) delete enviado[ruta] // que el próximo cambio lo vuelva a mandar
+      console.error('No se ha podido mandar un cambio de la sala:', error)
+      if (parado || ++fallos > REINTENTOS) return
+      clearTimeout(reintento)
+      reintento = setTimeout(() => { if (!parado) cambiar({}) }, reintentoMs * fallos)
+    })
     ponerPlazo()
   }
 
@@ -156,7 +167,12 @@ export async function crearAnfitrion({
 
   bajas.push(transporte.escuchar(`${base}/jugadores`, alCambiarJugadores))
   bajas.push(transporte.escucharHijos(`${base}/acciones`, alLlegarAccion))
-  cambiar({}) // al recuperarse, vuelve a mandarlo todo: es lo mismo que ya había
+  try {
+    cambiar({}) // al recuperarse, vuelve a mandarlo todo: es lo mismo que ya había
+  } catch (error) {
+    parar() // que no se queden escuchas aplicando acciones de un anfitrión que no ha llegado a arrancar
+    throw error
+  }
 
   return {
     /** Elige juego (o ninguno, con null). Se ve en todos los móviles. */
@@ -196,6 +212,7 @@ export async function crearAnfitrion({
 
   function parar() {
     parado = true
+    clearTimeout(reintento)
     temporizador.quitar()
     bajas.splice(0).forEach((baja) => baja())
   }

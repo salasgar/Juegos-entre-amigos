@@ -178,6 +178,32 @@ test('las acciones se atienden en orden; las de otra partida, las raras y las qu
   assert.equal(await t.leer(ruta), null)
 })
 
+test('si la red rechaza un cambio, el siguiente lo vuelve a mandar entero', async () => {
+  const s = await montar()
+  await s.anfitrion.elegirJuego('mentira')
+  await calma()
+  s.anfitrion.parar()
+  const real = s.pestanas[0].transporte
+  let rechazar = false
+  const transporte = { ...real, actualizar: (...args) => (rechazar ? ((rechazar = false), Promise.reject(new Error('rechazado'))) : real.actualizar(...args)) }
+  const anfitrion = await s.anfitriona({ ...s.pestanas[0], transporte, reintentoMs: 30 })
+  rechazar = true
+  const error = console.error
+  console.error = () => {}
+  anfitrion.empezar()
+  await calma()
+  console.error = error
+  assert.deepEqual(s.fotos().map((f) => f.situacion), ['vestibulo', 'vestibulo', 'vestibulo'], 'todavía no ha llegado nada')
+  await new Promise((r) => setTimeout(r, 60))
+  await calma()
+  assert.deepEqual(s.fotos().map((f) => f.situacion), ['partida', 'partida', 'partida'], 'el reintento lo manda todo')
+  s.clientes[1].enviar({ tipo: 'poner', n: 5 })
+  await calma()
+  assert.deepEqual(s.fotos().map((f) => f.situacion), ['partida', 'partida', 'partida'])
+  assert.equal(s.clientes[1].foto().vista.mio, 5)
+  assert.equal(s.clientes[2].foto().vista.puestos, 1)
+})
+
 test('el anfitrión recarga: la partida sigue donde estaba, con lo que llegó mientras', async () => {
   for (const conCopia of [true, false]) {
     const s = await montar()

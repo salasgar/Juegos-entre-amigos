@@ -93,7 +93,8 @@ export function crearTransporteLocal({
   return {
     async conectar() {
       canal.onmessage = ({ data }) => (conectado ? aplicar(data) : recibidos.push(data))
-      const guardado = clavesBajo('salas').map((clave) => [clave.slice(PREFIJO.length), JSON.parse(almacen.getItem(clave))])
+      const leer = (clave) => { try { return JSON.parse(almacen.getItem(clave)) } catch { return null } } // uno roto no impide conectar
+      const guardado = clavesBajo('salas').map((clave) => [clave.slice(PREFIJO.length), leer(clave)])
       for (const [ruta, valor] of guardado) arbol = poner(arbol, ruta, valor)
       for (const [codigo, sala] of Object.entries(tomar(arbol, 'salas') ?? {})) {
         if (!(hora() - sala.meta?.creada < DOCE_HORAS)) hacer([[`salas/${codigo}`, null]])
