@@ -157,3 +157,13 @@ test('lo más cerca se conserva, se valida lo que manda la vista y sobrevive a J
   partida.esperar(90_001)
   partida.ignora({ tipo: 'avanzar', pasos: retoDe(partida, 'j2').solucion }, 'j2')
 })
+
+test('rondas por defecto: 3 en mesa desde 5 jugadores, 5 en lo demás; lo elegido a mano se respeta', () => {
+  const rondas = (n, modo) => motor.opcionesPorDefecto({ jugadores: jugadoresDePrueba(n), modo }).rondas
+  assert.equal(rondas(4, 'mesa'), 5)
+  assert.equal(rondas(5, 'mesa'), 3)
+  assert.equal(rondas(10, 'mesa'), 3)
+  assert.equal(rondas(10, 'sala'), 5)
+  const p = simular(motor, { jugadores: jugadoresDePrueba(6), opciones: { rondas: 8 }, modo: 'mesa', semilla: 4 })
+  assert.equal(p.vista().rondas, 8)
+})

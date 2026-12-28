@@ -133,8 +133,8 @@ export function puntosPorCercania(nivel, distancia) {
 export default {
   id: 'cifra',
 
-  opcionesPorDefecto() {
-    return { rondas: 5 }
+  opcionesPorDefecto({ jugadores = [], modo } = {}) {
+    return { rondas: modo === 'mesa' && jugadores.length >= 5 ? 3 : 5 }
   },
 
   crear({ jugadores, opciones, modo }, ctx) {
