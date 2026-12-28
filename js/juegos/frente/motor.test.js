@@ -179,3 +179,36 @@ test('inclinación: hacia dónde girar el texto con el giro bloqueado', () => {
   assert.equal(giroParaLeer({ beta: 90, gamma: 0 }), null)
   assert.equal(giroParaLeer({}), null)
 })
+
+test('el resumen enseña la carta sin contestar y se puede cambiar cada carta entre acierto y paso', () => {
+  const p = simular(motor, { jugadores: jugadoresDePrueba(2), opciones: { pistas: 'palabras', turnos: 1 }, semilla: 7 })
+  p.enviar({ tipo: 'comenzar' })
+  p.vencer()
+  p.enviar({ tipo: 'acierto', carta: p.vista().carta.n })
+  p.enviar({ tipo: 'acierto', carta: p.vista().carta.n })
+  p.enviar({ tipo: 'paso', carta: p.vista().carta.n })
+  const enPantalla = p.vista().carta.texto
+  p.vencer()
+  const v = p.vista()
+  assert.equal(v.fase, 'resumen')
+  assert.equal(v.sinContestar, enPantalla)
+  assert.equal(v.carta, null)
+  assert.ok(!v.acertadas.includes(enPantalla) && !v.pasadas.includes(enPantalla))
+  assert.deepEqual(p.puntuaciones, { j1: 2, j2: 0 })
+
+  const [primera, segunda] = v.acertadas
+  assert.ok(p.enviar({ tipo: 'cambiar', lista: 'acertadas', i: 0 }))
+  assert.deepEqual(p.vista().acertadas, [segunda])
+  assert.deepEqual(p.vista().pasadas, [...v.pasadas, primera])
+  assert.deepEqual(p.puntuaciones, { j1: 1, j2: 0 })
+  assert.ok(p.enviar({ tipo: 'cambiar', lista: 'pasadas', i: 1 }))
+  assert.deepEqual(p.puntuaciones, { j1: 2, j2: 0 })
+
+  p.ignora({ tipo: 'cambiar', lista: 'acertadas', i: 5 })
+  p.ignora({ tipo: 'cambiar', lista: 'acertadas', i: -1 })
+  p.ignora({ tipo: 'cambiar', lista: 'otra', i: 0 })
+  p.ignora({ tipo: 'cambiar', lista: 'pasadas' })
+  p.enviar({ tipo: 'seguir' })
+  assert.equal(p.vista().sinContestar, null)
+  p.ignora({ tipo: 'cambiar', lista: 'acertadas', i: 0 }) // fuera del resumen
+})

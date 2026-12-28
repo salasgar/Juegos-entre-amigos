@@ -186,7 +186,7 @@ function Carta({ carta }) {
 }
 
 function Resumen({ vista, quien, enviar }) {
-  const { acertadas, pasadas, ultimo } = vista
+  const { acertadas, pasadas, sinContestar, ultimo } = vista
   // Puede que alguien esté tocando todavía la pantalla cuando se acaba el tiempo.
   const [listo, setListo] = useState(Boolean(globalThis.__pruebas))
   useEffect(() => {
@@ -195,18 +195,26 @@ function Resumen({ vista, quien, enviar }) {
     const id = setTimeout(() => setListo(true), 1000)
     return () => clearTimeout(id)
   }, [])
-  const lista = (cartas, icono) => cartas.map((c) => html`<li key=${c}><span aria-hidden="true">${icono}</span> ${c}</li>`)
+  const lista = (cartas, icono, de) => cartas.map((c, i) => html`
+    <li key=${`${de}-${c}`}>
+      <button type="button" class="fr-carta-resumen" onClick=${() => enviar({ tipo: 'cambiar', lista: de, i })} data-prueba=${`cambiar-${de}`}
+        aria-label=${`${c}: ${de === 'acertadas' ? 'acierto, tocar para pasarla a paso' : 'paso, tocar para pasarla a acierto'}`}>
+        <span aria-hidden="true">${icono}</span> ${c}
+      </button>
+    </li>`)
   return html`
     <${Cuerpo} centrado key=${`resumen-${vista.turno}`}>
       <${Avatar} jugador=${quien} tamano="l" />
       <${TextoGrande}>${quien.nombre}: ${plural(acertadas.length, 'acierto')}<//>
-      ${acertadas.length + pasadas.length === 0
+      ${acertadas.length + pasadas.length + (sinContestar ? 1 : 0) === 0
         ? html`<p class="suave">Esta vez no ha habido suerte.</p>`
         : html`
           <ul class="fr-lista" data-prueba="resumen">
-            ${lista(acertadas, '✅')}
-            ${lista(pasadas, '↷')}
-          </ul>`}
+            ${lista(acertadas, '✅', 'acertadas')}
+            ${lista(pasadas, '↷', 'pasadas')}
+            ${sinContestar && html`<li class="fr-sin-contestar" data-prueba="sin-contestar"><span aria-hidden="true">⏳</span> ${sinContestar} <small>(sin contestar)</small></li>`}
+          </ul>
+          ${acertadas.length + pasadas.length > 0 && html`<p class="suave centro"><small>Toca una carta para cambiarla entre acierto y paso.</small></p>`}`}
     <//>
     <${Pie}>
       <${Boton} grande desactivado=${!listo} alTocar=${() => enviar({ tipo: 'seguir' })} prueba="seguir">

@@ -31,6 +31,7 @@ export default {
       salidas: [], // textos que ya han salido en esta partida
       acertadas: [], // del turno en curso
       pasadas: [],
+      sinContestar: null, // la carta que estaba en pantalla al acabarse el tiempo
       plazo: null, // { fin, total }
       puntos: Object.fromEntries(jugadores.map((j) => [j.id, 0])),
     }
@@ -43,7 +44,9 @@ export default {
       case 'cuenta/jugar': return ctx.ahora >= estado.plazo.fin ? empezar(estado, ctx) : estado
       case 'juego/acierto': return responder(estado, accion, ctx, 'acertadas')
       case 'juego/paso': return responder(estado, accion, ctx, 'pasadas')
-      case 'juego/tiempo': return ctx.ahora >= estado.plazo.fin ? { ...estado, fase: 'resumen', carta: null, plazo: null } : estado
+      case 'juego/tiempo':
+        return ctx.ahora >= estado.plazo.fin ? { ...estado, fase: 'resumen', sinContestar: estado.carta.texto, carta: null, plazo: null } : estado
+      case 'resumen/cambiar': return cambiar(estado, accion)
       case 'resumen/seguir': return siguienteTurno(estado)
       default: return estado
     }
@@ -52,6 +55,7 @@ export default {
   // El móvil está en la frente de quien adivina: todos los demás ven la carta. No hay más secretos que ese.
   vistaDe(estado) {
     const { fase, turno, carta, acertadas, pasadas, plazo, puntos, opciones, jugadores } = estado
+    const sinContestar = fase === 'resumen' ? estado.sinContestar ?? null : null
     const quien = quienJuega(estado)
     return {
       fase,
@@ -63,6 +67,7 @@ export default {
       carta,
       acertadas,
       pasadas,
+      sinContestar,
       plazo,
       puntos,
       ultimo: turno + 1 >= jugadores.length * opciones.turnos,
@@ -111,8 +116,22 @@ function responder(estado, accion, ctx, lista) {
   return conCartaNueva({ ...estado, puntos, [lista]: [...estado[lista], estado.carta.texto] }, ctx)
 }
 
+/** En el resumen, una carta pasa de acierto a paso o al revés (el sensor falla a veces) y los puntos se recalculan. */
+function cambiar(estado, { lista: de, i }) {
+  if (de !== 'acertadas' && de !== 'pasadas') return estado
+  if (!Number.isInteger(i) || i < 0 || i >= estado[de].length) return estado
+  const a = de === 'acertadas' ? 'pasadas' : 'acertadas'
+  const { id } = quienJuega(estado)
+  return {
+    ...estado,
+    [de]: estado[de].filter((_, k) => k !== i),
+    [a]: [...estado[a], estado[de][i]],
+    puntos: { ...estado.puntos, [id]: estado.puntos[id] + (a === 'acertadas' ? 1 : -1) },
+  }
+}
+
 function siguienteTurno(estado) {
   const turno = estado.turno + 1
   if (turno >= totalDeTurnos(estado)) return { ...estado, fase: 'fin' }
-  return { ...estado, fase: 'turno', turno, acertadas: [], pasadas: [] }
+  return { ...estado, fase: 'turno', turno, acertadas: [], pasadas: [], sinContestar: null }
 }

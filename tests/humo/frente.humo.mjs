@@ -71,6 +71,13 @@ await prueba('En la frente', { jugadores: grupo([4, 1, 2]), ruta: '#/juego/frent
   await pagina.reload()
   await esperarTexto('Leo: 2 aciertos')
   await captura(pagina, '9-resumen-peque', CARPETA)
+  // La carta que estaba en pantalla al acabarse el tiempo sale sin contestar, y una carta se cambia tocándola.
+  await pagina.locator('[data-prueba="sin-contestar"]').waitFor()
+  await pagina.locator('[data-prueba="cambiar-acertadas"]').first().tap()
+  await esperarTexto('Leo: 1 acierto')
+  await pagina.locator('[data-prueba="cambiar-pasadas"]').first().tap()
+  await esperarTexto('Leo: 2 aciertos')
+  await captura(pagina, '9b-resumen-cambiado', CARPETA)
   await tocar('seguir')
 
   // Maximiliano, ninguno.
