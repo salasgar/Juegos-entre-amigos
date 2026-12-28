@@ -43,7 +43,7 @@ await prueba('Sabelotodo en un móvil', { jugadores: grupo([4, 1, 2]), ruta: '#/
   const nombres = ['Ana', 'Leo', 'Maximiliano']
   const puntos = { Ana: 0, Leo: 0, Maximiliano: 0 }
   await captura(pagina, 'mesa-1-antesala', CARPETA)
-  for (let i = 0; i < 5; i++) await tocar('rondas-menos')
+  assert.equal(await pagina.locator('[data-prueba="rondas-menos"]').isDisabled(), true, 'en un móvil nace con 5 rondas, el mínimo')
   await tocar('empezar')
   for (let ronda = 1; ronda <= 5; ronda++) {
     for (const nombre of nombres) {
