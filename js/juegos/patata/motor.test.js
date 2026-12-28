@@ -212,3 +212,16 @@ test('el estado sobrevive a JSON a mitad de partida y la partida sigue', () => {
   const ctx = { ahora: p.ahora, azar: null, elegir: null }
   assert.equal(motor.aplicar(copia, { tipo: 'paso' }, ctx).fase, 'turno')
 })
+
+test('vidas por defecto: 3 hasta 6 jugadores, 2 desde 7; lo elegido a mano se respeta', () => {
+  const vidas = (n) => motor.opcionesPorDefecto({ jugadores: jugadoresDePrueba(n), modo: 'mesa' }).vidas
+  assert.equal(vidas(6), 3)
+  assert.equal(vidas(7), 2)
+  assert.equal(vidas(12), 2)
+  for (const [n, elegidas] of [[12, 3], [4, 1]]) {
+    const p = simular(motor, { jugadores: jugadoresDePrueba(n), opciones: { eliminacion: true, vidas: elegidas }, semilla: n })
+    assert.ok(Object.values(p.estado.vidas).every((v) => v === elegidas))
+  }
+  const p = simular(motor, { jugadores: jugadoresDePrueba(9), opciones: { ...motor.opcionesPorDefecto({ jugadores: jugadoresDePrueba(9) }), eliminacion: true }, semilla: 2 })
+  assert.ok(Object.values(p.estado.vidas).every((v) => v === 2))
+})

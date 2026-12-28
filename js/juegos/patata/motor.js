@@ -18,8 +18,8 @@ const LECTURA_MAXIMA = 20_000
 export default {
   id: 'patata',
 
-  opcionesPorDefecto() {
-    return { rondas: 8, mecha: 'normal', eliminacion: false }
+  opcionesPorDefecto({ jugadores = [] } = {}) {
+    return { rondas: 8, mecha: 'normal', eliminacion: false, vidas: jugadores.length >= 7 ? 2 : VIDAS }
   },
 
   crear({ jugadores, opciones, modo }, ctx) {
@@ -37,7 +37,7 @@ export default {
       mecha: null, // { resta, acelera, explotaEn, lecturaHasta }
       rapido: false,
       puntos: Object.fromEntries(gente.map((j) => [j.id, 0])),
-      vidas: Object.fromEntries(gente.map((j) => [j.id, VIDAS])),
+      vidas: Object.fromEntries(gente.map((j) => [j.id, opciones.vidas ?? VIDAS])),
       repetida: false,
     }
     return prepararRonda(estado, ctx)
