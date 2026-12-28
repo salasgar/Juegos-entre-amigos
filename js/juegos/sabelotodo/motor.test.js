@@ -220,3 +220,12 @@ test('con muy pocas preguntas se repiten y no se rompe; con el banco de verdad t
     }
   }
 })
+
+test('rondas por defecto: 5 en mesa, 10 en sala; lo elegido a mano se respeta', () => {
+  const jugadores = jugadoresDePrueba(6)
+  assert.equal(motor.opcionesPorDefecto({ jugadores, modo: 'mesa' }).rondas, 5)
+  assert.equal(motor.opcionesPorDefecto({ jugadores, modo: 'sala' }).rondas, 10)
+  for (const [modo, rondas] of [['mesa', 12], ['sala', 7]]) {
+    assert.equal(nueva([1, 2, 3, 4], { modo, rondas }).estado.rondas, rondas)
+  }
+})

@@ -20,8 +20,8 @@ export function crearMotor(bancos = BANCOS) {
   return {
     id: 'sabelotodo',
 
-    opcionesPorDefecto() {
-      return { rondas: 10 }
+    opcionesPorDefecto({ modo } = {}) {
+      return { rondas: modo === 'mesa' ? 5 : 10 }
     },
 
     crear({ jugadores, opciones, modo }, ctx) {
