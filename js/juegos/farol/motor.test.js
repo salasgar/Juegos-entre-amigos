@@ -52,9 +52,10 @@ for (const modo of ['mesa', 'sala']) {
     test(`una partida entera en ${modo} con ${niveles.length} jugadores`, () => {
       const p = nueva(niveles, { modo })
       jugar(p)
-      assert.equal(p.estado.ronda, 6)
-      // Todos votan la verdad en las seis rondas.
-      for (const puntos of Object.values(p.puntuaciones)) assert.equal(puntos, 12)
+      const rondas = niveles.length >= 8 ? 4 : 6
+      assert.equal(p.estado.ronda, rondas)
+      // Todos votan la verdad en todas las rondas.
+      for (const puntos of Object.values(p.puntuaciones)) assert.equal(puntos, rondas * 2)
     })
   }
 }
@@ -169,4 +170,13 @@ test('se ignora lo que no toca', () => {
   p.ignora({ tipo: 'votar', n: 0 }, 'otro')
   assert.ok(p.enviar({ tipo: 'votar', n: indiceVerdad(p) }, 'j2'))
   p.ignora({ tipo: 'votar', n: indiceVerdad(p) }, 'j2')
+})
+
+test('rondas por defecto: 6 hasta 7 jugadores, 4 desde 8; lo elegido a mano se respeta', () => {
+  const rondas = (n) => motor.opcionesPorDefecto({ jugadores: jugadoresDePrueba(n), modo: 'mesa' }).rondas
+  assert.equal(rondas(7), 6)
+  assert.equal(rondas(8), 4)
+  assert.equal(rondas(10), 4)
+  const p = simular(motor, { jugadores: jugadoresDePrueba(9), opciones: { rondas: 6, nivel: 'grupo' }, semilla: 4 })
+  assert.equal(p.vista().rondas, 6)
 })

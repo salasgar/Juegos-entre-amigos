@@ -14,8 +14,8 @@ const MINIMO_OPCIONES = 4
 export default {
   id: 'farol',
 
-  opcionesPorDefecto() {
-    return { rondas: 6, nivel: 'grupo' }
+  opcionesPorDefecto({ jugadores = [] } = {}) {
+    return { rondas: jugadores.length >= 8 ? 4 : 6, nivel: 'grupo' }
   },
 
   crear({ jugadores, opciones, modo }, ctx) {
