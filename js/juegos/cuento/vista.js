@@ -146,7 +146,8 @@ function Voto({ vista, yo, jugadores, jugador, enviar, modo, esAnfitrion }) {
   const [elegida, setElegida] = useState(vista.miVoto)
   const sala = modo === 'sala'
   const voto = sala && vista.votantes.includes(yo.id)
-  const palabra = vista.trozos.find((t) => t.h === elegida)?.palabra
+  const trozo = vista.trozos.find((t) => t.h === elegida)
+  const palabra = trozo && (trozo.original ?? trozo.palabra)
   const votado = vista.miVoto !== null && elegida === vista.miVoto
   const lee = modo === 'mesa' || esAnfitrion // en sala solo suena un móvil
   const { leyendo, leer, parar } = useLecturaDelCuento(vista)
@@ -196,7 +197,8 @@ function Resultado({ vista, yo, jugadores, jugador, enviar, modo, esAnfitrion })
       </div>
       <ul class="cu-recuento" data-prueba="recuento">
         ${vista.recuento.map((x) => {
-          const { palabra, de } = trozo(x.hueco)
+          const { palabra: montada, original, de } = trozo(x.hueco)
+          const palabra = original ?? montada
           const autor = jugador(de)
           return html`
             <li key=${x.hueco}>

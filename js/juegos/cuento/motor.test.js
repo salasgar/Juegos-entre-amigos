@@ -187,6 +187,10 @@ test('contracciones y mayúsculas al montar', () => {
   assert.equal(montado('Fin. {1:animal} llega.', 'jirafa'), 'Fin. Jirafa llega.')
   assert.equal(montado('Grita «¡{1:grito}!»', 'caramba'), 'Grita «¡Caramba!»')
   assert.equal(montado('Un {1:animal} y {1}.', 'gato'), 'Un gato y gato.')
+  // Para el voto y el resultado, la palabra tal como se escribió.
+  assert.deepEqual(montar('Vengo de {1:lugar}.', [{ n: 1, palabra: 'el parque', de: 'j1' }])[1], { h: 1, palabra: 'del parque', original: 'el parque', de: 'j1' })
+  assert.equal(montar('Casa {1:lugar}.', [{ n: 1, palabra: 'el parque', de: 'j1' }])[1].original, undefined)
+  assert.equal(limpiar(`${' '.repeat(100_000)}x`), '', 'un texto enorme se recorta antes de limpiarlo')
 })
 
 test('el estado sobrevive a JSON a mitad de partida y el cuento depende de la semilla', () => {

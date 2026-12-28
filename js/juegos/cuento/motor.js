@@ -144,7 +144,7 @@ function nuevoCuento(estado, ctx) {
 /** Deja una palabra presentable: sin signos en los extremos, sin espacios de más y sin la mayúscula del teclado. */
 export function limpiar(texto, propio = false) {
   if (typeof texto !== 'string') return ''
-  let x = texto.replace(/[{}]/g, '').replace(/\s+/g, ' ').replace(/^[\s¡!¿?.,;:"'«»“”()…]+|[\s¡!¿?.,;:"'«»“”()…]+$/g, '')
+  let x = texto.slice(0, 4 * MAXIMO).replace(/[{}]/g, '').replace(/\s+/g, ' ').replace(/^[\s¡!¿?.,;:"'«»“”()…]+|[\s¡!¿?.,;:"'«»“”()…]+$/g, '')
   x = [...x].slice(0, MAXIMO).join('').trim()
   if (!propio && /^\p{Lu}[\p{Ll}\s]/u.test(x)) x = x[0].toLowerCase() + x.slice(1)
   return x
@@ -210,7 +210,8 @@ export function montar(texto, huecos) {
       palabra = `${prep}l ${palabra.slice(3)}`
     }
     if (inicioDeFrase(previo)) palabra = mayuscula(palabra)
-    trozos.push({ h: h.n, palabra, de: h.de })
+    // `original`, solo si el cuento la ha cambiado («del parque», «El gato»): el voto y el resultado enseñan la escrita.
+    trozos.push(palabra === h.palabra ? { h: h.n, palabra, de: h.de } : { h: h.n, palabra, original: h.palabra, de: h.de })
     previo += palabra
   }
   return trozos
