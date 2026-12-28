@@ -39,7 +39,7 @@ export const JUEGOS = [
   },
   {
     id: 'sabelotodo', nombre: 'Sabelotodo', icono: '🧠', color: '#FF7AB6',
-    lema: 'Trivial a la vez: cada uno, preguntas de su nivel',
+    lema: 'Preguntas a la vez: cada uno, las de su nivel',
     modos: ['mesa', 'sala'], min: 2, max: 12, peques: 'si', minutos: 15,
     cargar: () => import('./sabelotodo/index.js'),
   },
