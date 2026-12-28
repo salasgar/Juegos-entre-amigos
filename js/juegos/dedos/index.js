@@ -10,7 +10,7 @@ const reglas = [
   'Semáforo, El intruso y ¿Verdad?: toca antes que nadie, pero si te adelantas quedas fuera.',
   'Cuenta a ciegas: toca justo cuando el contador llegue a cero, aunque ya no lo veas.',
   'Machaca: toca todo lo deprisa que puedas. Suelta a tiempo: aguanta el dedo y levántalo justo antes de que se llene la barra.',
-  'En cada prueba hay 3 puntos para quien gane, 2 para quien quede segundo y 1 para el tercer puesto.',
+  'En cada prueba hay 3 puntos para quien gane, 2 para el segundo puesto y 1 para el tercero.',
   'Los peques y los niños juegan con ventaja. Se puede quitar en las opciones.',
 ]
 

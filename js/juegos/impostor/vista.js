@@ -54,7 +54,7 @@ function Palabra({ vista, yo, jugadores, enviar, modo, esAnfitrion }) {
       <${Ronda} vista=${vista} />
       <h2>${modo === 'mesa' ? `${yo.nombre}, esta es tu palabra secreta` : 'Tu palabra secreta'}</h2>
       <${PalabraSecreta} palabra=${vista.palabra} alVer=${() => setMirada(true)} />
-      <p class="suave">Que no la vea nadie. La del impostor es distinta, pero ni él lo sabe.</p>
+      <p class="suave">Que no la vea nadie. La del impostor es distinta, y ni quien la tiene lo sabe.</p>
     <//>
     <${Pie}>
       <${Boton} grande desactivado=${!mirada} alTocar=${() => enviar({ tipo: 'listo' })} prueba="listo">
@@ -165,7 +165,7 @@ export function Opciones({ opciones, cambiar }) {
     <${Contador} etiqueta="Rondas" valor=${opciones.rondas} min=${3} max=${10} alCambiar=${(rondas) => cambiar({ rondas })} prueba="rondas" />
     <${Contador} etiqueta="Tandas de pistas" valor=${opciones.tandas} min=${1} max=${3} alCambiar=${(tandas) => cambiar({ tandas })} prueba="tandas" />
     <${Segmentos} etiqueta="Palabras" valor=${fijo ? 'fijo' : 'grupo'} prueba="nivel"
-      ayuda=${fijo ? 'Del nivel que elijáis' : 'Las que conozca el más joven, sin contar a los peques'}
+      ayuda=${fijo ? 'Del nivel que elijáis' : 'Las que conozca quien tenga menos años, sin contar a los peques'}
       opciones=${[{ valor: 'grupo', texto: 'Según el grupo' }, { valor: 'fijo', texto: 'Fijas' }]}
       alCambiar=${(v) => cambiar({ nivel: v === 'fijo' ? 3 : 'grupo' })} />
     ${fijo && html`

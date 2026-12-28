@@ -111,7 +111,7 @@ export function Opciones({ opciones, cambiar }) {
       ayuda=${{ corta: 'De 12 a 30 segundos', normal: 'De 20 a 60 segundos', larga: 'De 40 a 90 segundos' }[opciones.mecha]}
       opciones=${[{ valor: 'corta', texto: 'Corta' }, { valor: 'normal', texto: 'Normal' }, { valor: 'larga', texto: 'Larga' }]}
       alCambiar=${(mecha) => cambiar({ mecha })} />
-    <${Interruptor} etiqueta="Eliminación" ayuda=${`${opciones.vidas} ${opciones.vidas === 1 ? 'vida' : 'vidas'} cada uno: gana el último que quede`} valor=${opciones.eliminacion}
+    <${Interruptor} etiqueta="Eliminación" ayuda=${`${opciones.vidas} ${opciones.vidas === 1 ? 'vida' : 'vidas'} cada uno: gana quien aguante hasta el final`} valor=${opciones.eliminacion}
       alCambiar=${(eliminacion) => cambiar({ eliminacion })} prueba="eliminacion" />
     ${opciones.eliminacion && html`
       <${Contador} etiqueta="Vidas" valor=${opciones.vidas} min=${1} max=${3} alCambiar=${(vidas) => cambiar({ vidas })} prueba="vidas" />`}`

@@ -78,7 +78,7 @@ function Tema({ vista, yo, enviar, modo, esAnfitrion, reloj }) {
       ${cayo && !vista.final && html`
         <p class="suave">${juega
           ? '¡Vas a por el doble! Si fallas, pierdes 50.'
-          : vista.comodines > 0 ? `¿Te la juegas? Te quedan ${vista.comodines}.` : 'Ya has gastado tus dos «Me la juego».'}</p>`}
+          : vista.comodines > 0 ? `¿Te la juegas? ${vista.comodines === 1 ? 'Te queda 1' : `Te quedan ${vista.comodines}`}.` : 'Ya has gastado tus dos «Me la juego».'}</p>`}
     <//>
     <${Pie}>
       ${!vista.final && html`
