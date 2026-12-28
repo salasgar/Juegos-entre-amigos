@@ -197,7 +197,7 @@ function Resumen({ vista, quien, enviar }) {
   }, [])
   const lista = (cartas, icono, de) => cartas.map((c, i) => html`
     <li key=${`${de}-${c}`}>
-      <button type="button" class="fr-carta-resumen" onClick=${() => enviar({ tipo: 'cambiar', lista: de, i })} data-prueba=${`cambiar-${de}`}
+      <button type="button" class="fr-carta-resumen" onClick=${() => { if (listo) enviar({ tipo: 'cambiar', lista: de, i }) }} data-prueba=${`cambiar-${de}`}
         aria-label=${`${c}: ${de === 'acertadas' ? 'acierto, tocar para pasarla a paso' : 'paso, tocar para pasarla a acierto'}`}>
         <span aria-hidden="true">${icono}</span> ${c}
       </button>
