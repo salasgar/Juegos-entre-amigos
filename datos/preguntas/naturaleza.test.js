@@ -3,12 +3,12 @@ import { test } from 'node:test'
 import { normalizar, separarEmoji } from '../../js/nucleo/texto.js'
 import banco from './naturaleza.js'
 
-test('al menos 25 preguntas por nivel y 8 de cada dificultad', () => {
+test('al menos 55 preguntas por nivel y 18 de cada dificultad', () => {
   for (const nivel of [1, 2, 3, 4]) {
-    assert.ok(banco[nivel].length >= 25, `nivel ${nivel}: ${banco[nivel].length}`)
+    assert.ok(banco[nivel].length >= 55, `nivel ${nivel}: ${banco[nivel].length}`)
     for (const d of [1, 2, 3]) {
       const n = banco[nivel].filter((q) => q.d === d).length
-      assert.ok(n >= 8, `nivel ${nivel}, dificultad ${d}: ${n}`)
+      assert.ok(n >= 18, `nivel ${nivel}, dificultad ${d}: ${n}`)
     }
   }
 })
