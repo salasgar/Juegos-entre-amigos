@@ -26,7 +26,7 @@ export function Ajustes() {
         <//>
         <${Tarjeta}>
           <h3>Tus datos</h3>
-          <p><small>Los nombres y las edades se guardan solo en este móvil.</small></p>
+          <p><small>Los nombres y las edades se guardan solo en este móvil. Al jugar en una sala, el nombre, el animal y el nivel (nunca la edad) pasan por la sala mientras dura.</small></p>
           <${Boton} tipo="secundario" alTocar=${() => setSeguro(true)} prueba="borrar-datos">Borrar los datos de este móvil<//>
         <//>
       <//>

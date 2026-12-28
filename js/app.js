@@ -8,14 +8,14 @@ import { Catalogo } from './pantallas/catalogo.js'
 import { Inicio } from './pantallas/inicio.js'
 import { Juego } from './pantallas/juego.js'
 import { Jugadores } from './pantallas/jugadores.js'
-import { Partida } from './pantallas/partida.js'
+import { Averiada, Partida } from './pantallas/partida.js'
 import { Resultado } from './pantallas/resultado.js'
 import { casa, useRuta } from './pantallas/rutas.js'
 import { CrearSala, Unirse } from './pantallas/sala-entrada.js'
 import { Sala } from './pantallas/sala.js'
 import { Velada } from './pantallas/velada.js'
 import { registrarServiceWorker } from './pantallas/version.js'
-import { html, render } from './ui/componentes.js'
+import { html, Pantalla, render, useErrorBoundary } from './ui/componentes.js'
 
 const RUTAS = [
   ['/', Inicio],
@@ -35,9 +35,19 @@ function App() {
   const ruta = useRuta()
   for (const [patron, Pagina] of RUTAS) {
     const datos = casa(patron, ruta)
-    if (datos) return html`<${Pagina} key=${ruta} ...${datos} />`
+    if (datos) return html`<${Recogedor} key=${ruta} ruta=${ruta}><${Pagina} ...${datos} /><//>`
   }
   return html`<${Inicio} />`
+}
+
+/** Si una pantalla falla al pintarse (una partida guardada que ya no cuadra, un motor roto), un aviso y no una página en blanco. */
+function Recogedor({ ruta, children }) {
+  const [error] = useErrorBoundary((e) => console.error('La pantalla ha fallado:', e))
+  if (!error) return children
+  return html`
+    <${Pantalla} titulo="Juegos entre amigos">
+      <${Averiada} enSala=${ruta !== '/partida'} />
+    <//>`
 }
 
 function ponerTema() {

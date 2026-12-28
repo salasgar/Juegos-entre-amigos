@@ -14,7 +14,10 @@ export function registrarServiceWorker() {
     nueva = sw
     oyentes.forEach((repintar) => repintar())
   }
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (pedida) location.reload() })
+  // Cuando otra pestaña (o la aplicación instalada) pulsa «Actualizar», la versión nueva se queda también con esta: se
+  // recarga, o mezclaría su núcleo viejo con los juegos nuevos que cargue después. La partida está guardada y sigue.
+  const habia = Boolean(navigator.serviceWorker.controller)
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (pedida || habia) location.reload() })
   navigator.serviceWorker.register(new URL('../../sw.js', import.meta.url)).then((registro) => {
     // La primera instalación no es «una versión nueva»: solo si ya había otra sirviendo la página.
     const mirar = (sw) => {

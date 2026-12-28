@@ -81,10 +81,11 @@ function EnJuego({ partida, modulo }) {
 /** La vista de un juego; si falla al pintarse, un aviso en vez de una pantalla en blanco. */
 export function VistaDelJuego({ modulo, ...props }) {
   const [error] = useErrorBoundary((e) => console.error('La vista del juego ha fallado:', e))
-  if (error) return html`<${Averiada} />`
+  if (error) return html`<${Averiada} enSala=${props.modo === 'sala'} />`
   return html`<${modulo.Vista} ...${props} />`
 }
 
-const Averiada = () => html`
+/** En mesa, la partida averiada se borra; en sala no, que la partida de mesa guardada en este móvil no tiene culpa. */
+export const Averiada = ({ enSala = false }) => html`
   <${Cuerpo} centrado><${Aviso} tipo="error">Algo ha fallado y esta partida no puede seguir.<//><//>
-  <${Pie}><${Boton} alTocar=${() => { borrar('partida'); ir('/', { reemplazar: true }) }}>Volver al inicio<//><//>`
+  <${Pie}><${Boton} alTocar=${() => { if (!enSala) borrar('partida'); ir('/', { reemplazar: true }) }}>Volver al inicio<//><//>`

@@ -1,7 +1,13 @@
 // Navegación por `#`: la dirección dice en qué pantalla se está, así que «atrás» y recargar funcionan.
 import { useEffect, useState } from '../ui/componentes.js'
 
-export const rutaActual = () => decodeURIComponent(location.hash.replace(/^#\/?/, '/')) || '/'
+export function rutaActual() {
+  try {
+    return decodeURIComponent(location.hash.replace(/^#\/?/, '/')) || '/'
+  } catch {
+    return '/' // un enlace con un «%» suelto
+  }
+}
 
 /** ir('/catalogo'). Con `reemplazar`, «atrás» no vuelve a la pantalla que se deja. */
 export function ir(ruta, { reemplazar = false } = {}) {
