@@ -34,7 +34,7 @@ export const JUEGOS = [
   {
     id: 'cumbre', nombre: 'La Cumbre', icono: '🏔️', color: '#5AA9FF',
     lema: 'Sube la montaña pregunta a pregunta',
-    modos: ['mesa', 'sala'], min: 1, max: 8, peques: 'si', minutos: 15,
+    modos: ['mesa', 'sala'], min: 1, max: 8, peques: 'si', minutos: 30,
     cargar: () => import('./cumbre/index.js'),
   },
   {
@@ -76,7 +76,7 @@ export const JUEGOS = [
   {
     id: 'cifra', nombre: 'La Cifra', icono: '🔢', color: '#A5D63F',
     lema: 'Llega al número con las fichas que te tocan',
-    modos: ['mesa', 'sala'], min: 1, max: 10, peques: 'si', minutos: 10,
+    modos: ['mesa', 'sala'], min: 1, max: 10, peques: 'si', minutos: 20,
     cargar: () => import('./cifra/index.js'),
   },
 ]
