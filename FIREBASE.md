@@ -160,6 +160,7 @@ prohibido. `tests/red/firebase-falso.test.js` las comprueba.
 | `salas/$codigo` `.write` | crear, si no hay sala o la que hay tiene más de 12 h; a nombre propio, con la hora de ahora y **sin nada más dentro** | que se robe una sala en marcha o que se herede el contenido de la anterior; y las abandonadas se reciclan solas, porque el plan gratuito no tiene tareas programadas |
 | ″ | borrarla entera, solo quien la creó | que un gracioso cierre la partida |
 | ″ `.validate` | código de cuatro consonantes de las nuestras, y siempre con `meta` | nodos basura, y restos escritos en una sala ya cerrada |
+| `meta`, `jugadores`, `publico` | solo se leen durante las 12 h siguientes a crear la sala; después, únicamente `meta/creada`, para saber que el código se puede volver a usar | que probando códigos salgan los nombres de salas abandonadas, que se quedan guardadas hasta que alguien recicla el código |
 | `meta` | la lee quien tenga sesión; la cambia el anfitrión, que no puede dejar de serlo | que alguien se nombre anfitrión |
 | `meta/creada` | no puede estar en el futuro (un minuto de margen) | salas que no caducarían nunca |
 | `jugadores/$uid` | cada uno el suyo; el anfitrión, todos | que alguien cambie el nombre a otro o lo eche |

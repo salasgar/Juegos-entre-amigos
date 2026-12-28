@@ -1,6 +1,6 @@
 // Un jugador de una sala (también el anfitrión, que además lleva el motor en anfitrion.js): escucha lo público y su
 // vista, y manda acciones.
-import { leerJSON, listaDeJugadores, MAX_EN_SALA, rutaDeSala } from './sala.js'
+import { CADUCA, leerJSON, listaDeJugadores, MAX_EN_SALA, rutaDeSala } from './sala.js'
 
 /**
  * `alCambiar()` avisa de que hay algo nuevo; lo que hay se lee con `foto()`.
@@ -9,6 +9,7 @@ export function crearCliente({ transporte, codigo, uid, alCambiar = () => {} }) 
   const base = rutaDeSala(codigo)
   const bajas = []
   let meta // undefined: aún no se sabe; null: no hay sala
+  let creada = null // se puede leer aunque la sala haya caducado; lo demás, no
   let jugadores
   let publico
   let vista = null
@@ -32,6 +33,7 @@ export function crearCliente({ transporte, codigo, uid, alCambiar = () => {} }) 
     meta = valor
     hubo ||= Boolean(valor)
   })
+  escuchar('meta/creada', (valor) => { creada = valor })
   escuchar('jugadores', (valor) => {
     jugadores = listaDeJugadores(valor)
     const yo = jugadores.find((j) => j.id === uid)
@@ -64,7 +66,7 @@ export function crearCliente({ transporte, codigo, uid, alCambiar = () => {} }) 
   }
 
   function situacion() {
-    if (meta === null) return hubo ? 'cerrada' : 'no-existe'
+    if (meta === null || (creada && transporte.horaServidor() - creada >= CADUCA)) return hubo ? 'cerrada' : 'no-existe'
     if (!meta || !jugadores || !publico) return 'cargando'
     const estoy = jugadores.some((j) => j.id === uid)
     if (dentro && visto && !estoy) return 'echado'

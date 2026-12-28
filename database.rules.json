@@ -5,17 +5,17 @@
         ".write": "auth != null && ((!newData.exists() && data.child('meta/anfitrion').val() === auth.uid) || ((!data.child('meta').exists() || data.child('meta/creada').val() < now - 43200000) && newData.child('meta/anfitrion').val() === auth.uid && newData.child('meta/creada').val() > now - 3600000 && !newData.child('jugadores').exists() && !newData.child('publico').exists() && !newData.child('vistas').exists() && !newData.child('acciones').exists() && !newData.child('anfitrion').exists()))",
         ".validate": "$codigo.matches(/^[BCDFGHJKLMNPRSTVWXZ]{4}$/) && newData.hasChildren(['meta'])",
         "meta": {
-          ".read": "auth != null",
+          ".read": "auth != null && (!data.exists() || data.child('creada').val() > now - 43200000)",
           ".write": "auth != null && data.child('anfitrion').val() === auth.uid && newData.exists()",
           ".validate": "newData.hasChildren(['anfitrion', 'creada', 'fase'])",
           "anfitrion": { ".validate": "newData.val() === auth.uid" },
-          "creada": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+          "creada": { ".read": "auth != null", ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
           "fase": { ".validate": "newData.val() === 'vestibulo' || newData.val() === 'partida' || newData.val() === 'resultado'" },
           "juego": { ".validate": "newData.isString() && newData.val().length <= 40" },
           "$otro": { ".validate": false }
         },
         "jugadores": {
-          ".read": "auth != null",
+          ".read": "auth != null && (!data.parent().child('meta').exists() || data.parent().child('meta/creada').val() > now - 43200000)",
           "$uid": {
             ".write": "auth != null && ((auth.uid === $uid && (!newData.exists() || data.parent().parent().child('meta').exists())) || data.parent().parent().child('meta/anfitrion').val() === auth.uid)",
             ".validate": "newData.hasChildren(['nombre', 'nivel'])",
@@ -29,7 +29,7 @@
           }
         },
         "publico": {
-          ".read": "auth != null",
+          ".read": "auth != null && (!data.parent().child('meta').exists() || data.parent().child('meta/creada').val() > now - 43200000)",
           ".write": "auth != null && data.parent().child('meta/anfitrion').val() === auth.uid",
           ".validate": "newData.isString() && newData.val().length <= 200000"
         },

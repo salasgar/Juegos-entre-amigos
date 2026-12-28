@@ -369,6 +369,33 @@ test('reglas: una sala se crea si no existe o si caducó, y solo la cierra quien
   assert.equal(servidor.arbol, null)
 })
 
+test('reglas: a las 12 horas, de una sala solo se puede leer cuándo se creó', async () => {
+  const { servidor, moviles: [a, b], base } = await sala('a', 'b')
+  await a.transporte.actualizar(base, { publico: '{}' })
+  const nombres = ['meta', 'jugadores', 'jugadores/a', 'publico']
+  servidor.ahora += 11 * 3600_000
+  for (const ruta of nombres) assert.ok(await b.transporte.leer(`${base}/${ruta}`), ruta)
+  servidor.ahora += 3600_000
+  for (const m of [a, b]) for (const ruta of nombres) await rechazada(m.transporte.leer(`${base}/${ruta}`))
+  assert.equal(typeof await b.transporte.leer(`${base}/meta/creada`), 'number')
+  assert.throws(() => servidor.leer(null, `${base}/meta/creada`))
+})
+
+test('una sala caducada «no existe» para quien llega, y su código se puede volver a usar', async () => {
+  const { servidor, moviles: [a, b], codigo, base } = await sala('a', 'b')
+  servidor.forzar([[`${base}/meta/creada`, servidor.ahora - 12 * 3600_000 - 1000]]) // el reloj de los móviles es el de verdad
+  for (const m of [a, b]) {
+    const cliente = crearCliente({ transporte: m.transporte, codigo, uid: m.uid })
+    enMarcha.push({ parar: () => cliente.salir() })
+    await reposo()
+    assert.equal(cliente.foto().situacion, 'no-existe')
+  }
+  const letras = [...codigo]
+  assert.equal(await crearSala({ ...b, azar: { elegir: () => letras.shift() } }), codigo)
+  assert.deepEqual(Object.keys(tomar(servidor.arbol, base)), ['meta'])
+  assert.equal(tomar(servidor.arbol, `${base}/meta/anfitrion`), 'b')
+})
+
 test('reglas: cada uno escribe lo suyo, y lo demás solo el anfitrión', async () => {
   const { moviles: [a, b, c], base } = await sala('a', 'b', 'c')
   const suyo = { publico: '{}', 'meta/fase': 'partida', 'meta/juego': 'impostor', 'vistas/b': { v: '{}', p: 1, n: 1, t: 1 }, 'anfitrion/estado': '{}' }

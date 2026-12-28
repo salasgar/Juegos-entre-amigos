@@ -11,7 +11,7 @@ import { crearAzar } from '../nucleo/azar.js'
 import { COLORES, EMOJIS, limpiarNombre, MAX_NOMBRE } from '../nucleo/jugadores.js'
 
 export const MAX_EN_SALA = 12
-export const CADUCA = 12 * 3600_000 // una sala más vieja está abandonada y su código se puede volver a usar
+export const CADUCA = 12 * 3600_000 // una sala más vieja está abandonada: nadie la puede leer y su código se puede volver a usar
 
 const LETRAS = 'BCDFGHJKLMNPRSTVWXZ' // sin vocales: ni palabras ni confusiones
 const LARGO = 4
@@ -28,8 +28,8 @@ export const rutaDeSala = (codigo) => `salas/${codigo}`
 export async function crearSala({ transporte, uid, azar = crearAzar() }) {
   for (let intento = 0; intento < 20; intento++) {
     const codigo = Array.from({ length: LARGO }, () => azar.elegir([...LETRAS])).join('')
-    const meta = await transporte.leer(`${rutaDeSala(codigo)}/meta`)
-    if (meta && transporte.horaServidor() - meta.creada < CADUCA) continue
+    const creada = await transporte.leer(`${rutaDeSala(codigo)}/meta/creada`) // lo único que se puede leer de una caducada
+    if (creada && transporte.horaServidor() - creada < CADUCA) continue
     await transporte.escribir(rutaDeSala(codigo), { meta: { anfitrion: uid, creada: transporte.horaServidor(), fase: 'vestibulo' } })
     return codigo
   }
