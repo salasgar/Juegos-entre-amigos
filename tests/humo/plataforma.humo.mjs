@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { captura, grupo, prueba } from './arnes.mjs'
 
 const CARPETA = '01-nucleo'
+const EDADES = '30-edades'
 
 await prueba('Plataforma: del inicio al catálogo', {}, async (app) => {
   const { pagina, tocar, esperarTexto } = app
@@ -104,6 +105,76 @@ await prueba('Plataforma: doce jugadores y pantalla pequeña', { jugadores: grup
   await captura(pagina, 'cs-turno-12-pequena', CARPETA)
   await pagina.goto(app.url + '#/')
   await captura(pagina, 'inicio-pequena', CARPETA)
+})
+
+// Para qué edades es cada juego: la etiqueta del catálogo y el aviso, que no impide empezar.
+const etiquetaDe = (pagina, id) => pagina.locator(`[data-prueba="juego-${id}"]`).getByText(/Desde \d años/).innerText().then((t) => t.match(/Desde \d años/)[0])
+
+await prueba('Plataforma: el aviso de edad con un peque', { jugadores: grupo([4, 1, 2]), ruta: '#/catalogo' }, async (app) => {
+  const { pagina, tocar, esperarTexto } = app
+  const aviso = pagina.locator('[data-prueba="aviso-edad"]')
+  await pagina.locator('[data-prueba="juego-impostor"]:enabled').waitFor()
+  assert.equal(await etiquetaDe(pagina, 'impostor'), 'Desde 7 años')
+  assert.equal(await etiquetaDe(pagina, 'basta'), 'Desde 4 años', '¡Basta! en mesa')
+  await pagina.locator('[data-prueba="juego-impostor"]').scrollIntoViewIfNeeded()
+  await captura(pagina, 'catalogo-edades', EDADES)
+  await pagina.setViewportSize({ width: 320, height: 568 })
+  await captura(pagina, 'catalogo-edades-pequena', EDADES)
+
+  await tocar('juego-impostor')
+  await aviso.waitFor()
+  assert.match(await aviso.innerText(), /desde 7 años\. Leo puede formar equipo/)
+  await captura(pagina, 'antesala-aviso-pequena', EDADES)
+  await pagina.setViewportSize({ width: 390, height: 844 })
+  await captura(pagina, 'antesala-aviso', EDADES)
+  await tocar('empezar') // solo avisa
+  await esperarTexto('Pasa el móvil a')
+
+  await pagina.goto(app.url + '#/juego/patata')
+  await pagina.locator('[data-prueba="empezar"]').waitFor()
+  assert.equal(await aviso.count(), 0, 'un juego desde 4 años no avisa')
+})
+
+await prueba('Plataforma: sin peques no hay aviso', { jugadores: grupo([4, 3, 2]), ruta: '#/juego/impostor' }, async ({ pagina }) => {
+  await pagina.locator('[data-prueba="empezar"]').waitFor()
+  assert.equal(await pagina.locator('[data-prueba="aviso-edad"]').count(), 0)
+})
+
+await prueba('Plataforma: el aviso de edad en una sala', { sala: true, jugadores: grupo([4, 1, 2]), juego: 'basta' }, async (app) => {
+  const { pagina, paginas, de, tocarEn } = app
+  for (const p of paginas) {
+    const aviso = p.locator('[data-prueba="aviso-edad"]')
+    await aviso.waitFor()
+    assert.match(await aviso.innerText(), /desde 7 años\. Leo puede formar equipo .*quien ha creado la sala/s)
+  }
+  await captura(pagina, 'sala-aviso-anfitriona', EDADES)
+  await captura(de('Maximiliano'), 'sala-aviso-invitado', EDADES)
+  await pagina.setViewportSize({ width: 320, height: 568 })
+  await tocarEn(0, 'elegir-juego')
+  await pagina.locator('[data-prueba="juego-basta"]:enabled').waitFor()
+  assert.equal(await etiquetaDe(pagina, 'basta'), 'Desde 7 años', '¡Basta! en sala')
+  await pagina.locator('[data-prueba="juego-basta"]').scrollIntoViewIfNeeded()
+  await captura(pagina, 'sala-catalogo-pequena', EDADES)
+  await tocarEn(0, 'juego-basta')
+  await tocarEn(0, 'empezar') // solo avisa
+  for (const p of paginas) await p.locator('[data-prueba="juego-elegido"]').waitFor({ state: 'detached' })
+})
+
+await prueba('Plataforma: el aviso de sala se ve en una pantalla pequeña',
+  { sala: true, ventana: { width: 320, height: 568 }, jugadores: grupo([4, 1, 2]), juego: 'impostor' }, async ({ paginas }) => {
+    for (const p of paginas) { // se asoma solo: sin desplazar nada, está entero a la vista
+      await p.waitForFunction(() => {
+        const a = document.querySelector('[data-prueba="aviso-edad"]')?.getBoundingClientRect()
+        const pie = document.querySelector('.pie')?.getBoundingClientRect()
+        return a && a.top >= 0 && a.bottom <= (pie?.top ?? innerHeight) + 1
+      })
+    }
+    await captura(paginas[0], 'sala-aviso-anfitriona-pequena', EDADES)
+    await captura(paginas[1], 'sala-aviso-peque-pequena', EDADES)
+  })
+
+await prueba('Plataforma: en sala sin peques no hay aviso', { sala: true, jugadores: grupo([4, 3, 2]), juego: 'impostor' }, async ({ paginas }) => {
+  for (const p of paginas) assert.equal(await p.locator('[data-prueba="aviso-edad"]').count(), 0)
 })
 
 // Un juego de mentira con lo que Cinco Segundos no usa: pantallas privadas con cortina, un tiempo que empieza al

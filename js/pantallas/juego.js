@@ -2,8 +2,8 @@
 import { crearMesa } from '../mesa.js'
 import { guardar, leer } from '../nucleo/almacen.js'
 import { leerJugadores, paraMotor } from '../nucleo/jugadores.js'
-import { buscarJuego, cargarJuego, motivoNo } from '../juegos/registro.js'
-import { Aviso, Boton, Cuerpo, html, Pantalla, Pie, Reglas, Tarjeta, useEffect, useMemo, useState } from '../ui/componentes.js'
+import { avisoDeEdad, buscarJuego, cargarJuego, motivoNo } from '../juegos/registro.js'
+import { Aviso, Boton, Cuerpo, html, Pantalla, Pie, Reglas, Tarjeta, useEffect, useMemo, useRef, useState } from '../ui/componentes.js'
 import { ir } from './rutas.js'
 
 export function Juego({ id }) {
@@ -29,6 +29,7 @@ function Antesala({ juego, modulo, jugadores }) {
     <${Pantalla} titulo=${juego.nombre} alSalir=${() => ir('/catalogo')} acento=${juego.color}>
       <${Cuerpo}>
         <div class="antesala-portada"><span aria-hidden="true">${juego.icono}</span><p>${juego.lema}</p></div>
+        <${AvisoEdad} juego=${juego} modo="mesa" jugadores=${jugadores} />
         <${Tarjeta}>
           <details class="antesala-reglas" open=${!yaJugado}>
             <summary>Cómo se juega</summary>
@@ -43,6 +44,14 @@ function Antesala({ juego, modulo, jugadores }) {
       <//>
       <${Pie}><${Boton} grande alTocar=${() => empezarPartida(juego.id, modulo.motor, jugadores, opciones)} prueba="empezar">Empezar<//><//>
     <//>`
+}
+
+/** «Este juego es desde 7 años…», si hay peques y no es para ellos. Se asoma solo, para que no quede bajo el pliegue. */
+export function AvisoEdad({ juego, modo, jugadores }) {
+  const texto = avisoDeEdad(juego, modo, jugadores)
+  const caja = useRef()
+  useEffect(() => { caja.current?.scrollIntoView({ block: 'nearest' }) }, [texto])
+  return texto && html`<div ref=${caja} class="aviso-edad" data-prueba="aviso-edad"><${Aviso} icono="🧒">${texto}<//></div>`
 }
 
 /** Crea la partida en este móvil (modo mesa), la guarda y abre su pantalla. */

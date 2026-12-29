@@ -7,7 +7,7 @@ import {
 } from '../ui/componentes.js'
 import { generate } from '../../vendor/qr.js'
 import { ListaJuegos } from './catalogo.js'
-import { useModulo, useOpciones } from './juego.js'
+import { AvisoEdad, useModulo, useOpciones } from './juego.js'
 import { EditorJugador } from './jugadores.js'
 import { SinConexion } from './sala-partida.js'
 
@@ -145,6 +145,7 @@ function JuegoElegido({ juego, modulo, sesion }) {
         <span aria-hidden="true">${juego.icono}</span>
         <div><h2>${juego.nombre}</h2><p class="suave">${juego.lema}</p></div>
       </div>
+      <${AvisoEdad} juego=${juego} modo="sala" jugadores=${jugadores} />
       ${modulo === null && html`<${Aviso} tipo="error">Este juego no se ha podido cargar en este móvil.<//>`}
       ${modulo && html`
         <details class="antesala-reglas" open=${!esAnfitrion}>

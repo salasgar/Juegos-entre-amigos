@@ -1,9 +1,7 @@
 import { leerJugadores } from '../nucleo/jugadores.js'
-import { cargarJuego, JUEGOS, motivoNo } from '../juegos/registro.js'
+import { cargarJuego, EDAD_PEQUES, edadMinima, JUEGOS, motivoNo } from '../juegos/registro.js'
 import { Avatar, Cuerpo, estiloAcento, Ficha, html, Pantalla, useAlmacen, useEffect, useState } from '../ui/componentes.js'
 import { ir } from './rutas.js'
-
-const PEQUES = { si: 'Peques sí', ayuda: 'Peques con ayuda', no: 'Peques no' }
 
 export function Catalogo() {
   const jugadores = useAlmacen('jugadores', leerJugadores)
@@ -39,7 +37,10 @@ export function ListaJuegos({ n, modo, hayPeques, alElegir }) {
   const ya = fichas.filter((f) => !f.motivo)
   const luego = fichas.filter((f) => f.motivo).sort((a, b) => (a.motivo === 'Próximamente') - (b.motivo === 'Próximamente'))
 
-  const tarjeta = ({ juego, motivo, comprobado }) => html`
+  const tarjeta = ({ juego, motivo, comprobado }) => {
+    const desde = edadMinima(juego, modo)
+    const paraPeques = hayPeques && desde === EDAD_PEQUES
+    return html`
     <li key=${juego.id}>
       <button type="button" class="tarjeta-juego" disabled=${Boolean(motivo) || !comprobado} style=${estiloAcento(juego.color)}
         onClick=${() => alElegir(juego.id)} data-prueba=${`juego-${juego.id}`} data-motivo=${motivo}>
@@ -53,12 +54,12 @@ export function ListaJuegos({ n, modo, hayPeques, alElegir }) {
               : html`
                 <${Ficha}>${juego.min === juego.max ? juego.min : `${juego.min}-${juego.max}`} jugadores<//>
                 <${Ficha}>${juego.minutos} min<//>
-                <${Ficha} icono=${hayPeques && juego.peques === 'si' ? '🧸' : undefined}
-                  clase=${hayPeques && juego.peques === 'si' ? 'ficha-peques' : ''}>${PEQUES[juego.peques]}<//>`}
+                <${Ficha} icono=${paraPeques ? '🧸' : undefined} clase=${paraPeques ? 'ficha-peques' : ''}>Desde ${desde} años<//>`}
           </span>
         </span>
       </button>
     </li>`
+  }
 
   return html`
     <ul class="catalogo">
