@@ -35,7 +35,7 @@ function Pregunta({ vista, conVoz }) {
     <//>`
 }
 
-const ConAyuda = ({ yo }) => yo?.nivel === 1 && html`<${Aviso} icono="🤝">Aquí te ayuda un mayor.<//>`
+const ConAyuda = ({ yo }) => yo?.nivel === 1 && html`<${Aviso} icono="🤝">Que te ayude alguien que no esté jugando.<//>`
 
 function Escribir({ vista, yo, jugadores, enviar, modo, esAnfitrion, reloj }) {
   const [texto, setTexto] = useState('')

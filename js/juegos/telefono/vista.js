@@ -78,7 +78,7 @@ function MiFrase({ vista, yo, jugadores, enviar, esAnfitrion, reloj }) {
       <div class="tl-barra"><h2>Escribe una frase</h2><${Reloj} vista=${vista} reloj=${reloj} /></div>
       <p class="suave">Otros tendrán que dibujarla. ¡Que tenga gracia!</p>
       <${CampoTexto} etiqueta="Tu frase" valor=${texto} alCambiar=${cambiar} alAceptar=${mandar} maximo=${MAX_FRASE} prueba="frase" />
-      ${yo.nivel === 1 && html`<${Aviso}>Pide a un mayor que escriba lo que tú le digas.<//>`}
+      ${yo.nivel === 1 && html`<${Aviso}>Pide a alguien que no esté jugando que escriba lo que tú le digas.<//>`}
     <//>
     <${Pie}>
       <${Boton} grande alTocar=${mandar} prueba="listo">${texto.trim() ? 'Listo' : 'Una al azar'}<//>
@@ -126,12 +126,12 @@ function Escribir({ vista, yo, enviar, reloj, modo }) {
   const mandar = () => enviar({ tipo: 'listo', paso: vista.paso, texto: actual.current })
   useAlAcabarse(vista.fin, reloj, mandar)
   const peque = yo.nivel === 1
-  useLectura('Pide a un mayor que escriba lo que tú le digas', { activa: peque })
+  useLectura('Pide a alguien que no esté jugando que escriba lo que tú le digas', { activa: peque })
   return html`
     <${Cuerpo} key="escribir">
       <${Barra} vista=${vista} reloj=${reloj} titulo=${modo === 'mesa' ? `${yo.nombre} · ` : ''} />
       <h2 class="centro">¿Qué es este dibujo?</h2>
-      ${peque && html`<${Aviso}>Pide a un mayor que escriba lo que tú le digas.<//>`}
+      ${peque && html`<${Aviso}>Pide a alguien que no esté jugando que escriba lo que tú le digas.<//>`}
       <${Dibujo} trazos=${vista.consigna.trazos} clase="tl-mirar" />
       <${CampoTexto} valor=${texto} alCambiar=${cambiar} alAceptar=${() => texto.trim() && mandar()} marcador="Creo que es…"
         maximo=${MAX_TEXTO} prueba="descripcion" />

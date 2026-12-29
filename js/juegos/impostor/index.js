@@ -11,7 +11,7 @@ const reglas = [
   'Después, cada uno vota en secreto quién cree que es el impostor. También te puedes votar a ti.',
   'Quien acierta gana un punto. El impostor también, si se vota a sí mismo.',
   'En cada ronda se sortea otra vez el impostor, y puede repetir. Gana quien más puntos tenga al final.',
-  'Los peques que aún no leen juegan en pareja con un mayor.',
+  'Es para jugar desde los 7 años: quien tenga menos, que forme equipo con otro jugador. El equipo cuenta como uno solo.',
 ]
 
 export { motor, Opciones, reglas, Vista }

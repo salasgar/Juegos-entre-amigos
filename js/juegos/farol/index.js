@@ -11,7 +11,8 @@ const reglas = [
   'Si votas la verdad, ganas 2 puntos. Por cada persona que se crea tu farol, ganas 1.',
   'Si al inventar escribes la verdad sin querer, ganas 1 punto y tienes que inventarte otra cosa.',
   'Si dos escriben lo mismo, su farol sale una sola vez y los dos ganan sus votos.',
-  'Los peques de 4 a 6 años juegan en pareja con un mayor. Gana quien más puntos tenga al final.',
+  'Es para jugar desde los 7 años: quien tenga menos, que forme equipo con otro jugador. El equipo cuenta como uno solo.',
+  'Gana quien más puntos tenga al final.',
 ]
 
 export { motor, Opciones, reglas, Vista }
