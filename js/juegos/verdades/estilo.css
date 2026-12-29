@@ -1,0 +1,12 @@
+/* Dos verdades y una trola (prefijo vt-) */
+.vt-cabeza { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; text-align: center; }
+.vt-cabeza h2 { overflow-wrap: anywhere; }
+.vt-ideas { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radio-s); background: var(--superficie-2); font-size: 0.95rem; }
+.vt-ideas li::before { content: '💡 '; }
+.vt-frases { display: grid; gap: 10px; width: 100%; }
+.vt-frase { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px 10px 10px; border-radius: var(--radio); background: var(--superficie); box-shadow: inset 0 0 0 2px var(--borde); text-align: left; font-size: 1.1rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.vt-frase > b { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font-size: 1.2rem; }
+.vt-frase > i { font-style: normal; font-size: 1.5rem; }
+.vt-marcada { background: var(--superficie-2); box-shadow: inset 0 0 0 4px var(--acento); }
+.vt-trola { box-shadow: inset 0 0 0 4px var(--no); }
+.vt-verdad { opacity: 0.75; }

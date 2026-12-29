@@ -43,9 +43,9 @@ for (const juego of JUEGOS) {
 /**
  * Una mirada a la pestaña, en una sola consulta: si ya enseña la clasificación, su firma (para saber si algo cambia), si
  * hay algo a la vista y lo que se puede hacer, marcado con data-mono="i" para tocarlo después. Tipos: 'boton', 'campo',
- * 'lienzo' y 'zonas' (las de Dedos rápidos).
+ * 'lienzo' y 'zonas' (las de Dedos rápidos). Con `reescribir`, también los campos que ya tienen algo.
  */
-const mirar = (pagina) => pagina.evaluate((prohibidos) => {
+const mirar = (pagina, reescribir = false) => pagina.evaluate(([prohibidos, reescribir]) => {
   const visible = (e) => e.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) && e.getBoundingClientRect().width > 0
   // Que no lo tape nada (un diálogo abierto, por ejemplo). Lo que queda fuera de la pantalla se da por bueno: se desplaza.
   const alcanzable = (e) => {
@@ -69,7 +69,7 @@ const mirar = (pagina) => pagina.evaluate((prohibidos) => {
     marcar(e, 'boton', { peso: e.dataset.prueba === 'forzar' ? 0.3 : principal ? 3 : 1, prueba: e.dataset.prueba ?? e.textContent.trim().slice(0, 30) })
   }
   for (const e of raiz.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea')) {
-    if (visible(e) && !e.disabled && !e.readOnly && e.value === '') marcar(e, 'campo', { numero: e.inputMode === 'numeric' || e.type === 'number', max: e.maxLength })
+    if (visible(e) && !e.disabled && !e.readOnly && (reescribir || e.value === '')) marcar(e, 'campo', { numero: e.inputMode === 'numeric' || e.type === 'number', max: e.maxLength })
   }
   for (const e of raiz.querySelectorAll('canvas')) if (visible(e) && e.getBoundingClientRect().height > 100) marcar(e, 'lienzo', { peso: 2 })
   const zonas = [...raiz.querySelectorAll('[data-prueba^="zona-"]')].filter(visible)
@@ -80,7 +80,7 @@ const mirar = (pagina) => pagina.evaluate((prohibidos) => {
     firma: `${location.hash}|${raiz.innerText}|${raiz.querySelectorAll('*').length}`,
     lista,
   }
-}, [...NO_TOCAR]).catch(() => ({ acabada: false, algo: true, firma: '', lista: [] })) // recargando: a la próxima
+}, [[...NO_TOCAR], reescribir]).catch(() => ({ acabada: false, algo: true, firma: '', lista: [] })) // recargando: a la próxima
 
 /** Un toque del mono en esa pestaña, con sus números al azar ya sacados. Devuelve qué ha hecho, para el registro. */
 async function paso(pagina, opciones, [r1, r2, r3, r4]) {
@@ -154,7 +154,9 @@ async function jugar({ paginas, adelantar, azar, alPaso = async () => {}, limite
   const enBlanco = paginas.map(() => 0)
   const registro = []
   for (let vuelta = 1; vuelta <= limite; vuelta++) {
-    const fotos = await Promise.all(paginas.map(mirar))
+    // Parado un rato con algo escrito, puede que lo escrito no valga (en Pista única, la propia palabra): se escribe otra cosa.
+    const reescribir = quieto % 4 === 3
+    const fotos = await Promise.all(paginas.map((p) => mirar(p, reescribir)))
     if (fotos.every((f) => f.acabada)) return vuelta
     for (const [i, f] of fotos.entries()) {
       enBlanco[i] = f.algo ? 0 : enBlanco[i] + 1

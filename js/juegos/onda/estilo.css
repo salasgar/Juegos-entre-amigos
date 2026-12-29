@@ -1,0 +1,27 @@
+/* En la misma onda (prefijo on-) */
+.on-cabeza { display: grid; gap: 8px; justify-items: center; text-align: center; }
+.on-escala { display: grid; gap: 14px; width: 100%; padding: 14px 0; }
+.on-extremos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; }
+.on-extremo { display: grid; gap: 2px; min-width: 0; font-size: 1.1rem; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+.on-extremo i { font-style: normal; font-size: 2.6rem; line-height: 1.1; }
+.on-a { text-align: left; justify-items: start; }
+.on-b { text-align: right; justify-items: end; }
+.on-margen { padding: 0 18px; }
+/* Las posiciones van de 0 a 100 dentro del margen, para que las marcas de los extremos no se salgan. */
+.on-barra { position: relative; height: 64px; }
+.on-barra::before { content: ''; position: absolute; inset: 0 -18px; border-radius: var(--radio-s); background: linear-gradient(90deg, var(--superficie-2), color-mix(in srgb, var(--acento) 55%, var(--superficie-2))); }
+.on-franja { position: absolute; top: 0; bottom: 0; background: var(--si); }
+.on-franja-1 { opacity: 0.3; }
+.on-franja-2 { opacity: 0.5; }
+.on-franja-3 { opacity: 1; }
+.on-punto { position: absolute; top: -8px; bottom: -8px; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--texto); }
+.on-marcas { position: relative; }
+.on-marca { position: absolute; transform: translateX(-50%); }
+.on-marca::after { content: ''; position: absolute; left: 50%; top: 100%; width: 3px; height: var(--alto); margin-left: -1.5px; background: var(--color); }
+.on-marca .avatar { position: relative; z-index: 1; }
+.on-marca .avatar-cara { box-shadow: 0 0 0 2px var(--fondo); }
+.on-mando { -webkit-appearance: none; appearance: none; position: absolute; left: -24px; right: -24px; top: 0; width: calc(100% + 48px); height: 64px; margin: 0; background: none; touch-action: none; cursor: grab; }
+.on-mando::-webkit-slider-runnable-track { height: 64px; background: none; }
+.on-mando::-moz-range-track { height: 64px; background: none; }
+.on-mando::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 80px; margin-top: -8px; border: 0; border-radius: 24px; background: linear-gradient(90deg, transparent 21px, var(--texto) 21px 27px, transparent 27px), var(--color); box-shadow: 0 0 0 4px var(--texto), var(--sombra); }
+.on-mando::-moz-range-thumb { width: 48px; height: 80px; border: 0; border-radius: 24px; background: linear-gradient(90deg, transparent 21px, var(--texto) 21px 27px, transparent 27px), var(--color); box-shadow: 0 0 0 4px var(--texto); }

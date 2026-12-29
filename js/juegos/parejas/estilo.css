@@ -1,0 +1,9 @@
+/* Parejas (prefijo pj-) */
+.pj-turno { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; font-size: 1.15rem; line-height: 1.15; text-align: center; }
+.pj-turno strong { min-width: 0; overflow-wrap: anywhere; }
+.pj-tablero { display: grid; grid-template-columns: repeat(var(--columnas), minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 60dvh; margin: 0 auto; }
+.pj-carta { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border-radius: var(--radio-s); background: repeating-linear-gradient(45deg, var(--acento) 0 8px, color-mix(in srgb, var(--acento) 80%, #000) 8px 16px); box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--acento) 60%, #fff); font-size: clamp(1.7rem, 9.5vw, 2.7rem); line-height: 1; }
+.pj-carta:active:not(:disabled) { transform: scale(0.95); }
+.pj-abierta { background: var(--superficie); box-shadow: inset 0 0 0 3px var(--acento); animation: pj-gira 0.22s ease-out; }
+.pj-ganada { box-shadow: inset 0 0 0 4px var(--color); opacity: 0.55; animation: none; }
+@keyframes pj-gira { from { transform: rotateY(90deg); } }

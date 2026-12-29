@@ -7,7 +7,8 @@ const gente = (...niveles) => niveles.map((nivel, i) => ({ nombre: ['Ada', 'Leo'
 test('edad mínima de cada juego en cada modo', () => {
   const desde7 = JUEGOS.flatMap((j) => j.modos.filter((m) => edadMinima(j, m) === 7).map((m) => `${j.id}/${m}`))
   assert.deepEqual(desde7.sort(), [
-    'basta/sala', 'farol/mesa', 'farol/sala', 'impostor/mesa', 'impostor/sala', 'telefono/mesa', 'telefono/sala',
+    'basta/sala', 'emojis/mesa', 'emojis/sala', 'farol/mesa', 'farol/sala', 'impostor/mesa', 'impostor/sala', 'lobos/mesa',
+    'lobos/sala', 'pista/mesa', 'pista/sala', 'telefono/mesa', 'telefono/sala', 'verdades/mesa', 'verdades/sala',
   ])
   for (const j of JUEGOS) for (const m of j.modos) assert.ok([4, 7].includes(edadMinima(j, m)), `${j.id}/${m}`)
   assert.equal(edadMinima(buscarJuego('basta'), 'mesa'), 4)

@@ -1,0 +1,22 @@
+/* Cajitas (prefijo cj-) */
+.cj-turno { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; font-size: 1.2rem; line-height: 1.15; }
+.cj-turno strong { min-width: 0; overflow-wrap: anywhere; }
+.cj-tablero { --fina: 16px; display: grid; width: 100%; max-width: 58dvh; aspect-ratio: 1; margin: 0 auto; }
+.cj-punto { place-self: center; width: 14px; height: 14px; border-radius: 50%; background: var(--texto); }
+/* La raya se ve fina, pero se toca en una franja ancha a los dos lados. */
+.cj-raya { position: relative; min-width: 0; min-height: 0; padding: 0; }
+.cj-raya::before { content: ''; position: absolute; border-radius: 6px; background: var(--borde); }
+.cj-raya::after { content: ''; position: absolute; }
+.cj-h::before { inset: 5px 3px; }
+.cj-v::before { inset: 3px 5px; }
+.cj-h::after { inset: -16px 6px; }
+.cj-v::after { inset: 6px -16px; }
+.cj-raya:active:not(:disabled)::before { background: var(--acento); }
+.cj-puesta::before { background: var(--color); }
+.cj-puesta::after { display: none; }
+.cj-puesta.cj-h::before { inset: 3px 1px; }
+.cj-puesta.cj-v::before { inset: 1px 3px; }
+.cj-ultima::before { box-shadow: 0 0 0 2px var(--texto); }
+.cj-caja { display: grid; place-items: center; min-width: 0; min-height: 0; border-radius: 8px; font-size: clamp(1.4rem, 8vw, 2.2rem); line-height: 1; }
+.cj-cerrada { animation: cj-cierra 0.25s ease-out; }
+@keyframes cj-cierra { from { transform: scale(0.4); } }

@@ -1,0 +1,6 @@
+/* ¡A buscar! (prefijo bs-) */
+.bs-meta { font-size: 5rem; line-height: 1; }
+.bs-corro { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.bs-arriba { display: flex; align-items: center; justify-content: space-between; }
+.bs-cosa { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.bs-emoji { font-size: 4.6rem; line-height: 1.1; }

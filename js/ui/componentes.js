@@ -263,13 +263,14 @@ export function Cronometro({ fin, total, reloj = Date.now, tamano = 'l', conSoni
     antes.current = segundos
   }, [segundos])
   const parte = Math.min(1, falta / total)
+  const largo = total >= 100_000 // más de 99 segundos no caben en el anillo: en minutos, 2:05
   return html`
-    <div class=${clases('cronometro', `cronometro-${tamano}`, segundos <= 3 && 'cronometro-corre')} role="timer" data-prueba="cronometro">
+    <div class=${clases('cronometro', `cronometro-${tamano}`, segundos <= 3 && 'cronometro-corre', largo && 'cronometro-largo')} role="timer" data-prueba="cronometro">
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <circle cx="50" cy="50" r="44" class="cronometro-pista" />
         <circle cx="50" cy="50" r="44" class="cronometro-anillo" pathLength="1" stroke-dasharray=${`${parte} 1`} />
       </svg>
-      <span>${segundos}</span>
+      <span>${largo ? `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, '0')}` : segundos}</span>
     </div>`
 }
 

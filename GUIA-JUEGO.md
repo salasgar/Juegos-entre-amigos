@@ -249,6 +249,9 @@ Se importan todos de `../../ui/componentes.js`, junto con `html` y los hooks (`u
 
 En `../../ui/espera.js`, para los juegos con sala: `Espera` y `ListaHechos` (apartado 10).
 
+En `../../ui/aciertos.js`, `QuienAcierta`: la pantalla de mesa en la que, tras contestar todos a la vez con los dedos, se toca a
+quienes han acertado (`<${QuienAcierta} jugadores=${otros} alAceptar=${(ids) => …}>lo de encima<//>`).
+
 `Pantalla`, `Cortina` y `Reglas` son de la plataforma: no las uses en un juego.
 
 Hooks propios: `useLectura(texto, { activa, alAcabar })` lee en voz alta (apartado 4); `useRestante(fin, reloj)` da los

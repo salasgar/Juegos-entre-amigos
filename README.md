@@ -8,7 +8,7 @@ adultos, y siempre en tono familiar.
 Funciona en el navegador del móvil, se puede instalar en la pantalla de inicio y, una vez cargada, se juega también sin
 conexión (salvo las salas).
 
-## Los 13 juegos
+## Los 23 juegos
 
 | Juego | De qué va |
 |---|---|
@@ -25,6 +25,16 @@ conexión (salvo las salas).
 | 👉 ¿Quién de nosotros…? | Votad quién es más probable que… |
 | 🎭 El Farol | Invéntate la respuesta y engaña a los demás |
 | 🔢 La Cifra | Llega al número con las fichas que te tocan |
+| 📡 En la misma onda | Una pista, una escala y a acertar el punto exacto |
+| 🔎 Pista única | Escribe una pista que no se le ocurra a nadie más |
+| 🤥 Dos verdades y una trola | Cuenta tres cosas de ti: una es mentira |
+| 🐺 Noche de lobos | Hay lobos disfrazados en el pueblo: descubridlos |
+| 👁️ A ojo | ¿Cuántos hay? Gana quien más se acerque |
+| 🤔 ¿Qué prefieres? | Adivina qué va a elegir cada uno |
+| 😜 Dilo con emojis | Cuenta un título sin escribir ni una letra |
+| 🃏 Parejas | Levanta dos cartas iguales: a ver esa memoria |
+| 🏃 ¡A buscar! | La aplicación pide algo y todos a buscarlo |
+| 🟩 Cajitas | Pon rayas, cierra cuadros y no los regales |
 
 ## Dos formas de jugar
 
@@ -38,7 +48,8 @@ Cada jugador tiene un nivel: **1 Peques (4-6 años), 2 Niños (7-11), 3 Jóvenes
 nivel por defecto y se puede subir o bajar a mano. La edad no sale del móvil: a la sala solo viaja el nivel. En los
 juegos con preguntas, cada uno recibe las de su nivel. Los peques tienen juegos que no exigen leer.
 
-Cada juego dice desde qué edad es (4 o 7 años). Los de 7 son El Impostor, El Farol, Teléfono loco y ¡Basta! en sala:
+Cada juego dice desde qué edad es (4 o 7 años). Los de 7 son El Impostor, El Farol, Teléfono loco, Pista única,
+Dos verdades y una trola, Noche de lobos, Dilo con emojis y ¡Basta! en sala:
 quien tenga menos forma equipo con otro jugador (cuentan como uno solo) o descansa. La aplicación avisa, no lo impide.
 
 ## Probarlo en local

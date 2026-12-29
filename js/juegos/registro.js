@@ -85,6 +85,66 @@ export const JUEGOS = [
     modos: ['mesa', 'sala'], min: 1, max: 10, minutos: 20,
     cargar: () => import('./cifra/index.js'),
   },
+  {
+    id: 'onda', nombre: 'En la misma onda', icono: '📡', color: '#8C9BFF',
+    lema: 'Una pista, una escala y a acertar el punto exacto',
+    modos: ['mesa', 'sala'], min: 2, max: 12, minutos: 15,
+    cargar: () => import('./onda/index.js'),
+  },
+  {
+    id: 'pista', nombre: 'Pista única', icono: '🔎', color: '#4FC3F7',
+    lema: 'Escribe una pista que no se le ocurra a nadie más',
+    modos: ['sala', 'mesa'], min: 3, max: 10, desde: 7, minutos: 20,
+    cargar: () => import('./pista/index.js'),
+  },
+  {
+    id: 'verdades', nombre: 'Dos verdades y una trola', icono: '🤥', color: '#FFA07A',
+    lema: 'Cuenta tres cosas de ti: una es mentira',
+    modos: ['sala', 'mesa'], min: 3, max: 10, desde: 7, minutos: 15,
+    cargar: () => import('./verdades/index.js'),
+  },
+  {
+    id: 'lobos', nombre: 'Noche de lobos', icono: '🐺', color: '#93A8C9',
+    lema: 'Hay lobos disfrazados en el pueblo: descubridlos',
+    modos: ['sala', 'mesa'], min: 5, max: 12, desde: 7, minutos: 20,
+    cargar: () => import('./lobos/index.js'),
+  },
+  {
+    id: 'ojo', nombre: 'A ojo', icono: '👁️', color: '#F2C14E',
+    lema: '¿Cuántos hay? Gana quien más se acerque',
+    modos: ['mesa', 'sala'], min: 2, max: 12, minutos: 15,
+    cargar: () => import('./ojo/index.js'),
+  },
+  {
+    id: 'prefieres', nombre: '¿Qué prefieres?', icono: '🤔', color: '#E67FDB',
+    lema: 'Adivina qué va a elegir cada uno',
+    modos: ['mesa', 'sala'], min: 2, max: 12, minutos: 10,
+    cargar: () => import('./prefieres/index.js'),
+  },
+  {
+    id: 'emojis', nombre: 'Dilo con emojis', icono: '😜', color: '#FFD84D',
+    lema: 'Cuenta un título sin escribir ni una letra',
+    modos: ['sala', 'mesa'], min: 3, max: 10, desde: 7, minutos: 15,
+    cargar: () => import('./emojis/index.js'),
+  },
+  {
+    id: 'parejas', nombre: 'Parejas', icono: '🃏', color: '#5FD3A3',
+    lema: 'Levanta dos cartas iguales: a ver esa memoria',
+    modos: ['mesa'], min: 1, max: 6, minutos: 10,
+    cargar: () => import('./parejas/index.js'),
+  },
+  {
+    id: 'buscar', nombre: '¡A buscar!', icono: '🏃', color: '#FF9F43',
+    lema: 'La aplicación pide algo y todos a buscarlo',
+    modos: ['mesa'], min: 2, max: 12, minutos: 10,
+    cargar: () => import('./buscar/index.js'),
+  },
+  {
+    id: 'cajitas', nombre: 'Cajitas', icono: '🟩', color: '#7ACB4A',
+    lema: 'Pon rayas, cierra cuadros y no los regales',
+    modos: ['mesa'], min: 2, max: 6, minutos: 10,
+    cargar: () => import('./cajitas/index.js'),
+  },
 ]
 
 export const buscarJuego = (id) => JUEGOS.find((j) => j.id === id)

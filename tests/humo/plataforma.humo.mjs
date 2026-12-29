@@ -42,7 +42,7 @@ await prueba('Plataforma: del inicio al catálogo', {}, async (app) => {
   await pagina.waitForTimeout(400) // que acaben de comprobarse los demás
   await captura(pagina, 'catalogo', CARPETA)
   const tarjetas = await pagina.locator('.tarjeta-juego').evaluateAll((l) => l.map((x) => ({ id: x.dataset.prueba, motivo: x.dataset.motivo, no: x.disabled })))
-  assert.equal(tarjetas.length, 13)
+  assert.equal(tarjetas.length, 23)
   for (const t of tarjetas) assert.equal(t.no, t.motivo !== '', `${t.id}: ${t.motivo}`)
 
   await tocar('juego-cinco-segundos')

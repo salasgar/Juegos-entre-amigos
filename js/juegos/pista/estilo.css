@@ -1,0 +1,10 @@
+/* Pista única (prefijo pu-) */
+.pu-cabeza { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; text-align: center; }
+.pu-lupa { font-size: 4.5rem; line-height: 1.1; }
+.pu-palabra { font-size: clamp(2rem, 11vw, 3.2rem); line-height: 1.1; font-weight: 900; overflow-wrap: anywhere; }
+.pu-pistas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pu-pistas:empty { display: none; }
+.pu-pista { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; padding: 8px 18px 8px 8px; border-radius: 999px; background: var(--superficie); box-shadow: inset 0 0 0 3px var(--acento); }
+.pu-pista b { font-size: 1.35rem; line-height: 1.1; min-width: 0; overflow-wrap: anywhere; }
+.pu-tachada { opacity: 0.6; box-shadow: inset 0 0 0 2px var(--borde); }
+.pu-tachada b { font-size: 1.05rem; text-decoration: line-through; }
