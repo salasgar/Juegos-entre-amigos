@@ -375,7 +375,7 @@ test('reglas: a las 12 horas, de una sala solo se puede leer cuándo se creó', 
   const nombres = ['meta', 'jugadores', 'jugadores/a', 'publico']
   servidor.ahora += 11 * 3600_000
   for (const ruta of nombres) assert.ok(await b.transporte.leer(`${base}/${ruta}`), ruta)
-  servidor.ahora += 3600_000
+  servidor.ahora += 3600_000 + 1000 // con margen: la sala se crea unos milisegundos después de fijar `ahora`
   for (const m of [a, b]) for (const ruta of nombres) await rechazada(m.transporte.leer(`${base}/${ruta}`))
   assert.equal(typeof await b.transporte.leer(`${base}/meta/creada`), 'number')
   assert.throws(() => servidor.leer(null, `${base}/meta/creada`))
