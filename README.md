@@ -38,6 +38,9 @@ Cada jugador tiene un nivel: **1 Peques (4-6 años), 2 Niños (7-11), 3 Jóvenes
 nivel por defecto y se puede subir o bajar a mano. La edad no sale del móvil: a la sala solo viaja el nivel. En los
 juegos con preguntas, cada uno recibe las de su nivel. Los peques tienen juegos que no exigen leer.
 
+Cada juego dice desde qué edad es (4 o 7 años). Los de 7 son El Impostor, El Farol, Teléfono loco y ¡Basta! en sala:
+quien tenga menos forma equipo con otro jugador (cuentan como uno solo) o descansa. La aplicación avisa, no lo impide.
+
 ## Probarlo en local
 
 ```

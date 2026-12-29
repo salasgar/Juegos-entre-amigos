@@ -207,8 +207,13 @@ useLectura(texto, { activa: vista.fase === 'lectura', alAcabar: () => enviar({ t
 
 - El nivel que cuenta es `jugador.nivel` (se puede cambiar a mano); la edad no llega a los juegos.
 - Si cada uno juega lo suyo, usa **el nivel de cada jugador**. Si el contenido es común, el del grupo:
-  `nivelDelGrupo(jugadores)` (el menor) o `nivelDelGrupo(jugadores, { desde: 2 })` (sin contar a los peques, cuando
-  juegan con ayuda de un mayor).
+  `nivelDelGrupo(jugadores)` (el menor) o `nivelDelGrupo(jugadores, { desde: 2 })` (sin contar a los peques, en los
+  juegos desde 7 años: si aun así juega uno, no baja el nivel de los demás).
+- **Edad mínima** (`desde`, en `js/juegos/registro.js`): sin él, el juego es desde 4 años y un peque tiene que poder
+  jugar su parte sin leer. `desde: 7` en todos los modos, `desde: { sala: 7 }` solo en sala. El catálogo dice «Desde N
+  años» y, antes de empezar, `avisoDeEdad` avisa si hay un peque: que forme equipo con otro jugador (un equipo es un
+  solo jugador: una ficha, un turno, unos puntos) o que descanse. **Se avisa, no se impide jugar.** No hay que
+  programar equipos.
 - **Bancos de contenido**: `export default { 1: [...], 2: [...], 3: [...], 4: [...] }` en `datos/<id>.js`. En el nivel 1,
   con un emoji delante (`'🐦 animales que vuelan'`), que la vista separa con `separarEmoji` para pintarlo en grande.
 - **Tono siempre familiar**: nada picante, ni alcohol, ni violencia, ni humor a costa de nadie, ni nada que avergüence a
@@ -473,7 +478,7 @@ y `cliente.js` (lo que ve un móvil). Las pantallas, en `js/pantallas/sala*.js`.
 - [ ] Si tiene sala: una partida entera en `simular` y otra en el navegador con `sala: true`; `forzar` cierra cada fase que
   espera a todos, y solo lo puede hacer el anfitrión.
 - [ ] Funciona con el mínimo y el máximo de jugadores del registro, con niveles mezclados y con un nivel 1.
-- [ ] Un peque puede jugar su parte sin leer (o las reglas dicen que juega con ayuda).
+- [ ] Un peque puede jugar su parte sin leer (o el juego lleva `desde: 7` en el registro y las reglas lo dicen).
 - [ ] Ninguna fase se puede quedar atascada: siempre hay un botón o un plazo que la cierra.
 - [ ] Las vistas no llevan secretos (hay una prueba que lo comprueba).
 - [ ] Recargar la página en cada fase deja la partida donde estaba.
