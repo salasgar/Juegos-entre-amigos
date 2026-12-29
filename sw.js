@@ -2,7 +2,7 @@
 // y espera a que se pulse «Actualizar» (o a que se cierren todas las pestañas). Lo de otros dominios (Firebase) ni se
 // toca ni se guarda. La lista la escribe `node herramientas/lista-cache.mjs`: no se cambia a mano.
 // ── lista ──
-const VERSION = '10874f4f54d9'
+const VERSION = '37c694b48ac8'
 const FICHEROS = [
   'css/base.css',
   'datos/basta.js',
