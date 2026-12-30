@@ -8,7 +8,7 @@ Sin montarlo, la aplicación funciona igual en modo «un solo móvil», y las sa
 
 > **Ya está montado** (30-12-2026): proyecto `juegos-entre-amigos`, en el plan Spark. Esta página sirve para rehacerlo o
 > cambiar algo. Los nombres de los apartados 1 a 6 son los que se vieron ese día en la consola, que sale en español de
-> Latinoamérica; los del 7, sin comprobar. Google los cambia de sitio a menudo: si uno no está, usa el buscador de la consola.
+> Latinoamérica, también los del 7. Google los cambia de sitio a menudo: si uno no está, usa el buscador de la consola.
 
 ## 1. Crear el proyecto
 
@@ -79,11 +79,12 @@ No es imprescindible, pero evita que otra página gaste nuestro cupo de accesos.
 2. Claves de API (API keys) → **Browser key (auto created by Firebase)**.
 3. **Restricciones de aplicaciones** (Application restrictions) → **Sitios web** (Websites) → añade:
    - `https://salasgar.github.io/*`
-   - `http://localhost:*/*` y `http://127.0.0.1:*/*` (para probar en el ordenador)
+   - `http://localhost:8765/*` y `http://127.0.0.1:8765/*` (para probar en el ordenador con `npm run servir`). La consola no
+     admite `*` como puerto: desde cualquier otro puerto, las salas de verdad no funcionan (las de `?local`, sí)
    - `https://<proyecto>.firebaseapp.com/*`
 4. **Restricciones de API** (API restrictions): déjalas como estén. Si las tocas, tienen que quedar **Identity Toolkit API**
    y **Token Service API**.
-5. Guardar. Tarda unos minutos en notarse.
+5. Guardar. Avisa de que puede tardar hasta 5 minutos en notarse. En la lista de claves tiene que poner «URL de referencia HTTP».
 
 Ojo: no pongas `https://salasgar.github.io/Juegos-entre-amigos/*`. Los navegadores solo mandan el dominio, sin el resto de la
 dirección, y se bloquearía a todo el mundo.
