@@ -8,6 +8,7 @@ const CARPETA = '31-parejas'
 async function jugarConMemoria({ pagina, tocar, adelantar }, alPaso = async () => {}) {
   const vistas = new Map()
   const carta = (i) => pagina.locator(`[data-prueba="carta-${i}"]`)
+  await pagina.locator('.pj-carta').first().waitFor() // sin esto, a veces cuenta cero cartas
   const total = await pagina.locator('.pj-carta').count()
   const abiertas = () => pagina.locator('.pj-abierta').count()
   const levantar = async (i) => {

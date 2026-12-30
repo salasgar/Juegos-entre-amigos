@@ -5,6 +5,7 @@ import { captura, grupo, prueba } from './arnes.mjs'
 const CARPETA = '32-cajitas'
 
 async function llenar({ pagina, tocar }, alPaso = async () => {}) {
+  await pagina.locator('.cj-raya').first().waitFor() // sin esto, a veces cuenta cero rayas
   const rayas = await pagina.locator('.cj-raya').evaluateAll((l) => l.map((e) => e.dataset.prueba))
   // Un orden revuelto pero siempre el mismo.
   const orden = rayas.map((r, i) => [(i * 7919) % 101, r]).sort((a, b) => a[0] - b[0]).map(([, r]) => r)
