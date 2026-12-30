@@ -6,16 +6,18 @@ que funciona (9), qué protege cada regla (10) y qué límites tiene (11).
 
 Sin montarlo, la aplicación funciona igual en modo «un solo móvil», y las salas salen como «Muy pronto».
 
-> Los nombres de la consola están sacados de la documentación de Firebase (diciembre de 2026), **sin haberlos visto en la
-> consola**: valen los ingleses, entre paréntesis; los españoles pueden no ser exactos. Google los cambia de sitio a menudo:
-> si uno no está, usa el buscador de la consola. Donde no coincida, corrige esta página.
+> **Ya está montado** (30-12-2026): proyecto `juegos-entre-amigos`, en el plan Spark. Esta página sirve para rehacerlo o
+> cambiar algo. Los nombres de los apartados 1 a 6 son los que se vieron ese día en la consola, que sale en español de
+> Latinoamérica; los del 7, sin comprobar. Google los cambia de sitio a menudo: si uno no está, usa el buscador de la consola.
 
 ## 1. Crear el proyecto
 
-1. Entra en <https://console.firebase.google.com> con tu cuenta de Google → **Crear un proyecto** (Create a project).
+1. Entra en <https://console.firebase.google.com> con tu cuenta de Google → **Para comenzar, configura un proyecto de
+   Firebase** (si ya tienes alguno, **Crear un proyecto**, Create a project).
 2. Nombre: por ejemplo, `juegos-entre-amigos`. El identificador que sale debajo se verá en la configuración pública: que no
-   lleve datos personales.
-3. **Google Analytics: desactivado.** También se puede decir que no a Gemini.
+   lleve datos personales. Marca **Acepto las condiciones de Firebase** y desactiva «Únete al Programa para desarrolladores».
+3. En las dos pantallas siguientes, desactiva **Gemini en Firebase** y **Google Analytics** (vienen activados) → **Crear
+   proyecto**.
 4. El plan tiene que ser **Spark** (sin coste). No hace falta tarjeta.
 
 ## 2. Activar el acceso anónimo
@@ -24,11 +26,12 @@ Nadie se registra: cada navegador recibe solo un identificador anónimo, que se 
 
 1. Menú → **Seguridad** (Security) → **Authentication** → **Comenzar** (Get started).
 2. Pestaña **Método de acceso** (Sign-in method) → **Anónimo** (Anonymous) → **Habilitar** (Enable) → **Guardar** (Save).
+   La «limpieza automática» (borra las cuentas anónimas de más de 30 días) se dejó sin marcar.
 3. No actives ningún otro.
 
 ## 3. Autorizar el dominio
 
-En Authentication → **Configuración** (Settings) → **Dominios autorizados** (Authorized domains) → **Agregar dominio** →
+En Authentication → **Configuración** (Settings) → **Dominios autorizados** (Authorized domains) → **Agregar un dominio** →
 `salasgar.github.io`. (El acceso anónimo funciona aunque falte; así queda bien para lo demás.)
 
 ## 4. Crear la base de datos
@@ -48,7 +51,7 @@ En Authentication → **Configuración** (Settings) → **Dominios autorizados**
 
 ## 6. Registrar la aplicación y copiar la configuración
 
-1. Rueda dentada → **Configuración del proyecto** (Project settings) → **Tus apps** (Your apps) → el icono **`</>`** (Web).
+1. **Configuración** (la rueda dentada) → **General** → **Tus apps** (Your apps) → el icono **`</>`** (Web).
 2. Un nombre cualquiera. **Sin** Firebase Hosting. → **Registrar app** (Register app).
 3. De lo que sale, copia estos cinco datos a `js/red/firebase-config.js`:
 
@@ -71,7 +74,8 @@ Esta configuración **no es secreta**: la descarga cualquiera que abra la web. L
 
 No es imprescindible, pero evita que otra página gaste nuestro cupo de accesos.
 
-1. <https://console.cloud.google.com/apis/credentials>, con el proyecto elegido arriba.
+1. <https://console.cloud.google.com/apis/credentials>, con el proyecto elegido arriba. La primera vez pide aceptar las
+   **Condiciones del Servicio de Google Cloud**, que son otras que las de Firebase. La prueba gratuita que ofrece arriba no hace falta.
 2. Claves de API (API keys) → **Browser key (auto created by Firebase)**.
 3. **Restricciones de aplicaciones** (Application restrictions) → **Sitios web** (Websites) → añade:
    - `https://salasgar.github.io/*`
