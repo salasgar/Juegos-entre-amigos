@@ -53,7 +53,7 @@ function Pedir({ vista, jugador, enviar, modo, esAnfitrion }) {
         <p class=${clases('cu-pide', peque && 'cu-pide-grande')} data-prueba="pide">${peticion.pide}</p>
         <${CampoTexto} etiqueta="Escríbelo aquí" valor=${texto} alCambiar=${setTexto} alAceptar=${listo} maximo=${MAXIMO} prueba="palabra" />
         <small class="suave">Escribe ${peticion.forma}. Por ejemplo: «${peticion.ej}».</small>
-        ${peque && html`<small class="suave">Dilo en voz alta y un mayor lo escribe.</small>`}
+        ${peque && html`<small class="suave">Dilo y que lo escriba alguien que no esté jugando.</small>`}
       </div>
     <//>
     <${Pie}>
