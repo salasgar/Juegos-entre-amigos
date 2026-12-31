@@ -76,7 +76,7 @@ function MiFrase({ vista, yo, jugadores, enviar, esAnfitrion, reloj }) {
   return html`
     <${Cuerpo} key="frase">
       <div class="tl-barra"><h2>Escribe una frase</h2><${Reloj} vista=${vista} reloj=${reloj} /></div>
-      <p class="suave">Otros tendrán que dibujarla. ¡Que tenga gracia!</p>
+      <p class="suave">Primero la dibujas tú y los demás intentan adivinarla. ¡Que tenga gracia!</p>
       <${CampoTexto} etiqueta="Tu frase" valor=${texto} alCambiar=${cambiar} alAceptar=${mandar} maximo=${MAX_FRASE} prueba="frase" />
       ${yo.nivel === 1 && html`<${Aviso}>Pide a alguien que no esté jugando que escriba lo que tú le digas.<//>`}
     <//>
@@ -249,7 +249,7 @@ function Corazones({ vista, yo, jugadores, jugador, enviar, modo, esAnfitrion })
 
 export function Opciones({ opciones, cambiar, modo }) {
   return modo === 'sala'
-    ? html`<${Interruptor} etiqueta="Frases propias" ayuda="Cada uno escribe la frase que otros dibujarán" valor=${opciones.frasesPropias}
+    ? html`<${Interruptor} etiqueta="Frases propias" ayuda="Cada uno escribe la frase que va a dibujar" valor=${opciones.frasesPropias}
         alCambiar=${(frasesPropias) => cambiar({ frasesPropias })} prueba="propias" />`
     : html`<${Contador} etiqueta="Rondas" valor=${opciones.rondas} min=${1} max=${4} alCambiar=${(rondas) => cambiar({ rondas })} prueba="rondas" />`
 }
